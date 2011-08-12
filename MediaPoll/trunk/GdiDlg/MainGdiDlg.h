@@ -6,6 +6,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
+class CWTLIExplorer;
 class CMainGdiDlg : public IMainGdiDlg
 {
 public:
@@ -31,6 +32,7 @@ public:
 	//모드 변경 버튼
 	CSuperButton TestBut;
 	CSuperStatic TestStatic;
+	CWTLIExplorer* pBrowser;
 	//======================================================//
 	//			일반 함수
 	//======================================================//

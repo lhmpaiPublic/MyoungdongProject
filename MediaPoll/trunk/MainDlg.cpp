@@ -60,14 +60,14 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 	//=============================================
 	CGdiPlusBitmap::GdiStart();
 	//=============================================
-	// 오브젝트 생성
-	//=============================================
-	CreateObject();
-	//=============================================
 	//화면 전체 크기를 얻는다
 	int iX  = GetSystemMetrics(SM_CXSCREEN);
 	int iY  = GetSystemMetrics(SM_CYSCREEN);
-	SetWindowPos(NULL,0,0,iX-800, iY-600,SWP_SHOWWINDOW);
+	SetWindowPos(NULL,0,0,iY-200, iY,SWP_SHOWWINDOW);
+	//=============================================
+	// 오브젝트 생성
+	//=============================================
+	CreateObject();
 	//=============================================
 	// 종료버튼
 	//=============================================

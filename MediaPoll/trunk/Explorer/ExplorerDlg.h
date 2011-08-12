@@ -26,7 +26,7 @@ class CWTLDispEventHelper : public IDispEventImpl<0,T>
 
 template <class T, class Interface>
 class CWTLAxControl :	public CComPtr<Interface>,
-						public CWindowImpl<CWTLAxControl,CAxWindow>, 
+						public CWindowImpl<T,CAxWindow>, 
 						public CWTLDispEventHelper<T,Interface>
 {
 	public:
@@ -94,9 +94,9 @@ class CWTLIExplorer : public CWTLAxControl<CWTLIExplorer,IWebBrowser2>
 			CString szTemp;
 			CComVariant vart=(*URL);
 			szTemp = vart.bstrVal;
-			_SFILE::logfile("접속감지 스트링:%s",szTemp);
+			//_SFILE::logfile("접속감지 스트링:%s",szTemp);
 			bLink++;
-			_SFILE::logfile("링크:%d",bLink);
+			//_SFILE::logfile("링크:%d",bLink);
 		}
 		int bLink;
 };

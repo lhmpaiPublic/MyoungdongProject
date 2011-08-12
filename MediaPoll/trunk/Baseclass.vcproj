@@ -577,6 +577,18 @@
 				</File>
 			</Filter>
 		</Filter>
+		<Filter
+			Name="Explorer"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\Explorer\ExplorerDlg.h"
+					>
+				</File>
+			</Filter>
+		</Filter>
 	</Files>
 	<Globals>
 	</Globals>

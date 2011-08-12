@@ -1,5 +1,6 @@
 #include "stdAfx.h"
 #include "MainGdiDlg.h"
+#include "../Explorer/\ExplorerDlg.h"
 
 //--------------------------------------------------------------
 //|
@@ -9,7 +10,8 @@
 CMainGdiDlg::CMainGdiDlg():
 debug(NULL),
 obj(NULL),
-hWnd(NULL)
+hWnd(NULL),
+pBrowser(NULL)
 {}
 //--------------------------------------------------------------
 //|
@@ -50,6 +52,7 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 //|dlg ÃÊ±âÈ­ 
 //|
 //---------------------------------------------------------------
+#define NOTICURL	_T("http://www.imyq.co.kr")
 void CMainGdiDlg::initDlg(HWND _hWnd)
 {
 	//========================================
@@ -86,8 +89,21 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	CGdiPlusBitmapResource pBitmap1;
 	pBitmap1.Load(IDB_JPG1,"JPG");
 	CBitmap bit1 = pBitmap1.GetWinBitmap();
-	TestStatic.Create(hWnd, CRect(10, 50, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	CRect parentRect;
+	GetClientRect(_hWnd, &parentRect);
+
+	TestStatic.Create(hWnd, CRect(100, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	TestStatic.initSuperStatic(bit1);
+
+	pBrowser = new CWTLIExplorer();//(this->m_hWnd);
+	if(pBrowser==NULL)
+		return;
+	if (::IsWindow(pBrowser->Create(_hWnd, CRect(parentRect.left,parentRect.bottom-(parentRect.bottom/3), parentRect.right,parentRect.bottom), _T("about:blank"), WS_CHILD|WS_VISIBLE|WS_BORDER|WS_HSCROLL|WS_VSCROLL)))
+	{
+		CComVariant vNull;
+		CComVariant vUrl(NOTICURL);
+		(*pBrowser)->Navigate2(&vUrl, &vNull, &vNull, &vNull, &vNull);
+	}
 }
 //--------------------------------------------------------------
 //|
