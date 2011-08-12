@@ -33,6 +33,9 @@ public:
 	CSuperButton TestBut;
 	CSuperStatic TestStatic;
 	CWTLIExplorer* pBrowser;
+	CWTLIExplorer* pBrowserAd1;
+	CWTLIExplorer* pBrowserAd2;
+	CWTLIExplorer* pBrowserAd3;
 	//======================================================//
 	//			일반 함수
 	//======================================================//

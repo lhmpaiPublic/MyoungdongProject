@@ -11,7 +11,10 @@ CMainGdiDlg::CMainGdiDlg():
 debug(NULL),
 obj(NULL),
 hWnd(NULL),
-pBrowser(NULL)
+pBrowser(NULL),
+pBrowserAd1(NULL),
+pBrowserAd2(NULL),
+pBrowserAd3(NULL)
 {}
 //--------------------------------------------------------------
 //|
@@ -52,6 +55,8 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 //|dlg 초기화 
 //|
 //---------------------------------------------------------------
+#define ad_herry _T("http://imgnews.naver.net/image/057/2011/08/10/20110810202939_10_0_1094138_12_4_18.jpg")
+
 #define NOTICURL	_T("http://www.imyq.co.kr")
 void CMainGdiDlg::initDlg(HWND _hWnd)
 {
@@ -79,30 +84,43 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	_tcscpy_s(fontinfo.lfFaceName,sizeof(fontinfo.lfFaceName),_T("굴림체"));
 	fontcolor=RGB(255,0,0);
 
-	CGdiPlusBitmapResource pBitmap;
- 	pBitmap.Load(IDB_PNG1,"PNG");
- 	CBitmap bit = pBitmap.GetWinBitmap();
-	//테스트 버튼
-	TestBut.Create(hWnd, CRect(10, 10, 0, 0),_T("Test"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTONTEST);
-	TestBut.initSuperButton(bit);
-
-	CGdiPlusBitmapResource pBitmap1;
-	pBitmap1.Load(IDB_JPG1,"JPG");
-	CBitmap bit1 = pBitmap1.GetWinBitmap();
 	CRect parentRect;
 	GetClientRect(_hWnd, &parentRect);
 
-	TestStatic.Create(hWnd, CRect(100, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
-	TestStatic.initSuperStatic(bit1);
+	CGdiPlusBitmapResource pBitmap;
+ 	pBitmap.Load(IDB_PNG5,"PNG");
+ 	CBitmap bit = pBitmap.GetWinBitmap();
+	//테스트 버튼
+	TestBut.Create(hWnd, CRect(parentRect.left, parentRect.bottom/3, 0, 0),_T("아웃백 3000원"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTONTEST);
+	TestBut.initSuperButton(bit);
+
+	//CGdiPlusBitmapResource pBitmap1;
+	//pBitmap1.Load(IDB_JPG1,"JPG");
+	//CBitmap bit1 = pBitmap1.GetWinBitmap();
+
+	//TestStatic.Create(hWnd, CRect(100, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	//TestStatic.initSuperStatic(bit1);
+
+	pBrowserAd1 = new CWTLIExplorer();
+	if(pBrowserAd1!=NULL)
+	{
+		if (::IsWindow(pBrowserAd1->Create(_hWnd, CRect(parentRect.left,parentRect.top, parentRect.right,parentRect.bottom/3), _T("about:blank"), WS_CHILD|WS_VISIBLE|WS_BORDER|WS_HSCROLL|WS_VSCROLL)))
+		{
+			CComVariant vNull;
+			CComVariant vUrl(ad_herry);
+			(*pBrowserAd1)->Navigate2(&vUrl, &vNull, &vNull, &vNull, &vNull);
+		}
+	}
 
 	pBrowser = new CWTLIExplorer();//(this->m_hWnd);
-	if(pBrowser==NULL)
-		return;
-	if (::IsWindow(pBrowser->Create(_hWnd, CRect(parentRect.left,parentRect.bottom-(parentRect.bottom/3), parentRect.right,parentRect.bottom), _T("about:blank"), WS_CHILD|WS_VISIBLE|WS_BORDER|WS_HSCROLL|WS_VSCROLL)))
+	if(pBrowser!=NULL)
 	{
-		CComVariant vNull;
-		CComVariant vUrl(NOTICURL);
-		(*pBrowser)->Navigate2(&vUrl, &vNull, &vNull, &vNull, &vNull);
+		if (::IsWindow(pBrowser->Create(_hWnd, CRect(parentRect.left,parentRect.bottom-(parentRect.bottom/3), parentRect.right,parentRect.bottom), _T("about:blank"), WS_CHILD|WS_VISIBLE|WS_BORDER|WS_HSCROLL|WS_VSCROLL)))
+		{
+			CComVariant vNull;
+			CComVariant vUrl(NOTICURL);
+			(*pBrowser)->Navigate2(&vUrl, &vNull, &vNull, &vNull, &vNull);
+		}
 	}
 }
 //--------------------------------------------------------------
