@@ -13,12 +13,20 @@
 #define IDB_PNG5                        219
 #define IDB_PNG6                        220
 #define IDB_JPG1                        222
+#define IDB_CPPNG1                      223
+#define IDB_CPPNG2                      224
+#define IDB_CPPNG3                      225
+#define IDB_CPPNG4                      226
+#define IDB_CPPNG5                      227
+#define IDB_CPPNG6                      228
+#define IDD_DIALOG1                     229
+#define IDD_COUPONPOP                   229
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        223
+#define _APS_NEXT_RESOURCE_VALUE        230
 #define _APS_NEXT_COMMAND_VALUE         32775
 #define _APS_NEXT_CONTROL_VALUE         1000
 #define _APS_NEXT_SYMED_VALUE           101

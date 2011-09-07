@@ -21,7 +21,9 @@ public:
 		MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
 		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
 		COMMAND_ID_HANDLER(IDOK, OnOK)
+		MSG_WM_TIMER(OnTimer)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
+		MSG_WM_MOUSEMOVE(OnMouseMove)
 		MESSAGE_HANDLER(WM_PAINT, OnPaint) // 메시지맵은 정의하되, 실제 함수는 선언하지 않아야한다.
 		//컨트롤로 통지 메시지
 		REFLECT_NOTIFICATIONS()
@@ -75,4 +77,12 @@ public:
 	//			버튼의 클릭 메시지 받는다
 	//======================================================//
 	void OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl);
+	//======================================================//
+	//			
+	//======================================================//
+	void OnTimer(UINT_PTR nIDEvent);
+	//======================================================//
+	//			
+	//======================================================//
+	void OnMouseMove(UINT nFlags, CPoint point);
 };

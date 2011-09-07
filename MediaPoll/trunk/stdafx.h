@@ -24,6 +24,7 @@ extern CAppModule _Module;
 #include <atlwin.h>
 // MSG_WM_ 메시지를 사용하기 위한 클래스
 #include <atlcrack.h>
+
 //다이얼로그 기반 기본 클래스
 #include <atlframe.h>
 #include <atlctrls.h>
@@ -61,6 +62,9 @@ using namespace std;
 #include "ObjectCreate/ObjectCreate.h"
 //미디어 플레이어 임포트
 #import <wmp.dll> named_guids raw_interfaces_only
+
+#define  MAINCLOSE_DELAYTIME  11
+
 #if defined _M_IX86
   #pragma comment(linker, "/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='x86' publicKeyToken='6595b64144ccf1df' language='*'\"")
 #elif defined _M_IA64

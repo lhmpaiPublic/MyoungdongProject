@@ -40,15 +40,22 @@ public:
 	CSuperButton couponbtn3;
 	CSuperButton couponbtn4;
 	CSuperButton couponbtn5;
-
 	CSuperButton couponbtn6;
 
 	CWTLIExplorer* pBrowser;
+
+	//경로 저장
+	CString FilePath;
+
+	int timenum;
+	int filenum;
 	//======================================================//
 	//			일반 함수
 	//======================================================//
 	//그림을 다시 그리기 위해서 호출
 	virtual void MainGdiinvalidateRect(CRect* Rc, BOOL bErase);
+
+	CString   ChangeExt(CString sPathName, CString sNewExt, char find=_T('\\'));
 	//=======================================================//
 	//======================================================//
 	//			변수
@@ -72,6 +79,9 @@ public:
 	virtual void DrawPaint();
 	//버튼 클릭 메시지(버튼 클릭 전체)
 	virtual BOOL ButtonClickedMessage(UINT uNotifyCode, int nID);
+
+	//
+	virtual BOOL Timer(UINT_PTR nIDEvent);
 	//=======================================================//
 };
 #endif// __MAINGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

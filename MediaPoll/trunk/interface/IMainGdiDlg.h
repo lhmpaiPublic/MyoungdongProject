@@ -23,6 +23,8 @@ interface IMainGdiDlg
 	virtual void DrawPaint()=0;
 	//버튼 클릭 메시지(버튼 클릭 전체)
 	virtual BOOL ButtonClickedMessage(UINT uNotifyCode, int nID)=0;
+	//
+	virtual BOOL Timer(UINT_PTR nIDEvent)=0;
 };
 
 #endif //__MAINIGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

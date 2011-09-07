@@ -63,7 +63,8 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 	//화면 전체 크기를 얻는다
 	int iX  = GetSystemMetrics(SM_CXSCREEN);
 	int iY  = GetSystemMetrics(SM_CYSCREEN);
-	SetWindowPos(NULL,0,0,iY-200, iY,SWP_SHOWWINDOW);
+	//SetWindowPos(NULL,0,0,iX , iY,SWP_SHOWWINDOW);
+	SetWindowPos(NULL,0,0,1080, 1920,SWP_SHOWWINDOW);
 	//=============================================
 	// 오브젝트 생성
 	//=============================================
@@ -74,9 +75,11 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 	CGdiPlusBitmapResource pBitmap;
 	pBitmap.Load(IDB_PNG2,"PNG");
 	CBitmap bit = pBitmap.GetWinBitmap();
-	CloseBut.Create(m_hWnd, CRect(iX-950, 20, 0, 0),_T("종료"), WS_CHILD | WS_VISIBLE , 0, IDOK);
+	CloseBut.Create(m_hWnd, CRect(1080-90, 20, 0, 0),_T("종료"), WS_CHILD | WS_VISIBLE , 0, IDOK);
 	//이미지(비트맵) 인자로 넘긴다
 	CloseBut.initSuperButton(bit);
+
+	SetTimer(MAINCLOSE_DELAYTIME,20000,NULL);
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -102,6 +105,7 @@ BOOL CMainDlg::CreateObject()
 		//=============================================
 		// UI 초기화(윈도우 핸들을 넘긴다)
 		//=============================================
+		SetWindowPos(NULL,0,0,1080, 1920,SWP_SHOWWINDOW);
 		gdi->initDlg(m_hWnd);
 		//메인클래스 객체 오브젝트 클래스에 저장
 		obj->AddMainGdiDlgObject(gdi);
@@ -178,6 +182,7 @@ void CMainDlg::CloseDialog(int nVal)
 {
 	DestroyWindow();
 	::PostQuitMessage(nVal);
+	KillTimer(MAINCLOSE_DELAYTIME);
 }
 //--------------------------------------------------------------
 //|
@@ -205,4 +210,29 @@ void CMainDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
 		if(gdi->ButtonClickedMessage(uNotifyCode,nID)==FALSE)
 			SetMsgHandled(FALSE);
 	}
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CMainDlg::OnTimer(UINT_PTR nIDEvent)
+{
+	if(gdi)
+	{
+		gdi->Timer(nIDEvent);
+	}
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CMainDlg::OnMouseMove(UINT nFlags, CPoint point)
+{
+	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
+	RECT rc;
+	GetClientRect(&rc);
+	if(rc.top+800>point.y)
+		PostMessage(WM_NCLBUTTONDOWN,HTCAPTION,MAKEWPARAM(point.x, point.y));
 }

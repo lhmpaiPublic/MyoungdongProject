@@ -590,6 +590,38 @@
 				</File>
 			</Filter>
 		</Filter>
+		<Filter
+			Name="CouponPop"
+			>
+			<File
+				RelativePath=".\CouponPop\CouponPopDlg.h"
+				>
+			</File>
+		</Filter>
+		<File
+			RelativePath=".\res\Couponbtn\1.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Couponbtn\2.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Couponbtn\3.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Couponbtn\4.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Couponbtn\5.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Couponbtn\6.png"
+			>
+		</File>
 	</Files>
 	<Globals>
 	</Globals>
