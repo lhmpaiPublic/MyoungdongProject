@@ -11,10 +11,7 @@ CMainGdiDlg::CMainGdiDlg():
 debug(NULL),
 obj(NULL),
 hWnd(NULL),
-pBrowser(NULL),
-pBrowserAd1(NULL),
-pBrowserAd2(NULL),
-pBrowserAd3(NULL)
+pBrowser(NULL)
 {}
 //--------------------------------------------------------------
 //|
@@ -31,14 +28,25 @@ CMainGdiDlg::~CMainGdiDlg()
 //---------------------------------------------------------------
 void CMainGdiDlg::ControlDestroy()
 {
-	TestBut.DestroyWindow();
-	TestStatic.DestroyWindow();
+	couponbtn1.DestroyWindow();
+	
+	couponbtn2.DestroyWindow();
+
+	couponbtn3.DestroyWindow();
+
+	couponbtn4.DestroyWindow();
+
+	couponbtn5.DestroyWindow();
+
+	couponbtn6.DestroyWindow();
+	mpw.DestroyWindow();
 }
 //--------------------------------------------------------------
 //|
 //|선언된 객체를 생성한다
 //|
 //---------------------------------------------------------------
+#define GET_HINSTANCE(hWnd)    ((HINSTANCE)::GetWindowLong((hWnd), GWL_HINSTANCE)) 
 void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 {
 	//========================================
@@ -58,6 +66,7 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 #define ad_herry _T("http://imgnews.naver.net/image/057/2011/08/10/20110810202939_10_0_1094138_12_4_18.jpg")
 
 #define NOTICURL	_T("http://www.imyq.co.kr")
+
 void CMainGdiDlg::initDlg(HWND _hWnd)
 {
 	//========================================
@@ -90,27 +99,45 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	CGdiPlusBitmapResource pBitmap;
  	pBitmap.Load(IDB_PNG5,"PNG");
  	CBitmap bit = pBitmap.GetWinBitmap();
-	//테스트 버튼
-	TestBut.Create(hWnd, CRect(parentRect.left, parentRect.bottom/3, 0, 0),_T("아웃백 3000원"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTONTEST);
-	TestBut.initSuperButton(bit);
+	BITMAP bitmap;
+	::GetObject(bit, sizeof(BITMAP), &bitmap);  
+	couponbtn1.Create(hWnd, CRect(parentRect.left, parentRect.bottom/3, 0, 0),_T("아웃백 3000원"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTONTEST);
+	couponbtn1.initSuperButton(bit);
 
-	//CGdiPlusBitmapResource pBitmap1;
-	//pBitmap1.Load(IDB_JPG1,"JPG");
-	//CBitmap bit1 = pBitmap1.GetWinBitmap();
+	CGdiPlusBitmapResource pBitmap1;
+	pBitmap1.Load(IDB_PNG5,"PNG");
+	CBitmap bit1 = pBitmap1.GetWinBitmap();
+	couponbtn2.Create(hWnd, CRect(parentRect.left, parentRect.bottom/3+bitmap.bmHeight, 0, 0),_T("아웃백 3000원"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTONTEST);
+	couponbtn2.initSuperButton(bit1);
 
-	//TestStatic.Create(hWnd, CRect(100, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
-	//TestStatic.initSuperStatic(bit1);
+ 	CGdiPlusBitmapResource pBitmap2;
+ 	pBitmap2.Load(IDB_PNG5,"PNG");
+	CBitmap bit2 = pBitmap2.GetWinBitmap();
+ 	couponbtn3.Create(hWnd, CRect(parentRect.right/3, parentRect.bottom/3, 0, 0),_T("아웃백 3000원"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTONTEST);
+ 	couponbtn3.initSuperButton(bit2);
 
-	pBrowserAd1 = new CWTLIExplorer();
-	if(pBrowserAd1!=NULL)
-	{
-		if (::IsWindow(pBrowserAd1->Create(_hWnd, CRect(parentRect.left,parentRect.top, parentRect.right,parentRect.bottom/3), _T("about:blank"), WS_CHILD|WS_VISIBLE|WS_BORDER|WS_HSCROLL|WS_VSCROLL)))
-		{
-			CComVariant vNull;
-			CComVariant vUrl(ad_herry);
-			(*pBrowserAd1)->Navigate2(&vUrl, &vNull, &vNull, &vNull, &vNull);
-		}
-	}
+	CGdiPlusBitmapResource pBitmap3;
+	pBitmap3.Load(IDB_PNG5,"PNG");
+	CBitmap bit3 = pBitmap3.GetWinBitmap();
+	couponbtn4.Create(hWnd, CRect(parentRect.right/3, parentRect.bottom/3+bitmap.bmHeight, 0, 0),_T("아웃백 3000원"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTONTEST);
+	couponbtn4.initSuperButton(bit3);
+
+	CGdiPlusBitmapResource pBitmap4;
+	pBitmap4.Load(IDB_PNG5,"PNG");
+	CBitmap bit4 = pBitmap4.GetWinBitmap();
+	couponbtn5.Create(hWnd, CRect(parentRect.right-(parentRect.right/3), parentRect.bottom/3, 0, 0),_T("아웃백 3000원"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTONTEST);
+	couponbtn5.initSuperButton(bit4);
+
+	CGdiPlusBitmapResource pBitmap5;
+	pBitmap5.Load(IDB_PNG5,"PNG");
+	CBitmap bit5 = pBitmap5.GetWinBitmap();
+	couponbtn6.Create(hWnd, CRect(parentRect.right-(parentRect.right/3), parentRect.bottom/3+bitmap.bmHeight, 0, 0),_T("아웃백 3000원"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTONTEST);
+	couponbtn6.initSuperButton(bit5);
+
+
+	//미디어 플레이어
+	mpw.Create(hWnd, CRect(0, 0, parentRect.right, parentRect.bottom/3),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+
 
 	pBrowser = new CWTLIExplorer();//(this->m_hWnd);
 	if(pBrowser!=NULL)
@@ -121,6 +148,22 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 			CComVariant vUrl(NOTICURL);
 			(*pBrowser)->Navigate2(&vUrl, &vNull, &vNull, &vNull, &vNull);
 		}
+	}
+
+	//
+	HRESULT hr = ::CoCreateInstance(WMPLib::CLSID_WindowsMediaPlayer, NULL, CLSCTX_ALL, WMPLib::IID_IWMPPlayer4, (LPVOID*)&pWMP);
+	if (SUCCEEDED(hr)) {
+		pWMP->put_uiMode(L"none");
+		pWMP->get_controls(&pCtrl);
+		pWMP->put_enableContextMenu(FALSE);
+		pWMP->put_stretchToFit(TRUE);
+		pWMP->put_fullScreen(TRUE);
+		AtlAxAttachControl(pWMP, mpw.m_hWnd, NULL);
+		//		BSTR url(L"mms://liveongame.gscdn.com/L1");
+		BSTR url(L"E:\\_VCProject\\MyoungdongProject\\MediaPoll\\trunk\\11.avi");
+		pWMP->put_URL(url);
+		pWMP->get_settings(&pSetting);
+		pSetting->put_volume(100);
 	}
 }
 //--------------------------------------------------------------
@@ -137,6 +180,7 @@ void CMainGdiDlg::DrawPaint()
 //| 버튼 클릭 이벤트 메시지
 //|
 //---------------------------------------------------------------
+
 BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 {
 	BOOL b=FALSE;
@@ -144,6 +188,8 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	{
 	case IDC_SUPERBUTTONTEST:
 		{
+			BSTR url(L"E:\\_VCProject\\MyoungdongProject\\MediaPoll\\trunk\\team04chr01homerun04.avi");
+			pWMP->put_URL(url);
 		}break;
 	}
 	return b;

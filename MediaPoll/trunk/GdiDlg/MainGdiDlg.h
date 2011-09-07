@@ -29,13 +29,21 @@ public:
 	//======================================================//
 	//			버튼 객체
 	//======================================================//
+	CComPtr<WMPLib::IWMPPlayer4> pWMP;
+	CComPtr<WMPLib::IWMPControls> pCtrl;
+	CComPtr<WMPLib::IWMPSettings> pSetting;
+	//
+	CSuperStatic mpw;
 	//모드 변경 버튼
-	CSuperButton TestBut;
-	CSuperStatic TestStatic;
+	CSuperButton couponbtn1;
+	CSuperButton couponbtn2;
+	CSuperButton couponbtn3;
+	CSuperButton couponbtn4;
+	CSuperButton couponbtn5;
+
+	CSuperButton couponbtn6;
+
 	CWTLIExplorer* pBrowser;
-	CWTLIExplorer* pBrowserAd1;
-	CWTLIExplorer* pBrowserAd2;
-	CWTLIExplorer* pBrowserAd3;
 	//======================================================//
 	//			일반 함수
 	//======================================================//
@@ -50,6 +58,7 @@ public:
 	LOGFONT fontinfo;
 	//폰트 칼라
 	COLORREF fontcolor;
+
 	//======================================================//
 	//			인터페이스 선언 재 정의 함수
 	//======================================================//

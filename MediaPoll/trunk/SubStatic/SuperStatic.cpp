@@ -190,7 +190,6 @@ void CSuperStatic::DrawStatic(CDC * pDC, UINT state)
 	CDC * pMemDC = new CDC;
 	pMemDC -> CreateCompatibleDC(pDC->m_hDC);
 	CBitmap pOldBitmap;
-
 	SIZE bmSize;
 	staticimage[mgnum].GetSize(bmSize);
 	pOldBitmap = pMemDC -> SelectBitmap(staticimage[mgnum]);
@@ -296,18 +295,21 @@ int CSuperStatic::OnCreate(LPCREATESTRUCT lpCreateStruct)
 //---------------------------------------------------------------
 BOOL CSuperStatic::OnEraseBkgnd(CDCHandle dc)
 {
-	// create memory DC
-	dc.SetBkColor(RGB(255,0,0));
-	CDC * pMemDC = new CDC;
-	pMemDC -> CreateCompatibleDC(dc.m_hDC);
-	CBitmap pOldBitmap;
+	if(staticimage.size()!=0)
+	{
+		// create memory DC
+		dc.SetBkColor(RGB(255,0,0));
+		CDC * pMemDC = new CDC;
+		pMemDC -> CreateCompatibleDC(dc.m_hDC);
+		CBitmap pOldBitmap;
 
-	SIZE bmSize;
-	staticimage[mgnum].GetSize(bmSize);
-	pOldBitmap = pMemDC -> SelectBitmap(staticimage[mgnum]);
-	dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
-	pMemDC -> SelectBitmap(pOldBitmap);
-	delete pMemDC;
+		SIZE bmSize;
+		staticimage[mgnum].GetSize(bmSize);
+		pOldBitmap = pMemDC -> SelectBitmap(staticimage[mgnum]);
+		dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+		pMemDC -> SelectBitmap(pOldBitmap);
+		delete pMemDC;
+	}
 	return TRUE;
 }
 //--------------------------------------------------------------
