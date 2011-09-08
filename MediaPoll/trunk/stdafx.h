@@ -44,6 +44,7 @@ using namespace std;
 
 //#include <mpconfig.h>
 
+#include "MultiMediaTimer/MultiMediaTimer.h"
 #include "TempletHelper/TempletHelper.h"
 #include "ImageLoadApi/ImageLoadApi.h"
 //Àü¿ª API
@@ -64,8 +65,6 @@ using namespace std;
 #import <wmp.dll> named_guids raw_interfaces_only
 
 #define  MAINCLOSE_DELAYTIME  11
-
-#include "MultiMediaTimer.h"
 
 #if defined _M_IX86
   #pragma comment(linker, "/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='x86' publicKeyToken='6595b64144ccf1df' language='*'\"")

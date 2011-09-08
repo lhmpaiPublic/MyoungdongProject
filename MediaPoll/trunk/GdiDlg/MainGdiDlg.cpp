@@ -31,7 +31,6 @@ CMainGdiDlg::~CMainGdiDlg()
 //---------------------------------------------------------------
 void CMainGdiDlg::ControlDestroy()
 {
-	m_Timer.StopTimer();
 	couponbtn1.DestroyWindow();
 	couponbtn2.DestroyWindow();
 	couponbtn3.DestroyWindow();
@@ -174,15 +173,6 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 		pWMP->get_settings(&pSetting);
 		pSetting->put_volume(100);
 	}
-
-	m_Timer.SetTimerOwner(this); 
-	if(!m_Timer.SetInterval(20000)) 
-	{ 
-		return; 
-	} 
-	m_Timer.SetCount(-1); 
-	m_Timer.StartTimer(); 
-
 }
 CString   CMainGdiDlg::ChangeExt(CString sPathName, CString sNewExt, char find)
 {
@@ -194,27 +184,6 @@ CString   CMainGdiDlg::ChangeExt(CString sPathName, CString sNewExt, char find)
 	else
 		sResult = sPathName.Left(nPos)+find+sNewExt;
 	return sResult;
-}
-//--------------------------------------------------------------
-//|
-//|
-//|
-//---------------------------------------------------------------
-void CMainGdiDlg::OnMMTimer(UINT uID)
-{
-	if(filenum==1){
-		if(timenum>2)
-		{
-			filenum=0; timenum=0;
-			file = ChangeExt(FilePath, filename[filenum]);
-			pWMP->put_URL(file.AllocSysString());
-		}
-		timenum++;
-	}else{
-		filenum=1;timenum=0;
-		file = ChangeExt(FilePath, filename[filenum]);
-		pWMP->put_URL(file.AllocSysString());
-	}
 }
 
 //--------------------------------------------------------------
@@ -300,20 +269,20 @@ BOOL CMainGdiDlg::Timer(UINT_PTR nIDEvent)
 	case MAINCLOSE_DELAYTIME:
 		{
 			b=true;
-// 			if(filenum==1){
-// 				if(timenum>2)
-// 				{
-// 					filenum=0; timenum=0;
-// 					file = ChangeExt(FilePath, filename[filenum]);
-// 					pWMP->put_URL(file.AllocSysString());
-// 				}
-// 				timenum++;
-// 			}else{
-// 				filenum=1;timenum=0;
-// 				file = ChangeExt(FilePath, filename[filenum]);
-// 				pWMP->put_URL(file.AllocSysString());
-// 			}
-		}
+			if(filenum==1){
+				if(timenum>2)
+				{
+					filenum=0; timenum=0;
+					file = ChangeExt(FilePath, filename[filenum]);
+					pWMP->put_URL(file.AllocSysString());
+				}
+				timenum++;
+			}else{
+				filenum=1;timenum=0;
+				file = ChangeExt(FilePath, filename[filenum]);
+				pWMP->put_URL(file.AllocSysString());
+			}
+ 		}
 		break;
 	}
 	return b;

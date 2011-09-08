@@ -4,6 +4,7 @@
 
 #pragma once
 
+#define WM_USERTIMER WM_USER + 100
 class CMainDlg : public CDialogImpl<CMainDlg>, public CUpdateUI<CMainDlg>,
 		public CMessageFilter, public CIdleHandler
 {
@@ -20,6 +21,7 @@ public:
 	BEGIN_MSG_MAP(CMainDlg)
 		MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
 		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
+		MESSAGE_HANDLER(WM_USERTIMER, OnUserTimer)
 		COMMAND_ID_HANDLER(IDOK, OnOK)
 		MSG_WM_TIMER(OnTimer)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
@@ -85,4 +87,13 @@ public:
 	//			
 	//======================================================//
 	void OnMouseMove(UINT nFlags, CPoint point);
+	//======================================================//
+	//			
+	//======================================================//
+	LRESULT OnUserTimer(UINT uMsg, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
+	//======================================================//
+	//			
+	//======================================================//
+	CMultiMediaTimer<CMainDlg> m_Timer;
+	void OnMMTimer(UINT uID); 
 };

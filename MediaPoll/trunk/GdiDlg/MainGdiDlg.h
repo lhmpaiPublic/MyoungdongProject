@@ -66,11 +66,6 @@ public:
 	//폰트 칼라
 	COLORREF fontcolor;
 
-	CMultiMediaTimer<CMainGdiDlg> m_Timer;
-	void OnMMTimer(UINT uID); 
-
-
-
 	//======================================================//
 	//			인터페이스 선언 재 정의 함수
 	//======================================================//

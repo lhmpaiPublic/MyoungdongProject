@@ -79,7 +79,14 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 	//이미지(비트맵) 인자로 넘긴다
 	CloseBut.initSuperButton(bit);
 
-	SetTimer(MAINCLOSE_DELAYTIME,20000,NULL);
+	//동영상 바꾸기 타이머
+	m_Timer.SetTimerOwner(this); 
+	if(!m_Timer.SetInterval(20000)) 
+	{ 
+		return TRUE; 
+	} 
+	m_Timer.SetCount(-1); 
+	m_Timer.StartTimer(); 
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -123,6 +130,7 @@ BOOL CMainDlg::CreateObject()
 //---------------------------------------------------------------
 void CMainDlg::Release()
 {
+	m_Timer.StopTimer();
 	if(obj)
 	{
 		obj->KillObject();
@@ -220,6 +228,7 @@ void CMainDlg::OnTimer(UINT_PTR nIDEvent)
 {
 	if(gdi)
 	{
+		 KillTimer(MAINCLOSE_DELAYTIME);
 		gdi->Timer(nIDEvent);
 	}
 }
@@ -235,4 +244,26 @@ void CMainDlg::OnMouseMove(UINT nFlags, CPoint point)
 	GetClientRect(&rc);
 	if(rc.top+800>point.y)
 		PostMessage(WM_NCLBUTTONDOWN,HTCAPTION,MAKEWPARAM(point.x, point.y));
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CMainDlg::OnMMTimer(UINT uID)
+{
+	PostMessage(WM_USERTIMER);
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+LRESULT CMainDlg::OnUserTimer(UINT uMsg, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	if(gdi)
+	{
+		gdi->Timer(MAINCLOSE_DELAYTIME);
+	}
+	return S_OK;
 }
