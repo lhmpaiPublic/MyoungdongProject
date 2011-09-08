@@ -81,7 +81,7 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 
 	//동영상 바꾸기 타이머
 	m_Timer.SetTimerOwner(this); 
-	if(!m_Timer.SetInterval(20000)) 
+	if(!m_Timer.SetInterval(2000)) 
 	{ 
 		return TRUE; 
 	} 

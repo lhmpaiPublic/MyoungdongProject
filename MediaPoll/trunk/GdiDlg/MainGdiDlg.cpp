@@ -111,25 +111,25 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	CGdiPlusBitmapResource pBitmap1;
 	pBitmap1.Load(IDB_CPPNG2,"PNG");
 	CBitmap bit1 = pBitmap1.GetWinBitmap();
-	couponbtn2.Create(hWnd, CRect(parentRect.left, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_2);
+	couponbtn2.Create(hWnd, CRect(imgX, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_3);
 	couponbtn2.initSuperButton(bit1);
 
- 	CGdiPlusBitmapResource pBitmap2;
- 	pBitmap2.Load(IDB_CPPNG3,"PNG");
+	CGdiPlusBitmapResource pBitmap2;
+	pBitmap2.Load(IDB_CPPNG3,"PNG");
 	CBitmap bit2 = pBitmap2.GetWinBitmap();
- 	couponbtn3.Create(hWnd, CRect(imgX, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_3);
- 	couponbtn3.initSuperButton(bit2);
+	couponbtn3.Create(hWnd, CRect(imgX*2, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_5);
+	couponbtn3.initSuperButton(bit2);
 
 	CGdiPlusBitmapResource pBitmap3;
 	pBitmap3.Load(IDB_CPPNG4,"PNG");
 	CBitmap bit3 = pBitmap3.GetWinBitmap();
-	couponbtn4.Create(hWnd, CRect(imgX, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_4);
+	couponbtn4.Create(hWnd, CRect(parentRect.left, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_2);
 	couponbtn4.initSuperButton(bit3);
 
 	CGdiPlusBitmapResource pBitmap4;
 	pBitmap4.Load(IDB_CPPNG5,"PNG");
 	CBitmap bit4 = pBitmap4.GetWinBitmap();
-	couponbtn5.Create(hWnd, CRect(imgX*2, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_5);
+	couponbtn5.Create(hWnd, CRect(imgX, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_4);
 	couponbtn5.initSuperButton(bit4);
 
 	CGdiPlusBitmapResource pBitmap5;
@@ -269,18 +269,31 @@ BOOL CMainGdiDlg::Timer(UINT_PTR nIDEvent)
 	case MAINCLOSE_DELAYTIME:
 		{
 			b=true;
-			if(filenum==1){
-				if(timenum>2)
-				{
-					filenum=0; timenum=0;
-					file = ChangeExt(FilePath, filename[filenum]);
-					pWMP->put_URL(file.AllocSysString());
-				}
-				timenum++;
-			}else{
-				filenum=1;timenum=0;
+// 			if(filenum==1){
+// 				if(timenum>2)
+// 				{
+// 					filenum=0; timenum=0;
+// 					file = ChangeExt(FilePath, filename[filenum]);
+// 					pWMP->put_URL(file.AllocSysString());
+// 				}
+// 				timenum++;
+// 			}else{
+// 				filenum=1;timenum=0;
+// 				file = ChangeExt(FilePath, filename[filenum]);
+// 				pWMP->put_URL(file.AllocSysString());
+// 			}
+			WMPLib::WMPPlayState state;
+			pWMP->get_playState(&state);
+			if(state==WMPLib::wmppsStopped)
+			{
+				filenum++;
+				filenum%=2;
 				file = ChangeExt(FilePath, filename[filenum]);
 				pWMP->put_URL(file.AllocSysString());
+			}
+			else if(state==WMPLib::wmppsPlaying)
+			{
+				debug->Write(_T("playing"));
 			}
  		}
 		break;

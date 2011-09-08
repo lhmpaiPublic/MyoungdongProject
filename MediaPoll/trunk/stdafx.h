@@ -44,11 +44,12 @@ using namespace std;
 
 //#include <mpconfig.h>
 
-#include "MultiMediaTimer/MultiMediaTimer.h"
 #include "TempletHelper/TempletHelper.h"
 #include "ImageLoadApi/ImageLoadApi.h"
 //전역 API
 #include "GlobalApi/GlobalApi.h"
+//MultiTimer
+#include "MultiMediaTimer/MultiMediaTimer.h"
 //리소스 해더파일
 #include "resource.h"
 //윈도우 베이스 클래스
@@ -61,6 +62,8 @@ using namespace std;
 #include "interface/interface.h"
 //로고 디버그 & 텍스트 출력
 #include "ObjectCreate/ObjectCreate.h"
+//시리얼 통신
+#include "Serial/Serial.h"
 //미디어 플레이어 임포트
 #import <wmp.dll> named_guids raw_interfaces_only
 

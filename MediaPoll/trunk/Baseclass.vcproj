@@ -602,9 +602,29 @@
 			Name="MultiMediaTimer"
 			>
 			<File
-				RelativePath=".\MultiMediaTimer.h"
+				RelativePath=".\MultiMediaTimer\MultiMediaTimer.h"
 				>
 			</File>
+		</Filter>
+		<Filter
+			Name="Serial"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\Serial\Serial.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\Serial\Serial.cpp"
+					>
+				</File>
+			</Filter>
 		</Filter>
 		<File
 			RelativePath=".\res\Couponbtn\1.png"
