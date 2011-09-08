@@ -598,6 +598,14 @@
 				>
 			</File>
 		</Filter>
+		<Filter
+			Name="MultiMediaTimer"
+			>
+			<File
+				RelativePath=".\MultiMediaTimer.h"
+				>
+			</File>
+		</Filter>
 		<File
 			RelativePath=".\res\Couponbtn\1.png"
 			>
