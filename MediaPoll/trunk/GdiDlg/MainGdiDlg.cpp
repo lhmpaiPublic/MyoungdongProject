@@ -13,7 +13,6 @@ debug(NULL),
 obj(NULL),
 hWnd(NULL),
 pBrowser(NULL),
-timenum(0),
 filenum(0)
 {}
 //--------------------------------------------------------------
@@ -31,6 +30,9 @@ CMainGdiDlg::~CMainGdiDlg()
 //---------------------------------------------------------------
 void CMainGdiDlg::ControlDestroy()
 {
+	//컴포트 닫기
+	nfcserial.Close();
+
 	couponbtn1.DestroyWindow();
 	couponbtn2.DestroyWindow();
 	couponbtn3.DestroyWindow();
@@ -173,6 +175,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 		pWMP->get_settings(&pSetting);
 		pSetting->put_volume(100);
 	}
+	nfcserial.Open(3);
 }
 CString   CMainGdiDlg::ChangeExt(CString sPathName, CString sNewExt, char find)
 {
@@ -200,7 +203,7 @@ void CMainGdiDlg::DrawPaint()
 //| 버튼 클릭 이벤트 메시지
 //|
 //---------------------------------------------------------------
-
+CString sendd = _T("NFC");
 BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 {
 	BOOL b=FALSE;
@@ -208,10 +211,31 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	{
 	case IDC_COUPONBUT_1:
 		{
-			CCouponPopDlg dlg;
-			dlg.init(IDB_CPPNG1);
-			dlg.DoModal();
+// 			CCouponPopDlg dlg;
+// 			dlg.init(IDB_CPPNG1);
+// 			dlg.DoModal();
 			b=TRUE;
+
+			char *buffer = (char*)malloc(32);
+			memset(buffer, NULL, 32 * sizeof(char));
+
+			byte first, second;
+
+			buffer[0] = 0x02;
+			buffer[1] = 0x00;
+			buffer[2] = 0x01;
+			buffer[3] = 0x01;
+
+			ComputeCrc(&buffer[1], 3, &first, &second);
+			buffer[4] = first;
+			buffer[5] = second;
+			
+			int sendsize = nfcserial.SendData(buffer, 6);
+			CString str;
+			str.Format(_T("%d"),sendsize);
+			debug->Write(str.GetBuffer(0));
+
+			delete(buffer);
 		}break;
 	case IDC_COUPONBUT_2:
 		{
@@ -261,6 +285,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 //|
 //|
 //---------------------------------------------------------------
+
 BOOL CMainGdiDlg::Timer(UINT_PTR nIDEvent)
 {
 	BOOL b=FALSE;
@@ -269,19 +294,6 @@ BOOL CMainGdiDlg::Timer(UINT_PTR nIDEvent)
 	case MAINCLOSE_DELAYTIME:
 		{
 			b=true;
-// 			if(filenum==1){
-// 				if(timenum>2)
-// 				{
-// 					filenum=0; timenum=0;
-// 					file = ChangeExt(FilePath, filename[filenum]);
-// 					pWMP->put_URL(file.AllocSysString());
-// 				}
-// 				timenum++;
-// 			}else{
-// 				filenum=1;timenum=0;
-// 				file = ChangeExt(FilePath, filename[filenum]);
-// 				pWMP->put_URL(file.AllocSysString());
-// 			}
 			WMPLib::WMPPlayState state;
 			pWMP->get_playState(&state);
 			if(state==WMPLib::wmppsStopped)
@@ -298,6 +310,22 @@ BOOL CMainGdiDlg::Timer(UINT_PTR nIDEvent)
  		}
 		break;
 	}
+	if(nfcserial.IsOpened())
+	{
+		debug->Write(_T("serial open"));
+		TCHAR data[MAX_PATH];
+		memset(data,NULL,MAX_PATH*sizeof(TCHAR));
+		int len = nfcserial.ReadData(data, MAX_PATH);
+		if(len>0)
+		{
+			CString str;
+			str.Format(_T("길이:%d"),len);
+			debug->Write(str.GetBuffer(0));
+			CString str2="data:";
+			str2+=CTypeChangHelp::byteToHexbyteValue(data, len);
+			debug->Write(str2.GetBuffer(0));
+		}
+	}
 	return b;
 }
 //--------------------------------------------------------------
@@ -310,4 +338,27 @@ void CMainGdiDlg::MainGdiinvalidateRect(CRect* Rc, BOOL bErase)
 	InvalidateRect(hWnd, Rc, bErase);
 	//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 	UpdateWindow(hWnd);
+}
+
+unsigned short CMainGdiDlg::UpdateCrc(unsigned char ch, unsigned short *lpwCrc)
+{
+	ch = (ch^(unsigned char)((*lpwCrc) & 0x00FF));
+	ch = (ch^(ch<<4));
+	*lpwCrc = (*lpwCrc >> 8)^((unsigned short)ch << 8)^((unsigned short)ch<<3)^((unsigned short)ch>>4);
+	return(*lpwCrc);
+}
+
+void CMainGdiDlg::ComputeCrc(char *Data, int Length, BYTE *TransmitFirst, BYTE *TransmitSecond)
+{
+	unsigned char chBlock;
+	unsigned short wCrc;
+	wCrc = 0xFFFF; /* ISO/IEC 13239 (formerly ISO/IEC 3309) */
+	do {
+		chBlock = *Data++;
+		UpdateCrc(chBlock, &wCrc);
+	} while (--Length);
+	wCrc = ~wCrc; /* ISO/IEC 13239 (formerly ISO/IEC 3309) */
+	*TransmitFirst = (BYTE) (wCrc & 0xFF);
+	*TransmitSecond = (BYTE) ((wCrc >> 8) & 0xFF);
+	return;
 }

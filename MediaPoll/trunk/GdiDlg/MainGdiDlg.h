@@ -46,9 +46,10 @@ public:
 
 	//경로 저장
 	CString FilePath;
-
-	int timenum;
 	int filenum;
+
+	//시리얼 통신 클래스
+	CSerial nfcserial;
 	//======================================================//
 	//			일반 함수
 	//======================================================//
@@ -83,5 +84,7 @@ public:
 	//
 	virtual BOOL Timer(UINT_PTR nIDEvent);
 	//=======================================================//
+	unsigned short UpdateCrc(unsigned char ch, unsigned short *lpwCrc);
+	void ComputeCrc(char *Data, int Length, BYTE *TransmitFirst, BYTE *TransmitSecond);
 };
 #endif// __MAINGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

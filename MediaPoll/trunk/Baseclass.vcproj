@@ -626,6 +626,38 @@
 				</File>
 			</Filter>
 		</Filter>
+		<Filter
+			Name="Parser"
+			>
+			<File
+				RelativePath=".\Parser\aqKeyRecord.h"
+				>
+			</File>
+		</Filter>
+		<Filter
+			Name="HelpClass"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\HelpClass\MyHelpClass.h"
+					>
+				</File>
+				<File
+					RelativePath=".\HelpClass\TypeChangeHelp.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\HelpClass\TypeChangeHelp.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
 		<File
 			RelativePath=".\res\Couponbtn\1.png"
 			>

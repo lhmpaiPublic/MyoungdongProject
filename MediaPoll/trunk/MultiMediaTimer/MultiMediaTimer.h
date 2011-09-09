@@ -5,7 +5,6 @@
 
 #include <mmsystem.h> 
 
-
 template<class TWindow> 
 class CMultiMediaTimer 
 { 

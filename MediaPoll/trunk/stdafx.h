@@ -46,6 +46,8 @@ using namespace std;
 
 #include "TempletHelper/TempletHelper.h"
 #include "ImageLoadApi/ImageLoadApi.h"
+//Help Class
+#include "HelpClass/MyHelpClass.h"
 //Àü¿ª API
 #include "GlobalApi/GlobalApi.h"
 //MultiTimer
