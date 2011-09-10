@@ -278,3 +278,58 @@ CBitmap CGdiPlusBitmapResource::GetWinBitmap()
 	m_pBitmap->GetHBITMAP(RGB(0,0,0),&bit);
 	return bit;
 }
+
+// BLENDFUNCTION bf;
+// bf.BlendOp = AC_SRC_OVER;
+// bf.BlendFlags =0;
+// bf.SourceConstantAlpha = 150;   // 0: 투명, 255: 불투명
+// bf.AlphaFormat=0;
+// 
+// 
+// dc.AlphaBlend(bmpInfo.bmWidth*2, 20,
+// 			  bmpInfo.bmWidth, bmpInfo.bmHeight,
+// 			  &MemDC,
+// 			  0,0,
+// 			  bmpInfo.bmWidth, bmpInfo.bmHeight,
+// 			  bf);
+
+
+// void CBmpOutDemoView::OnPaint()
+// {
+// 	CPaintDC dc(this); // device context for painting
+// 
+// 	CDC MemDC;
+// 	BITMAP bmpInfo;
+// 	MemDC.CreateCompatibleDC(&dc);
+// 
+// 	CBitmap bmp;
+// 	CBitmap* pOldBmp = NULL;
+// 	bmp.LoadBitmapW(IDB_BITMAP1);
+// 
+// 	bmp.GetBitmap(&bmpInfo);
+// 	pOldBmp = MemDC.SelectObject(&bmp);
+// 
+// 
+// 
+// 	dc.StretchBlt(20, 20,
+// 		bmpInfo.bmWidth*2, bmpInfo.bmHeight*2,
+// 		&MemDC,
+// 		0, 0,
+// 		bmpInfo.bmWidth, bmpInfo.bmHeight,
+// 		SRCCOPY); // 래스터 연산 값
+// 
+// 
+// 
+// 	dc.TransparentBlt(bmpInfo.bmWidth*2, 20,
+// 		bmpInfo.bmWidth*2, bmpInfo.bmHeight*2,
+// 		&MemDC,
+// 		0, 0,
+// 		bmpInfo.bmWidth, bmpInfo.bmHeight,
+// 		RGB(2,2,0)); //투명 처리될 색상의 RGB값
+// 
+// 
+// 
+// 	MemDC.SelectObject(pOldBmp);
+// 
+// }
+

@@ -4,6 +4,8 @@
 
 #pragma once
 
+
+LPCWSTR gifname[] = {L"coupongif1.gif", L"coupongif2.gif", L"coupongif3.gif", L"coupongif4.gif", L"coupongif5.gif", L"coupongif6.gif"};
 class CCouponPopDlg : public CDialogImpl<CCouponPopDlg>, public CMessageFilter
 {
 public:
@@ -20,11 +22,12 @@ public:
 
 	CSuperButton couponbtnx;
 	CSuperStatic couponpopimg;
+	// GDI+
+	ImageEx*			m_image;
 	//======================================================//
 	//			
 	//======================================================//
 	CMultiMediaTimer<CCouponPopDlg> m_Timer;
-	UINT imgid;
 // Handler prototypes (uncomment arguments if needed):
 //	LRESULT MessageHandler(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 //	LRESULT CommandHandler(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
@@ -32,7 +35,9 @@ public:
 
 	void init(UINT id)
 	{
-		imgid=id;
+		m_image = NULL;
+		// GDI+
+		m_image = new ImageEx(gifname[id]);
 	}
 	LRESULT OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 	{
@@ -47,20 +52,17 @@ public:
 		int Ybtnpos = 10; 
 		couponbtnx.Create(m_hWnd, CRect(Xbtnpos, Ybtnpos, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_X);
 		couponbtnx.initSuperButton(bitx);
+		//couponbtnx.SetAlpaColor(RGB(255,255,255));
 
-		//CenterWindow(GetParent());
-		CGdiPlusBitmapResource pBitmap;
-		pBitmap.Load(imgid,"PNG");
-		CBitmap bit = pBitmap.GetWinBitmap();
-		BITMAP bitmap;
-		::GetObject(bit, sizeof(BITMAP), &bitmap); 
-		int imgX = bitmap.bmWidth;
-		int imgY = bitmap.bmHeight;
+		
+		CSize size = m_image->GetSize();
+
 		int Xcenter = 0;
 		int Ycenter = 826;
- 		couponpopimg.Create(this->m_hWnd, CRect(0, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
- 		couponpopimg.initSuperStatic(pBitmap.GetWinBitmap());
-		SetWindowPos(NULL, CRect(Xcenter, Ycenter, Xcenter+imgX, Ycenter+imgY), 0);
+ 		couponpopimg.Create(this->m_hWnd, CRect(0, 0, size.cx, size.cy),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+		m_image->InitAnimation(couponpopimg.m_hWnd, CPoint(0,0));
+ 		//couponpopimg.initSuperStatic(pBitmap.GetWinBitmap());
+		SetWindowPos(NULL, CRect(Xcenter, Ycenter, Xcenter+size.cx, Ycenter+size.cy), 0);
 
 		//종료 타이머
 		m_Timer.SetTimerOwner(this); 
@@ -83,6 +85,8 @@ public:
 	}
 	LRESULT OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 	{
+		// GDI+
+		delete m_image;
 		couponbtnx.DestroyWindow();
 		couponpopimg.DestroyWindow();
 		EndDialog(wID);

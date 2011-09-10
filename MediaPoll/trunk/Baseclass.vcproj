@@ -250,6 +250,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\res\gif1.bin"
+				>
+			</File>
+			<File
 				RelativePath=".\res\ImageFile\shin.jpg"
 				>
 			</File>
@@ -541,6 +545,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\ImageLoadApi\ImageEx.h"
+					>
+				</File>
+				<File
 					RelativePath=".\ImageLoadApi\ImageLoadApi.h"
 					>
 				</File>
@@ -550,6 +558,10 @@
 				>
 				<File
 					RelativePath=".\ImageLoadApi\GdiPlusBitmap.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ImageLoadApi\ImageEx.cpp"
 					>
 				</File>
 			</Filter>
@@ -715,6 +727,30 @@
 			</Filter>
 		</Filter>
 		<File
+			RelativePath=".\res\CouponGif\01.gif"
+			>
+		</File>
+		<File
+			RelativePath=".\res\CouponGif\02.gif"
+			>
+		</File>
+		<File
+			RelativePath=".\res\CouponGif\03.gif"
+			>
+		</File>
+		<File
+			RelativePath=".\res\CouponGif\04.gif"
+			>
+		</File>
+		<File
+			RelativePath=".\res\CouponGif\05.gif"
+			>
+		</File>
+		<File
+			RelativePath=".\res\CouponGif\06.gif"
+			>
+		</File>
+		<File
 			RelativePath=".\res\CouponBigImg\1.png"
 			>
 		</File>
@@ -736,6 +772,10 @@
 		</File>
 		<File
 			RelativePath=".\res\CouponBigImg\6.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\CouponGif\hearts.gif"
 			>
 		</File>
 		<File

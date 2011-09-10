@@ -71,12 +71,6 @@ END
 // PNG
 //
 
-IDB_PNG1                PNG                     "res\\ButtonFile\\1.png"
-IDB_PNG2                PNG                     "res\\ButtonFile\\2.png"
-IDB_PNG3                PNG                     "res\\ButtonFile\\3.png"
-IDB_PNG4                PNG                     "res\\ButtonFile\\4.png"
-IDB_PNG5                PNG                     "res\\ButtonFile\\5.png"
-IDB_PNG6                PNG                     "res\\ButtonFile\\6.png"
 IDB_CPPNG1              PNG                     "res\\Couponbtn\\1.png"
 IDB_CPPNG2              PNG                     "res\\Couponbtn\\2.png"
 IDB_CPPNG3              PNG                     "res\\Couponbtn\\3.png"

@@ -18,7 +18,8 @@
 //---------------------------------------------------------------
 CSuperButton::CSuperButton(void):
 mgnum(0),
-bNeedImage(TRUE)
+bNeedImage(TRUE),
+alpcolor(NULL)
 #ifndef WINCE
 ,m_bTracking(FALSE)
 ,m_bHover(FALSE)
@@ -181,8 +182,16 @@ void CSuperButton::DrawItem(LPDRAWITEMSTRUCT lpdis)
 		delete pMemDC;
 		bNeedImage=FALSE;
 	}
-	DrawButton(&dc,lpdis->itemState);
+// 	if(alpcolor)
+// 	{
+		DrawButton(&dc,lpdis->itemState);
+// 	}
+// 	else
+// 	{
+// 		DrawButtonTransparentBlt(&dc,lpdis->itemState);
+// 	}
 }
+
 //--------------------------------------------------------------
 //|
 //|그려주는 함수
@@ -224,6 +233,53 @@ void CSuperButton::DrawButton(CDC * pDC, UINT state)
 	pDC -> BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
 	pMemDC -> SelectBitmap(pOldBitmap);
 	delete pMemDC;
+}
+void CSuperButton::DrawButtonTransparentBlt(CDC * pDC, UINT state)
+{
+	if(butimage.size()<BUT_MAXNUM)
+		return;
+	if (state & ODS_DISABLED)
+	{
+		mgnum=3;
+	}
+	else 
+	{
+		if (state & ODS_SELECTED)
+		{
+			mgnum=2;
+		}
+		else
+		{
+#ifndef WINCE
+			if (m_bHover)
+				mgnum=1;
+			else 
+#endif //WINCE
+				mgnum=0;
+		}	
+	}
+	// create memory DC
+	pDC->SetBkColor(RGB(255,0,0));
+	CDC * pMemDC = new CDC;
+	pMemDC -> CreateCompatibleDC(pDC->m_hDC);
+	CBitmap pOldBitmap;
+
+	SIZE bmSize;
+	butimage[mgnum].GetSize(bmSize);
+	pOldBitmap = pMemDC -> SelectBitmap(butimage[mgnum]);
+	pDC -> BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+	pDC ->TransparentBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0, 0,bmSize.cx, bmSize.cy,	*alpcolor); //투명 처리될 색상의 RGB값
+	pMemDC -> SelectBitmap(pOldBitmap);
+	delete pMemDC;
+}
+//--------------------------------------------------------------
+//|
+//|Alpa 설정
+//|
+//---------------------------------------------------------------
+void CSuperButton::SetAlpaColor(COLORREF _alpacolor)
+{
+	alpcolor=new COLORREF; *alpcolor= _alpacolor;
 }
 //--------------------------------------------------------------
 //|
@@ -359,6 +415,10 @@ LRESULT CSuperButton::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPara
 //---------------------------------------------------------------
 void CSuperButton::butClear()
 {
+	if(alpcolor)
+	{
+		delete alpcolor; alpcolor=NULL;
+	}
 	for (int but=0; but<(int)butimage.size(); but++)
 	{
 		DeleteObject(butimage[but]);

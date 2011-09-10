@@ -21,6 +21,8 @@ class CSuperButton : public CWindowImpl<CSuperButton, CButton>, public COwnerDra
 	int mgnum;
 	//비트맵 버튼 이미지 저장
 	VECBITHANDLE butimage;
+
+	COLORREF* alpcolor;
 #ifndef WINCE
 	//버튼의 후버를 위한 함수
 	BOOL m_bTracking;
@@ -57,6 +59,8 @@ public:
 	void DrawItem(LPDRAWITEMSTRUCT lpdis);
 	//버튼 그리기;
 	void DrawButton(CDC * pDC, UINT state);
+	//버튼 투명 처리 그리기
+	void DrawButtonTransparentBlt(CDC * pDC, UINT state);
 	//텍스트를 쓰는 함수
 	void DrawWhiteText(CDC* pDC, SIZE bmSize);
 	//서브클래싱 함수
@@ -71,6 +75,8 @@ public:
 	void butClear();
 	//
 	BOOL DivideHbitmap(CBitmap hbit);
+	//alpa 색상 설정
+	void SetAlpaColor(COLORREF _alpacolor);
 #ifndef WINCE
 	//버튼의 후버를 위한 함수
 	void OnMouseHover(WPARAM wParam, CPoint ptPos);

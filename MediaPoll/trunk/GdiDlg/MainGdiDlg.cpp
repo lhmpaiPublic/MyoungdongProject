@@ -220,6 +220,11 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 			(*pBrowser)->Navigate2(&vUrl, &vNull, &vNull, &vNull, &vNull);
 		}
 	}
+	HRSRC		hSource = NULL;
+	//hSource = FindResource(_Module.GetModuleInstance(), MAKEINTRESOURCE(IDR_GIF2), "GIF");
+	//if(hSource){
+	//	hSource;
+	//}
 }
 CString   CMainGdiDlg::ChangeExt(CString sPathName, CString sNewExt, char find)
 {
@@ -279,7 +284,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM1;
 			CCouponPopDlg dlg;
-			dlg.init(IDB_CPPNGBIG1);
+			dlg.init(COUPON_COMMANDNUM1);
 			dlg.DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -290,7 +295,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM2;
 			CCouponPopDlg dlg;
-			dlg.init(IDB_CPPNGBIG2);
+			dlg.init(COUPON_COMMANDNUM2);
 			dlg.DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -302,7 +307,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM3;
 			CCouponPopDlg dlg;
-			dlg.init(IDB_CPPNGBIG3);
+			dlg.init(COUPON_COMMANDNUM3);
 			dlg.DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -314,7 +319,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM4;
 			CCouponPopDlg dlg;
-			dlg.init(IDB_CPPNGBIG4);
+			dlg.init(COUPON_COMMANDNUM4);
 			dlg.DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -326,7 +331,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM5;
 			CCouponPopDlg dlg;
-			dlg.init(IDB_CPPNGBIG5);
+			dlg.init(COUPON_COMMANDNUM5);
 			dlg.DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -338,7 +343,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM6;
 			CCouponPopDlg dlg;
-			dlg.init(IDB_CPPNGBIG6);
+			dlg.init(COUPON_COMMANDNUM6);
 			dlg.DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
