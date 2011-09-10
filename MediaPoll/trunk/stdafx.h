@@ -66,6 +66,8 @@ using namespace std;
 #include "ObjectCreate/ObjectCreate.h"
 //시리얼 통신
 #include "Serial/Serial.h"
+//
+#include "Duali/Duali.h"
 //미디어 플레이어 임포트
 #import <wmp.dll> named_guids raw_interfaces_only
 

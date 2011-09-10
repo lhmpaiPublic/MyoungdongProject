@@ -10,5 +10,11 @@
 //			Static ID ¸ñ·Ï
 //======================================================//
 #define IDC_SUPERSTATIC	501
+#define IDC_COUPONPOPSTATIC_1		     401
+#define IDC_COUPONPOPSTATIC_2		     402
+#define IDC_COUPONPOPSTATIC_3		     403
+#define IDC_COUPONPOPSTATIC_4		     404
+#define IDC_COUPONPOPSTATIC_5		     405
+#define IDC_COUPONPOPSTATIC_6		     406
 
 #endif //__SUPERSTATICID_B7A15A9D01DC403996FC45F7F92F52D3_H__

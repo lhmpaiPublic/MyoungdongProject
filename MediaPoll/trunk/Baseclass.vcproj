@@ -281,6 +281,34 @@
 					>
 				</File>
 			</Filter>
+			<Filter
+				Name="Couponbtn"
+				>
+				<File
+					RelativePath=".\res\Couponbtn\1.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Couponbtn\2.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Couponbtn\3.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Couponbtn\4.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Couponbtn\5.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Couponbtn\6.png"
+					>
+				</File>
+			</Filter>
 		</Filter>
 		<Filter
 			Name="BaseClass"
@@ -658,28 +686,60 @@
 				</File>
 			</Filter>
 		</Filter>
+		<Filter
+			Name="Duali"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\Duali\DualCardDllHeader.h"
+					>
+				</File>
+				<File
+					RelativePath=".\Duali\Duali.h"
+					>
+				</File>
+				<File
+					RelativePath=".\Duali\DualiCardMg.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\Duali\DualiCardMg.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
 		<File
-			RelativePath=".\res\Couponbtn\1.png"
+			RelativePath=".\res\CouponBigImg\1.png"
 			>
 		</File>
 		<File
-			RelativePath=".\res\Couponbtn\2.png"
+			RelativePath=".\res\CouponBigImg\2.png"
 			>
 		</File>
 		<File
-			RelativePath=".\res\Couponbtn\3.png"
+			RelativePath=".\res\CouponBigImg\3.png"
 			>
 		</File>
 		<File
-			RelativePath=".\res\Couponbtn\4.png"
+			RelativePath=".\res\CouponBigImg\4.png"
 			>
 		</File>
 		<File
-			RelativePath=".\res\Couponbtn\5.png"
+			RelativePath=".\res\CouponBigImg\5.png"
 			>
 		</File>
 		<File
-			RelativePath=".\res\Couponbtn\6.png"
+			RelativePath=".\res\CouponBigImg\6.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Couponbtn\x.png"
 			>
 		</File>
 	</Files>

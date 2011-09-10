@@ -33,8 +33,7 @@ BEGIN
 END
 
 IDD_COUPONPOP DIALOGEX 0, 0, 244, 142
-STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | WS_POPUP | WS_CAPTION | WS_SYSMENU
-CAPTION "Dialog"
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_SYSMENU
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
 END
@@ -84,6 +83,13 @@ IDB_CPPNG3              PNG                     "res\\Couponbtn\\3.png"
 IDB_CPPNG4              PNG                     "res\\Couponbtn\\4.png"
 IDB_CPPNG5              PNG                     "res\\Couponbtn\\5.png"
 IDB_CPPNG6              PNG                     "res\\Couponbtn\\6.png"
+IDB_CPPNGX              PNG                     "res\\Couponbtn\\x.png"
+IDB_CPPNGBIG1           PNG                     "res\\CouponBigImg\\1.png"
+IDB_CPPNGBIG2           PNG                     "res\\CouponBigImg\\2.png"
+IDB_CPPNGBIG3           PNG                     "res\\CouponBigImg\\3.png"
+IDB_CPPNGBIG4           PNG                     "res\\CouponBigImg\\4.png"
+IDB_CPPNGBIG5           PNG                     "res\\CouponBigImg\\5.png"
+IDB_CPPNGBIG6           PNG                     "res\\CouponBigImg\\6.png"
 
 /////////////////////////////////////////////////////////////////////////////
 //

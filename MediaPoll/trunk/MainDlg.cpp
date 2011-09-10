@@ -73,9 +73,9 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 	// 종료버튼
 	//=============================================
 	CGdiPlusBitmapResource pBitmap;
-	pBitmap.Load(IDB_PNG2,"PNG");
+	pBitmap.Load(IDB_CPPNGX,"PNG");
 	CBitmap bit = pBitmap.GetWinBitmap();
-	CloseBut.Create(m_hWnd, CRect(1080-90, 20, 0, 0),_T("종료"), WS_CHILD | WS_VISIBLE , 0, IDOK);
+	CloseBut.Create(m_hWnd, CRect(1080-90, 20, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDOK);
 	//이미지(비트맵) 인자로 넘긴다
 	CloseBut.initSuperButton(bit);
 

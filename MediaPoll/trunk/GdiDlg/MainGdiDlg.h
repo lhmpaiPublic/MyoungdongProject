@@ -50,6 +50,13 @@ public:
 
 	//시리얼 통신 클래스
 	CSerial nfcserial;
+
+	//
+	//|=============================================
+	//|듀얼아이 카드 클래스 생성
+	//|==================================================
+	CDualiCardMg* dualicard;
+	BOOL bCardConnection;
 	//======================================================//
 	//			일반 함수
 	//======================================================//
@@ -86,5 +93,8 @@ public:
 	//=======================================================//
 	unsigned short UpdateCrc(unsigned char ch, unsigned short *lpwCrc);
 	void ComputeCrc(char *Data, int Length, BYTE *TransmitFirst, BYTE *TransmitSecond);
+
+	//
+	BOOL CardFindConnectLoop(DWORD* conectflag);
 };
 #endif// __MAINGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

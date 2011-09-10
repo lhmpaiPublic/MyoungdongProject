@@ -13,7 +13,9 @@ debug(NULL),
 obj(NULL),
 hWnd(NULL),
 pBrowser(NULL),
-filenum(0)
+filenum(0),
+dualicard(NULL),
+bCardConnection(FALSE)
 {}
 //--------------------------------------------------------------
 //|
@@ -113,25 +115,25 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	CGdiPlusBitmapResource pBitmap1;
 	pBitmap1.Load(IDB_CPPNG2,"PNG");
 	CBitmap bit1 = pBitmap1.GetWinBitmap();
-	couponbtn2.Create(hWnd, CRect(imgX, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_3);
+	couponbtn2.Create(hWnd, CRect(imgX, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_2);
 	couponbtn2.initSuperButton(bit1);
 
 	CGdiPlusBitmapResource pBitmap2;
 	pBitmap2.Load(IDB_CPPNG3,"PNG");
 	CBitmap bit2 = pBitmap2.GetWinBitmap();
-	couponbtn3.Create(hWnd, CRect(imgX*2, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_5);
+	couponbtn3.Create(hWnd, CRect(imgX*2, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_3);
 	couponbtn3.initSuperButton(bit2);
 
 	CGdiPlusBitmapResource pBitmap3;
 	pBitmap3.Load(IDB_CPPNG4,"PNG");
 	CBitmap bit3 = pBitmap3.GetWinBitmap();
-	couponbtn4.Create(hWnd, CRect(parentRect.left, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_2);
+	couponbtn4.Create(hWnd, CRect(parentRect.left, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_4);
 	couponbtn4.initSuperButton(bit3);
 
 	CGdiPlusBitmapResource pBitmap4;
 	pBitmap4.Load(IDB_CPPNG5,"PNG");
 	CBitmap bit4 = pBitmap4.GetWinBitmap();
-	couponbtn5.Create(hWnd, CRect(imgX, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_4);
+	couponbtn5.Create(hWnd, CRect(imgX, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_5);
 	couponbtn5.initSuperButton(bit4);
 
 	CGdiPlusBitmapResource pBitmap5;
@@ -175,7 +177,11 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 		pWMP->get_settings(&pSetting);
 		pSetting->put_volume(100);
 	}
-	nfcserial.Open(3);
+	//시리얼 통신
+	//nfcserial.Open(3);
+
+	//
+	dualicard = new CDualiCardMg();
 }
 CString   CMainGdiDlg::ChangeExt(CString sPathName, CString sNewExt, char find)
 {
@@ -211,69 +217,69 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	{
 	case IDC_COUPONBUT_1:
 		{
-// 			CCouponPopDlg dlg;
-// 			dlg.init(IDB_CPPNG1);
-// 			dlg.DoModal();
+			 
+// 			char *buffer = (char*)malloc(32);
+// 			memset(buffer, NULL, 32 * sizeof(char));
+// 
+// 			byte first, second;
+// 
+// 			buffer[0] = 0x02;
+// 			buffer[1] = 0x00;
+// 			buffer[2] = 0x01;
+// 			buffer[3] = 0x01;
+// 
+// 			ComputeCrc(&buffer[1], 3, &first, &second);
+// 			buffer[4] = first;
+// 			buffer[5] = second;
+// 			
+// 			int sendsize = nfcserial.SendData(buffer, 6);
+// 			CString str;
+// 			str.Format(_T("%d"),sendsize);
+// 			debug->Write(str.GetBuffer(0));
+// 
+// 			delete(buffer);
+			CCouponPopDlg dlg;
+			dlg.init(IDB_CPPNGBIG1);
+			dlg.DoModal(hWnd);
 			b=TRUE;
-
-			char *buffer = (char*)malloc(32);
-			memset(buffer, NULL, 32 * sizeof(char));
-
-			byte first, second;
-
-			buffer[0] = 0x02;
-			buffer[1] = 0x00;
-			buffer[2] = 0x01;
-			buffer[3] = 0x01;
-
-			ComputeCrc(&buffer[1], 3, &first, &second);
-			buffer[4] = first;
-			buffer[5] = second;
-			
-			int sendsize = nfcserial.SendData(buffer, 6);
-			CString str;
-			str.Format(_T("%d"),sendsize);
-			debug->Write(str.GetBuffer(0));
-
-			delete(buffer);
 		}break;
 	case IDC_COUPONBUT_2:
 		{
 			CCouponPopDlg dlg;
-			dlg.init(IDB_CPPNG2);
-			dlg.DoModal();
+			dlg.init(IDB_CPPNGBIG2);
+			dlg.DoModal(hWnd);
 			b=TRUE;
 
 		}break;
 	case IDC_COUPONBUT_3:
 		{
 			CCouponPopDlg dlg;
-			dlg.init(IDB_CPPNG3);
-			dlg.DoModal();
+			dlg.init(IDB_CPPNGBIG3);
+			dlg.DoModal(hWnd);
 			b=TRUE;
 			
 		}break;
 	case IDC_COUPONBUT_4:
 		{
 			CCouponPopDlg dlg;
-			dlg.init(IDB_CPPNG4);
-			dlg.DoModal();
+			dlg.init(IDB_CPPNGBIG4);
+			dlg.DoModal(hWnd);
 			b=TRUE;
 				
 		}break;
 	case IDC_COUPONBUT_5:
 		{
 			CCouponPopDlg dlg;
-			dlg.init(IDB_CPPNG5);
-			dlg.DoModal();
+			dlg.init(IDB_CPPNGBIG5);
+			dlg.DoModal(hWnd);
 			b=TRUE;
 					
 		}break;
 	case IDC_COUPONBUT_6:
 		{
 			CCouponPopDlg dlg;
-			dlg.init(IDB_CPPNG6);
-			dlg.DoModal();
+			dlg.init(IDB_CPPNGBIG6);
+			dlg.DoModal(hWnd);
 			b=TRUE;
 					
 		}break;
@@ -310,22 +316,22 @@ BOOL CMainGdiDlg::Timer(UINT_PTR nIDEvent)
  		}
 		break;
 	}
-	if(nfcserial.IsOpened())
-	{
-		debug->Write(_T("serial open"));
-		TCHAR data[MAX_PATH];
-		memset(data,NULL,MAX_PATH*sizeof(TCHAR));
-		int len = nfcserial.ReadData(data, MAX_PATH);
-		if(len>0)
-		{
-			CString str;
-			str.Format(_T("길이:%d"),len);
-			debug->Write(str.GetBuffer(0));
-			CString str2="data:";
-			str2+=CTypeChangHelp::byteToHexbyteValue(data, len);
-			debug->Write(str2.GetBuffer(0));
-		}
-	}
+// 	if(nfcserial.IsOpened())
+// 	{
+// 		debug->Write(_T("serial open"));
+// 		TCHAR data[MAX_PATH];
+// 		memset(data,NULL,MAX_PATH*sizeof(TCHAR));
+// 		int len = nfcserial.ReadData(data, MAX_PATH);
+// 		if(len>0)
+// 		{
+// 			CString str;
+// 			str.Format(_T("길이:%d"),len);
+// 			debug->Write(str.GetBuffer(0));
+// 			CString str2="data:";
+// 			str2+=CTypeChangHelp::byteToHexbyteValue(data, len);
+// 			debug->Write(str2.GetBuffer(0));
+// 		}
+// 	}
 	return b;
 }
 //--------------------------------------------------------------
@@ -361,4 +367,34 @@ void CMainGdiDlg::ComputeCrc(char *Data, int Length, BYTE *TransmitFirst, BYTE *
 	*TransmitFirst = (BYTE) (wCrc & 0xFF);
 	*TransmitSecond = (BYTE) ((wCrc >> 8) & 0xFF);
 	return;
+}
+
+//--------------------------------------------------------------
+//|
+//| 
+//|
+//---------------------------------------------------------------
+BOOL CMainGdiDlg::CardFindConnectLoop(DWORD* conectflag)
+{
+	BOOL b=FALSE;
+	if(!bCardConnection&&dualicard->FindCard())
+	{
+		//카드 인식을 한번만하도록
+		CString scardRecv="";
+		b = dualicard->ApduCommand("00A404000BD4100000004151436F0001",scardRecv);
+		if(b)
+		{
+			bCardConnection=TRUE;
+		}
+	}
+	else if(bCardConnection)
+	{
+		CString scardRecv="";
+		b = dualicard->ApduCommand("00A404000BD4100000004151436F0001",scardRecv);
+		if(b==FALSE)
+		{
+			bCardConnection=FALSE;
+		}
+	}
+	return b;
 }
