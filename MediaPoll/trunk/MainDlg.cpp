@@ -81,7 +81,7 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 
 	//동영상 바꾸기 타이머
 	m_Timer.SetTimerOwner(this); 
-	if(!m_Timer.SetInterval(2000)) 
+	if(!m_Timer.SetInterval(500)) 
 	{ 
 		return TRUE; 
 	} 
@@ -226,11 +226,6 @@ void CMainDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
 //---------------------------------------------------------------
 void CMainDlg::OnTimer(UINT_PTR nIDEvent)
 {
-	if(gdi)
-	{
-		 KillTimer(MAINCLOSE_DELAYTIME);
-		gdi->Timer(nIDEvent);
-	}
 }
 //--------------------------------------------------------------
 //|
@@ -252,7 +247,12 @@ void CMainDlg::OnMouseMove(UINT nFlags, CPoint point)
 //---------------------------------------------------------------
 void CMainDlg::OnMMTimer(UINT uID)
 {
-	PostMessage(WM_USERTIMER);
+ 	PostMessage(WM_USERTIMER);
+	if(gdi)
+	{
+		DWORD flag;
+		gdi->CardFindConnectLoop(&flag);
+	}
 }
 //--------------------------------------------------------------
 //|
@@ -263,7 +263,7 @@ LRESULT CMainDlg::OnUserTimer(UINT uMsg, WPARAM /*wParam*/, LPARAM /*lParam*/, B
 {
 	if(gdi)
 	{
-		gdi->Timer(MAINCLOSE_DELAYTIME);
+		gdi->MediaPlayTimer(MAINCLOSE_DELAYTIME);
 	}
 	return S_OK;
 }

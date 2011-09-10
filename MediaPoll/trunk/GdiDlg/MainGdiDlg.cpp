@@ -5,6 +5,37 @@
 
 //--------------------------------------------------------------
 //|
+//|
+//|
+//---------------------------------------------------------------
+#define ad_herry _T("http://imgnews.naver.net/image/057/2011/08/10/20110810202939_10_0_1094138_12_4_18.jpg")
+
+#define NOTICURL	_T("http://www.imyq.co.kr")
+
+TCHAR filename[3][10] = {"ad1.avi", "ad2.avi","ad3.avi"};
+
+CString file;
+#define GET_HINSTANCE(hWnd)    ((HINSTANCE)::GetWindowLong((hWnd), GWL_HINSTANCE)) 
+
+//NDEF 통신 데이터 정의
+static CString sendcommand[] =	   {"00DC04000FD208046171636F75706F6E44353241","00DC04000FD208046171636F75706F6E44353248",
+									"00DC04000FD208046171636F75706F6E44353350","00DC04000FD208046171636F75706F6E4435324C",
+									"00DC04000FD208046171636F75706F6E44353352","00DC04000FD208046171636F75706F6E44353243",
+"00DC040055D21042746578742F61712D4163746976654144424547494E3A4151414441444F52473A47616C617879204E6F74654C494E4B3A736D6173756E6744454C49564552593A50726F64756374204164454E443A41514144",
+"00DC040056D21043746578742F61712D4163746976654144424547494E3A4151414441444F52473A4D657263656465732042656E7A20434C534C494E4B3A42656E7A44454C49564552593A4272616E64204164454E443A41514144",
+"00DC040054D21041746578742F61712D4163746976654144424547494E3A4151414441444F52473A426C7565205361756C744C494E4B3A41512043696E656D6144454C49564552593A4D6F766965204164454E443A41514144"
+};
+#define COUPON_COMMANDNUM1	0
+#define COUPON_COMMANDNUM2	1
+#define COUPON_COMMANDNUM3	2
+#define COUPON_COMMANDNUM4	3
+#define COUPON_COMMANDNUM5	4
+#define COUPON_COMMANDNUM6	5
+#define ADVERT_COMMANDNUM1	6
+#define ADVERT_COMMANDNUM2	7
+#define ADVERT_COMMANDNUM3	8
+//--------------------------------------------------------------
+//|
 //|생성자
 //|
 //---------------------------------------------------------------
@@ -15,7 +46,9 @@ hWnd(NULL),
 pBrowser(NULL),
 filenum(0),
 dualicard(NULL),
-bCardConnection(FALSE)
+bCardConnection(FALSE),
+NFCCommandNum(ADVERT_COMMANDNUM1),
+bCouponClick(FALSE)
 {}
 //--------------------------------------------------------------
 //|
@@ -32,6 +65,16 @@ CMainGdiDlg::~CMainGdiDlg()
 //---------------------------------------------------------------
 void CMainGdiDlg::ControlDestroy()
 {
+
+	//|=============================================
+	//|듀얼아이 카드 클래스 해제
+	//|==================================================
+	if(dualicard)
+	{
+		dualicard->Release();
+		delete dualicard;	dualicard=NULL;
+	}
+
 	//컴포트 닫기
 	nfcserial.Close();
 
@@ -49,8 +92,7 @@ void CMainGdiDlg::ControlDestroy()
 //|선언된 객체를 생성한다
 //|
 //---------------------------------------------------------------
-CString file;
-#define GET_HINSTANCE(hWnd)    ((HINSTANCE)::GetWindowLong((hWnd), GWL_HINSTANCE)) 
+
 void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 {
 	//========================================
@@ -61,17 +103,39 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 	// 디버그 출력 클래스
 	//========================================
 	debug=obj->GetOutputObject();
+
+	//동영상 플레이
+	TCHAR CurrentName[MAX_PATH];
+	GetModuleFileName(0,CurrentName,sizeof(CurrentName));
+	FilePath = CurrentName;
+	//
+	HRESULT hr = ::CoCreateInstance(WMPLib::CLSID_WindowsMediaPlayer, NULL, CLSCTX_ALL, WMPLib::IID_IWMPPlayer4, (LPVOID*)&pWMP);
+	if (SUCCEEDED(hr)) {
+		pWMP->put_uiMode(L"none");
+		pWMP->get_controls(&pCtrl);
+		pWMP->put_enableContextMenu(FALSE);
+		pWMP->put_stretchToFit(TRUE);
+		pWMP->put_fullScreen(TRUE);
+		AtlAxAttachControl(pWMP, mpw.m_hWnd, NULL);
+		//		BSTR url(L"mms://liveongame.gscdn.com/L1");
+		file = ChangeExt(FilePath, filename[0]);
+
+		pWMP->put_URL(file.AllocSysString());
+		pWMP->get_settings(&pSetting);
+		pSetting->put_volume(100);
+	}
+	//시리얼 통신
+	//nfcserial.Open(3);
+
+	//
+	dualicard = new CDualiCardMg();
+	dualicard->initInterfaceObject(_obj);
 }
 //--------------------------------------------------------------
 //|
 //|dlg 초기화 
 //|
 //---------------------------------------------------------------
-#define ad_herry _T("http://imgnews.naver.net/image/057/2011/08/10/20110810202939_10_0_1094138_12_4_18.jpg")
-
-#define NOTICURL	_T("http://www.imyq.co.kr")
-
-TCHAR filename[3][10] = {"ad1.avi", "ad2.avi","ad3.avi"};
 
 void CMainGdiDlg::initDlg(HWND _hWnd)
 {
@@ -142,7 +206,6 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	couponbtn6.Create(hWnd, CRect(imgX*2, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_6);
 	couponbtn6.initSuperButton(bit5);
 
-
 	//미디어 플레이어
 	mpw.Create(hWnd, CRect(0, 0, parentRect.right, 826),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 
@@ -157,31 +220,6 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 			(*pBrowser)->Navigate2(&vUrl, &vNull, &vNull, &vNull, &vNull);
 		}
 	}
-
-	TCHAR CurrentName[MAX_PATH];
-	GetModuleFileName(0,CurrentName,sizeof(CurrentName));
-	FilePath = CurrentName;
-	//
-	HRESULT hr = ::CoCreateInstance(WMPLib::CLSID_WindowsMediaPlayer, NULL, CLSCTX_ALL, WMPLib::IID_IWMPPlayer4, (LPVOID*)&pWMP);
-	if (SUCCEEDED(hr)) {
-		pWMP->put_uiMode(L"none");
-		pWMP->get_controls(&pCtrl);
-		pWMP->put_enableContextMenu(FALSE);
-		pWMP->put_stretchToFit(TRUE);
-		pWMP->put_fullScreen(TRUE);
-		AtlAxAttachControl(pWMP, mpw.m_hWnd, NULL);
-		//		BSTR url(L"mms://liveongame.gscdn.com/L1");
-		file = ChangeExt(FilePath, filename[0]);
-
-		pWMP->put_URL(file.AllocSysString());
-		pWMP->get_settings(&pSetting);
-		pSetting->put_volume(100);
-	}
-	//시리얼 통신
-	//nfcserial.Open(3);
-
-	//
-	dualicard = new CDualiCardMg();
 }
 CString   CMainGdiDlg::ChangeExt(CString sPathName, CString sNewExt, char find)
 {
@@ -238,48 +276,72 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 // 			debug->Write(str.GetBuffer(0));
 // 
 // 			delete(buffer);
+			bCouponClick=TRUE;
+			NFCCommandNum = COUPON_COMMANDNUM1;
 			CCouponPopDlg dlg;
 			dlg.init(IDB_CPPNGBIG1);
 			dlg.DoModal(hWnd);
+			bCouponClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			b=TRUE;
 		}break;
 	case IDC_COUPONBUT_2:
 		{
+			bCouponClick=TRUE;
+			NFCCommandNum = COUPON_COMMANDNUM2;
 			CCouponPopDlg dlg;
 			dlg.init(IDB_CPPNGBIG2);
 			dlg.DoModal(hWnd);
+			bCouponClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			b=TRUE;
 
 		}break;
 	case IDC_COUPONBUT_3:
 		{
+			bCouponClick=TRUE;
+			NFCCommandNum = COUPON_COMMANDNUM3;
 			CCouponPopDlg dlg;
 			dlg.init(IDB_CPPNGBIG3);
 			dlg.DoModal(hWnd);
+			bCouponClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			b=TRUE;
 			
 		}break;
 	case IDC_COUPONBUT_4:
 		{
+			bCouponClick=TRUE;
+			NFCCommandNum = COUPON_COMMANDNUM4;
 			CCouponPopDlg dlg;
 			dlg.init(IDB_CPPNGBIG4);
 			dlg.DoModal(hWnd);
+			bCouponClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			b=TRUE;
 				
 		}break;
 	case IDC_COUPONBUT_5:
 		{
+			bCouponClick=TRUE;
+			NFCCommandNum = COUPON_COMMANDNUM5;
 			CCouponPopDlg dlg;
 			dlg.init(IDB_CPPNGBIG5);
 			dlg.DoModal(hWnd);
+			bCouponClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			b=TRUE;
 					
 		}break;
 	case IDC_COUPONBUT_6:
 		{
+			bCouponClick=TRUE;
+			NFCCommandNum = COUPON_COMMANDNUM6;
 			CCouponPopDlg dlg;
 			dlg.init(IDB_CPPNGBIG6);
 			dlg.DoModal(hWnd);
+			bCouponClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			b=TRUE;
 					
 		}break;
@@ -292,7 +354,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 //|
 //---------------------------------------------------------------
 
-BOOL CMainGdiDlg::Timer(UINT_PTR nIDEvent)
+BOOL CMainGdiDlg::MediaPlayTimer(UINT_PTR nIDEvent)
 {
 	BOOL b=FALSE;
 	switch(nIDEvent)
@@ -305,13 +367,17 @@ BOOL CMainGdiDlg::Timer(UINT_PTR nIDEvent)
 			if(state==WMPLib::wmppsStopped)
 			{
 				filenum++;
-				filenum%=2;
+				filenum%=3;
 				file = ChangeExt(FilePath, filename[filenum]);
 				pWMP->put_URL(file.AllocSysString());
 			}
 			else if(state==WMPLib::wmppsPlaying)
 			{
-				debug->Write(_T("playing"));
+				//debug->Write(_T("playing"));
+				if(bCouponClick==FALSE)
+				{
+					NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+				}
 			}
  		}
 		break;
@@ -374,17 +440,25 @@ void CMainGdiDlg::ComputeCrc(char *Data, int Length, BYTE *TransmitFirst, BYTE *
 //| 
 //|
 //---------------------------------------------------------------
+//00 DC 04 00 0F D2 08 04 61 71 63 6F 75 70 6F 6E 44 35 32 41
 BOOL CMainGdiDlg::CardFindConnectLoop(DWORD* conectflag)
 {
 	BOOL b=FALSE;
 	if(!bCardConnection&&dualicard->FindCard())
 	{
+		debug->Write(_T("findding"));
 		//카드 인식을 한번만하도록
 		CString scardRecv="";
 		b = dualicard->ApduCommand("00A404000BD4100000004151436F0001",scardRecv);
 		if(b)
 		{
 			bCardConnection=TRUE;
+			debug->Write(_T("detect"));
+			b = dualicard->ApduCommand(sendcommand[NFCCommandNum],scardRecv);
+			if(b)
+			{
+				debug->Write(_T("senddata"));
+			}
 		}
 	}
 	else if(bCardConnection)
@@ -394,6 +468,7 @@ BOOL CMainGdiDlg::CardFindConnectLoop(DWORD* conectflag)
 		if(b==FALSE)
 		{
 			bCardConnection=FALSE;
+			debug->Write(_T("detect release"));
 		}
 	}
 	return b;

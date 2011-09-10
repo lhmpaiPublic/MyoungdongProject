@@ -5,6 +5,7 @@
 #pragma once
 
 #define WM_USERTIMER WM_USER + 100
+#define WM_NFCTIMER WM_USER + 110
 class CMainDlg : public CDialogImpl<CMainDlg>, public CUpdateUI<CMainDlg>,
 		public CMessageFilter, public CIdleHandler
 {

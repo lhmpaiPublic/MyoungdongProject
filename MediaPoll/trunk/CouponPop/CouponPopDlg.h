@@ -68,7 +68,7 @@ public:
 		{ 
 			return TRUE; 
 		} 
-		m_Timer.SetCount(1); 
+		m_Timer.SetCount(2); 
 		m_Timer.StartTimer(); 
 		return TRUE;
 	}

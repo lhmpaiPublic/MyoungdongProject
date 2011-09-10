@@ -57,6 +57,8 @@ public:
 	//|==================================================
 	CDualiCardMg* dualicard;
 	BOOL bCardConnection;
+	int NFCCommandNum;
+	BOOL bCouponClick;
 	//======================================================//
 	//			일반 함수
 	//======================================================//
@@ -89,12 +91,11 @@ public:
 	virtual BOOL ButtonClickedMessage(UINT uNotifyCode, int nID);
 
 	//
-	virtual BOOL Timer(UINT_PTR nIDEvent);
+	virtual BOOL MediaPlayTimer(UINT_PTR nIDEvent);
+	//
+	virtual BOOL CardFindConnectLoop(DWORD* conectflag);
 	//=======================================================//
 	unsigned short UpdateCrc(unsigned char ch, unsigned short *lpwCrc);
 	void ComputeCrc(char *Data, int Length, BYTE *TransmitFirst, BYTE *TransmitSecond);
-
-	//
-	BOOL CardFindConnectLoop(DWORD* conectflag);
 };
 #endif// __MAINGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__
