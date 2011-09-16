@@ -7,6 +7,7 @@
 #endif // _MSC_VER > 1000
 
 class CWTLIExplorer;
+class CCouponPopDlg;
 class CMainGdiDlg : public IMainGdiDlg
 {
 public:
@@ -52,6 +53,7 @@ public:
 	CSerial nfcserial;
 
 	//
+	CCouponPopDlg* coupondlg;
 	//|=============================================
 	//|듀얼아이 카드 클래스 생성
 	//|==================================================

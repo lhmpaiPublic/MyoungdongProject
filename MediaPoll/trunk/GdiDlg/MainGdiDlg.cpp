@@ -2,6 +2,7 @@
 #include "MainGdiDlg.h"
 #include "../Explorer/\ExplorerDlg.h"
 #include "../CouponPop/CouponPopDlg.h"
+#include "../CouponPop/CompletPopDlg.h"
 
 //--------------------------------------------------------------
 //|
@@ -10,7 +11,7 @@
 //---------------------------------------------------------------
 #define ad_herry _T("http://imgnews.naver.net/image/057/2011/08/10/20110810202939_10_0_1094138_12_4_18.jpg")
 
-#define NOTICURL	_T("http://www.imyq.co.kr")
+#define NOTICURL	_T("http://smartaq.com/")
 
 TCHAR filename[3][10] = {"ad1.avi", "ad2.avi","ad3.avi"};
 
@@ -23,7 +24,7 @@ static CString sendcommand[] =	   {"00DC04000FD208046171636F75706F6E4435324C","0
 									"00DC04000FD208046171636F75706F6E44353352","00DC04000FD208046171636F75706F6E44353248",
 "00DC04005FD2104C746578742F61712D4163746976654144424547494E3A415141440D0A41444F52473A47616C617879204E6F74650D0A4C494E4B3A736D6173756E670D0A44454C49564552593A50726F647563742041640D0A454E443A415141440D0A",
 "00DC040060D2104D746578742F61712D4163746976654144424547494E3A415141440D0A41444F52473A4D657263656465732042656E7A20434C530D0A4C494E4B3A42656E7A0D0A44454C49564552593A4272616E642041640D0A454E443A415141440D0A",
-"00DC04005ED2104B746578742F61712D4163746976654144424547494E3A415141440D0A41444F52473A426C7565205361756C740D0A4C494E4B3A41512043696E656D610D0A44454C49564552593A4D6F7669652041640D0A454E443A415141440D0A"
+"00DC04005DD2104A746578742F61712D4163746976654144424547494E3A415141440D0A41444F52473A426C75652053616C740D0A4C494E4B3A41512043696E656D610D0A44454C49564552593A4D6F7669652041640D0A454E443A415141440D0A"
 };
 #define COUPON_COMMANDNUM1	0
 #define COUPON_COMMANDNUM2	1
@@ -48,7 +49,8 @@ filenum(0),
 dualicard(NULL),
 bCardConnection(FALSE),
 NFCCommandNum(ADVERT_COMMANDNUM1),
-bCouponClick(FALSE)
+bCouponClick(FALSE),
+coupondlg(NULL)
 {}
 //--------------------------------------------------------------
 //|
@@ -122,7 +124,7 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 
 		pWMP->put_URL(file.AllocSysString());
 		pWMP->get_settings(&pSetting);
-		pSetting->put_volume(100);
+		pSetting->put_volume(50);
 	}
 	//시리얼 통신
 	//nfcserial.Open(3);
@@ -130,6 +132,9 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 	//
 	dualicard = new CDualiCardMg();
 	dualicard->initInterfaceObject(_obj);
+
+	//
+	coupondlg = new CCouponPopDlg();
 }
 //--------------------------------------------------------------
 //|
@@ -213,7 +218,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	pBrowser = new CWTLIExplorer();//(this->m_hWnd);
 	if(pBrowser!=NULL)
 	{
-		if (::IsWindow(pBrowser->Create(_hWnd, CRect(parentRect.left,826+530, parentRect.right,parentRect.bottom), _T("about:blank"), WS_CHILD|WS_VISIBLE|WS_BORDER|WS_HSCROLL|WS_VSCROLL)))
+		if (::IsWindow(pBrowser->Create(_hWnd, CRect(parentRect.left,826+530+10, parentRect.right,parentRect.bottom), _T("about:blank"), WS_CHILD|WS_VISIBLE|WS_BORDER|WS_HSCROLL|WS_VSCROLL)))
 		{
 			CComVariant vNull;
 			CComVariant vUrl(NOTICURL);
@@ -260,7 +265,6 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	{
 	case IDC_COUPONBUT_1:
 		{
-			 
 // 			char *buffer = (char*)malloc(32);
 // 			memset(buffer, NULL, 32 * sizeof(char));
 // 
@@ -283,9 +287,9 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 // 			delete(buffer);
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM1;
-			CCouponPopDlg dlg;
-			dlg.init(COUPON_COMMANDNUM1);
-			dlg.DoModal(hWnd);
+			
+			coupondlg->init(COUPON_COMMANDNUM1);
+			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			b=TRUE;
@@ -294,9 +298,9 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		{
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM2;
-			CCouponPopDlg dlg;
-			dlg.init(COUPON_COMMANDNUM2);
-			dlg.DoModal(hWnd);
+
+			coupondlg->init(COUPON_COMMANDNUM2);
+			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			b=TRUE;
@@ -306,9 +310,9 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		{
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM3;
-			CCouponPopDlg dlg;
-			dlg.init(COUPON_COMMANDNUM3);
-			dlg.DoModal(hWnd);
+
+			coupondlg->init(COUPON_COMMANDNUM3);
+			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			b=TRUE;
@@ -318,9 +322,9 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		{
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM4;
-			CCouponPopDlg dlg;
-			dlg.init(COUPON_COMMANDNUM4);
-			dlg.DoModal(hWnd);
+
+			coupondlg->init(COUPON_COMMANDNUM4);
+			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			b=TRUE;
@@ -330,9 +334,9 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		{
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM5;
-			CCouponPopDlg dlg;
-			dlg.init(COUPON_COMMANDNUM5);
-			dlg.DoModal(hWnd);
+
+			coupondlg->init(COUPON_COMMANDNUM5);
+			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			b=TRUE;
@@ -342,9 +346,9 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		{
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM6;
-			CCouponPopDlg dlg;
-			dlg.init(COUPON_COMMANDNUM6);
-			dlg.DoModal(hWnd);
+
+			coupondlg->init(COUPON_COMMANDNUM6);
+			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			b=TRUE;
@@ -463,6 +467,14 @@ BOOL CMainGdiDlg::CardFindConnectLoop(DWORD* conectflag)
 			if(b)
 			{
 				debug->Write(_T("senddata"));
+
+				if(bCouponClick=TRUE)
+				{
+					coupondlg->DlgClose(); bCouponClick=FALSE;
+				}
+				CCompletPopDlg comdlg;
+				comdlg.init(IDB_COMPLET);
+				comdlg.DoModal(hWnd);
 			}
 		}
 	}

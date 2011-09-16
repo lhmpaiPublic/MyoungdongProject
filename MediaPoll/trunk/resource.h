@@ -22,12 +22,15 @@
 #define IDB_CPPNGBIG5                   234
 #define IDB_CPPNGBIG6                   235
 #define IDB_CPPNGX                      236
+#define IDD_DIALOG2                     247
+#define IDD_COMPLETDLG                  247
+#define IDB_COMPLET                     248
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        247
+#define _APS_NEXT_RESOURCE_VALUE        249
 #define _APS_NEXT_COMMAND_VALUE         32775
 #define _APS_NEXT_CONTROL_VALUE         1000
 #define _APS_NEXT_SYMED_VALUE           101

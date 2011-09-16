@@ -38,6 +38,13 @@ FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
 END
 
+IDD_COMPLETDLG DIALOGEX 0, 0, 316, 180
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_SYSMENU
+EXSTYLE WS_EX_TRANSPARENT
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+END
+
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -62,6 +69,14 @@ BEGIN
         TOPMARGIN, 7
         BOTTOMMARGIN, 135
     END
+
+    IDD_COMPLETDLG, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 309
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 173
+    END
 END
 #endif    // APSTUDIO_INVOKED
 
@@ -84,6 +99,7 @@ IDB_CPPNGBIG3           PNG                     "res\\CouponBigImg\\3.png"
 IDB_CPPNGBIG4           PNG                     "res\\CouponBigImg\\4.png"
 IDB_CPPNGBIG5           PNG                     "res\\CouponBigImg\\5.png"
 IDB_CPPNGBIG6           PNG                     "res\\CouponBigImg\\6.png"
+IDB_COMPLET             PNG                     "res\\CompletImg\\1.png"
 
 /////////////////////////////////////////////////////////////////////////////
 //

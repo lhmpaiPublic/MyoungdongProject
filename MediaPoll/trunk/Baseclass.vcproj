@@ -634,6 +634,10 @@
 			Name="CouponPop"
 			>
 			<File
+				RelativePath=".\CouponPop\CompletPopDlg.h"
+				>
+			</File>
+			<File
 				RelativePath=".\CouponPop\CouponPopDlg.h"
 				>
 			</File>
@@ -752,6 +756,10 @@
 		</File>
 		<File
 			RelativePath=".\res\CouponBigImg\1.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\CompletImg\1.png"
 			>
 		</File>
 		<File

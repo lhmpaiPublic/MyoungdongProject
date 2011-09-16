@@ -39,8 +39,22 @@ public:
 		// GDI+
 		m_image = new ImageEx(gifname[id]);
 	}
+	void DlgClose()
+	{
+		PostMessage(WM_CLOSE);
+	}
 	LRESULT OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 	{
+		
+		CSize size = m_image->GetSize();
+
+		int Xcenter = 0;
+		int Ycenter = 826;
+ 		couponpopimg.Create(this->m_hWnd, CRect(0, 0, size.cx, size.cy),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+		m_image->InitAnimation(couponpopimg.m_hWnd, CPoint(0,0));
+ 		//couponpopimg.initSuperStatic(pBitmap.GetWinBitmap());
+		SetWindowPos(NULL, CRect(Xcenter, Ycenter, Xcenter+size.cx, Ycenter+size.cy), 0);
+
 		CGdiPlusBitmapResource pBitmapx;
 		pBitmapx.Load(IDB_CPPNGX,"PNG");
 		CBitmap bitx = pBitmapx.GetWinBitmap();
@@ -54,19 +68,9 @@ public:
 		couponbtnx.initSuperButton(bitx);
 		//couponbtnx.SetAlpaColor(RGB(255,255,255));
 
-		
-		CSize size = m_image->GetSize();
-
-		int Xcenter = 0;
-		int Ycenter = 826;
- 		couponpopimg.Create(this->m_hWnd, CRect(0, 0, size.cx, size.cy),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
-		m_image->InitAnimation(couponpopimg.m_hWnd, CPoint(0,0));
- 		//couponpopimg.initSuperStatic(pBitmap.GetWinBitmap());
-		SetWindowPos(NULL, CRect(Xcenter, Ycenter, Xcenter+size.cx, Ycenter+size.cy), 0);
-
 		//종료 타이머
 		m_Timer.SetTimerOwner(this); 
-		if(!m_Timer.SetInterval(5000)) 
+		if(!m_Timer.SetInterval(8000)) 
 		{ 
 			return TRUE; 
 		} 

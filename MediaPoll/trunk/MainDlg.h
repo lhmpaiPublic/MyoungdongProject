@@ -27,6 +27,7 @@ public:
 		MSG_WM_TIMER(OnTimer)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
 		MSG_WM_MOUSEMOVE(OnMouseMove)
+		MSG_WM_ERASEBKGND(OnEraseBkgnd)
 		MESSAGE_HANDLER(WM_PAINT, OnPaint) // 메시지맵은 정의하되, 실제 함수는 선언하지 않아야한다.
 		//컨트롤로 통지 메시지
 		REFLECT_NOTIFICATIONS()
@@ -101,4 +102,8 @@ public:
 	//			
 	//======================================================//
 	void OnMMTimer(UINT uID); 
+	//======================================================//
+	//			
+	//======================================================//
+	BOOL OnEraseBkgnd(CDCHandle dc);
 };

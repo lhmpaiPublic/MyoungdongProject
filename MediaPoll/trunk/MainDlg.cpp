@@ -267,3 +267,13 @@ LRESULT CMainDlg::OnUserTimer(UINT uMsg, WPARAM /*wParam*/, LPARAM /*lParam*/, B
 	}
 	return S_OK;
 }
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CMainDlg::OnEraseBkgnd(CDCHandle dc)
+{
+	dc.SetBkColor(RGB(0,0,0));
+	return TRUE;
+}
