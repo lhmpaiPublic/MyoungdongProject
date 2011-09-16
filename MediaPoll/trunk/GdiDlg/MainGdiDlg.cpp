@@ -124,7 +124,7 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 
 		pWMP->put_URL(file.AllocSysString());
 		pWMP->get_settings(&pSetting);
-		pSetting->put_volume(50);
+		pSetting->put_volume(70);
 	}
 	//시리얼 통신
 	//nfcserial.Open(3);
