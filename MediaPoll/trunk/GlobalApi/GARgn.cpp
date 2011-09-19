@@ -138,3 +138,184 @@ HRGN GARgn::CreateRoundRectRgn (int left, int top, int right, int bottom, int el
 	delete pRgnData;
 	return hrgn;
 }
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL GARgn::ImageLoadRgn(HMODULE hModule,UINT ResourceName, LPCTSTR ResourceType, CRgn& rgn)
+//=============================================================================
+{
+	BOOL bResult = FALSE;
+	HGLOBAL		hGlobal = NULL;
+	HRSRC		hSource = NULL;
+	LPVOID		lpVoid  = NULL;
+	int			nSize   = 0;
+	hSource = FindResource(hModule, MAKEINTRESOURCE(ResourceName), ResourceType);
+	if(hSource == NULL)
+	{
+		return bResult;
+	}
+	hGlobal = LoadResource(hModule, hSource);
+	if(hGlobal == NULL)
+	{
+		return bResult;
+	}
+	lpVoid = LockResource(hGlobal);
+	if(lpVoid == NULL)
+	{
+		return bResult;
+	}
+	nSize = (UINT)SizeofResource(hModule, hSource);
+	IStream* pStream = NULL;
+	if(CreateStreamOnHGlobal(NULL, TRUE,(LPSTREAM*)&pStream) == S_OK)
+	{
+		CImage Texture;
+		ULONG ulWrite = 0;
+		pStream->Write(lpVoid,nSize,&ulWrite);
+		Texture.Load(pStream);
+		CBitmapHandle hbit;
+		hbit=(HBITMAP)Texture.Detach();
+		if(SetShapeBitmap(hbit,RGB(254,254,254),RGB(255,255,255),rgn))
+			bResult=TRUE;
+		hbit.DeleteObject();
+	}
+	if(pStream)
+	{
+		pStream->Release();
+	}
+	UnlockResource(hGlobal); // 16Bit Windows Needs This
+	FreeResource(hGlobal); // 16Bit Windows Needs This (32Bit - Automatic Release)
+	return bResult;
+}
+//--------------------------------------------------------------
+//|
+//|윈도우 비트맵으로 모양 만들기(Rgn 저장)
+//|
+//---------------------------------------------------------------
+BOOL GARgn::SetShapeBitmap(CBitmapHandle hBitmap, COLORREF rgbstart,COLORREF rgbend, CRgn& rgn)
+{
+	memset(&rgn,0,sizeof(CRgn));
+	rgn.CreateRectRgn(0, 0, 0, 0);
+	SIZE bmSize;
+	hBitmap.GetSize(bmSize);
+	BITMAPINFOHEADER Header32Bit;
+	::memset(&Header32Bit, 0, sizeof(Header32Bit));
+	Header32Bit.biSize   = sizeof(BITMAPINFOHEADER);
+	Header32Bit.biWidth   = bmSize.cx;
+	Header32Bit.biHeight  = bmSize.cy;
+	Header32Bit.biPlanes  = 1;
+	Header32Bit.biBitCount  = 32;
+	Header32Bit.biCompression = BI_RGB;
+
+	HDC hScreenDC = ::GetDC(NULL);
+	HDC hMemDC = ::CreateCompatibleDC(hScreenDC);
+	void *pBmpBits = NULL;
+	CBitmapHandle h32BitBmp = CreateDIBSection(hMemDC, (BITMAPINFO*)&Header32Bit,	DIB_RGB_COLORS, &pBmpBits, NULL, 0);
+	if(h32BitBmp)
+	{
+		BITMAP bmpInfo32;
+		::GetObject(h32BitBmp, sizeof(bmpInfo32), &bmpInfo32);
+		if(bmpInfo32.bmWidthBytes % 4 > 0)
+			bmpInfo32.bmWidthBytes += (4 - (bmpInfo32.bmWidthBytes % 4));
+		CBitmapHandle hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
+		HDC hBmpDC = ::CreateCompatibleDC(hMemDC);
+		CBitmapHandle hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hBitmap);
+		::BitBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight,hBmpDC, 0, 0, SRCCOPY);
+		::SelectObject(hBmpDC, hOldBmp2);
+		::DeleteDC(hBmpDC);
+		DWORD dwMaxRect = 100;
+		HANDLE hRgnData = ::GlobalAlloc(GHND, sizeof(RGNDATAHEADER) + (sizeof(RECT) * dwMaxRect));
+		RGNDATA *pRgnData = (RGNDATA*)::GlobalLock(hRgnData);
+		pRgnData->rdh.dwSize = sizeof(RGNDATAHEADER);
+		pRgnData->rdh.iType  = RDH_RECTANGLES;
+		pRgnData->rdh.nCount = 0;
+		pRgnData->rdh.nRgnSize = 0;
+		::SetRect(&pRgnData->rdh.rcBound, MAXLONG, MAXLONG, 0, 0);
+
+		BYTE lr = GetRValue(rgbstart);
+		BYTE lg = GetGValue(rgbstart);
+		BYTE lb = GetBValue(rgbstart);
+		BYTE hr = min(0xff, lr+GetRValue(rgbend));
+		BYTE hg = min(0xff, lg+GetGValue(rgbend));
+		BYTE hb = min(0xff, lb+GetBValue(rgbend));
+
+		BYTE *pPixel = (BYTE*)bmpInfo32.bmBits + ((bmpInfo32.bmHeight - 1) * bmpInfo32.bmWidthBytes);
+		int x, y, nStartX;
+		long *pRGB;
+		RECT *pRect;
+		for(y = 0; y < bmpInfo32.bmHeight; y++) 
+		{
+			for(x = 0; x < bmpInfo32.bmWidth; x++)
+			{
+				nStartX = x;
+				pRGB = (long*)pPixel + x;
+				while(x<bmpInfo32.bmWidth)
+				{
+					BYTE b = GetRValue(*pRGB);
+					if(b>=lr&&b<=hr)
+					{
+						b=GetGValue(*pRGB);
+						if(b>lg&&b<=hg)
+						{
+							b=GetBValue(*pRGB);
+							if(b>=lb&&b<=hb)
+								break;
+						}
+					}
+					pRGB++;
+					x++;
+				}
+				if(x > nStartX) 
+				{
+					if(pRgnData->rdh.nCount >= dwMaxRect)
+					{
+						::GlobalUnlock(hRgnData);
+						dwMaxRect += 100;
+						hRgnData = ::GlobalReAlloc(hRgnData, sizeof(RGNDATAHEADER)+ (sizeof(RECT) * dwMaxRect), GMEM_MOVEABLE);
+						pRgnData = (RGNDATA*)::GlobalLock(hRgnData);     
+					}
+					pRect = (RECT*)&pRgnData->Buffer;
+					::SetRect(pRect + pRgnData->rdh.nCount, nStartX, y, x, y + 1);  
+					if(nStartX < pRgnData->rdh.rcBound.left) 
+						pRgnData->rdh.rcBound.left = nStartX;
+					if(y < pRgnData->rdh.rcBound.top) 
+						pRgnData->rdh.rcBound.top = y;
+					if(x > pRgnData->rdh.rcBound.right) 
+						pRgnData->rdh.rcBound.right = x;
+					if(y + 1 > pRgnData->rdh.rcBound.bottom) 
+						pRgnData->rdh.rcBound.bottom = y + 1;
+					pRgnData->rdh.nCount++;
+					if(pRgnData->rdh.nCount == 2000)
+					{
+						CRgn NewRgn;
+						if(NewRgn.CreateFromData(NULL, sizeof(RGNDATAHEADER) + (sizeof(RECT) * dwMaxRect), pRgnData))
+						{
+							rgn.CombineRgn(NewRgn.m_hRgn, RGN_OR);
+						}
+						pRgnData->rdh.nCount=0;
+						SetRect(&pRgnData->rdh.rcBound, MAXLONG, MAXLONG, 0, 0);
+					}
+				}
+			}
+			pPixel -= bmpInfo32.bmWidthBytes;
+		}
+		CRgn NewRgn;
+		if(NewRgn.CreateFromData(NULL, sizeof(RGNDATAHEADER) + (sizeof(RECT) * dwMaxRect), pRgnData))
+		{
+			rgn.CombineRgn(NewRgn.m_hRgn, RGN_OR);
+		}
+		::GlobalUnlock(hRgnData);
+		::GlobalFree(hRgnData);
+
+		::SelectObject(hMemDC, hOldBmp);
+		::DeleteObject(h32BitBmp);
+	}
+	::DeleteDC(hMemDC);
+	::ReleaseDC(NULL, hScreenDC);
+	if(rgn)
+	{
+		return TRUE;
+	}
+	return FALSE;
+}

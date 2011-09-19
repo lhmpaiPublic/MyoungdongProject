@@ -254,7 +254,15 @@
 				>
 			</File>
 			<File
+				RelativePath=".\res\CouponGif\hearts.gif"
+				>
+			</File>
+			<File
 				RelativePath=".\res\ImageFile\shin.jpg"
+				>
+			</File>
+			<File
+				RelativePath=".\res\Couponbtn\x.png"
 				>
 			</File>
 			<Filter
@@ -310,6 +318,50 @@
 				</File>
 				<File
 					RelativePath=".\res\Couponbtn\6.png"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="CompletImg"
+				>
+				<File
+					RelativePath=".\res\CompletImg\1.png"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="CouponBigImg"
+				>
+				<File
+					RelativePath=".\res\CouponBigImg\1.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\CouponBigImg\2.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\CouponBigImg\3.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\CouponBigImg\4.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\CouponBigImg\5.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\CouponBigImg\6.png"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="BtnMask"
+				>
+				<File
+					RelativePath=".\res\BtnMask\1.png"
 					>
 				</File>
 			</Filter>
@@ -671,14 +723,6 @@
 			</Filter>
 		</Filter>
 		<Filter
-			Name="Parser"
-			>
-			<File
-				RelativePath=".\Parser\aqKeyRecord.h"
-				>
-			</File>
-		</Filter>
-		<Filter
 			Name="HelpClass"
 			>
 			<Filter
@@ -730,66 +774,6 @@
 				</File>
 			</Filter>
 		</Filter>
-		<File
-			RelativePath=".\res\CouponGif\01.gif"
-			>
-		</File>
-		<File
-			RelativePath=".\res\CouponGif\02.gif"
-			>
-		</File>
-		<File
-			RelativePath=".\res\CouponGif\03.gif"
-			>
-		</File>
-		<File
-			RelativePath=".\res\CouponGif\04.gif"
-			>
-		</File>
-		<File
-			RelativePath=".\res\CouponGif\05.gif"
-			>
-		</File>
-		<File
-			RelativePath=".\res\CouponGif\06.gif"
-			>
-		</File>
-		<File
-			RelativePath=".\res\CouponBigImg\1.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\CompletImg\1.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\CouponBigImg\2.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\CouponBigImg\3.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\CouponBigImg\4.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\CouponBigImg\5.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\CouponBigImg\6.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\CouponGif\hearts.gif"
-			>
-		</File>
-		<File
-			RelativePath=".\res\Couponbtn\x.png"
-			>
-		</File>
 	</Files>
 	<Globals>
 	</Globals>

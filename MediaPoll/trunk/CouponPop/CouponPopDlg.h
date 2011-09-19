@@ -24,6 +24,7 @@ public:
 	CSuperStatic couponpopimg;
 	// GDI+
 	ImageEx*			m_image;
+	BOOL bClose;
 	//======================================================//
 	//			
 	//======================================================//
@@ -38,10 +39,14 @@ public:
 		m_image = NULL;
 		// GDI+
 		m_image = new ImageEx(gifname[id]);
+		//
+		bClose=FALSE;
 	}
 	void DlgClose()
 	{
-		PostMessage(WM_CLOSE);
+		if(bClose==FALSE)
+			PostMessage(WM_CLOSE);
+		bClose=TRUE;
 	}
 	LRESULT OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 	{
@@ -55,18 +60,18 @@ public:
  		//couponpopimg.initSuperStatic(pBitmap.GetWinBitmap());
 		SetWindowPos(NULL, CRect(Xcenter, Ycenter, Xcenter+size.cx, Ycenter+size.cy), 0);
 
-		CGdiPlusBitmapResource pBitmapx;
-		pBitmapx.Load(IDB_CPPNGX,"PNG");
-		CBitmap bitx = pBitmapx.GetWinBitmap();
-		BITMAP bitmapx;
-		::GetObject(bitx, sizeof(BITMAP), &bitmapx); 
-		int imgbtnX = bitmapx.bmWidth/3;
-		int imgbtnY = bitmapx.bmHeight;
-		int Xbtnpos = 1080-50;
-		int Ybtnpos = 10; 
-		couponbtnx.Create(m_hWnd, CRect(Xbtnpos, Ybtnpos, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_X);
-		couponbtnx.initSuperButton(bitx);
-		//couponbtnx.SetAlpaColor(RGB(255,255,255));
+// 		CGdiPlusBitmapResource pBitmapx;
+// 		pBitmapx.Load(IDB_CPPNGX,"PNG");
+// 		CBitmap bitx = pBitmapx.GetWinBitmap();
+// 		BITMAP bitmapx;
+// 		::GetObject(bitx, sizeof(BITMAP), &bitmapx); 
+// 		int imgbtnX = bitmapx.bmWidth/3;
+// 		int imgbtnY = bitmapx.bmHeight;
+// 		int Xbtnpos = 1080-50;
+// 		int Ybtnpos = 10; 
+// 		couponbtnx.Create(m_hWnd, CRect(Xbtnpos, Ybtnpos, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_X);
+// 		couponbtnx.initSuperButton(bitx);
+// 		//couponbtnx.SetAlpaColor(RGB(255,255,255));
 
 		//종료 타이머
 		m_Timer.SetTimerOwner(this); 
@@ -85,7 +90,9 @@ public:
 	//---------------------------------------------------------------
 	void OnMMTimer(UINT uID)
 	{
-		PostMessage(WM_CLOSE);
+		if(bClose==FALSE)
+			PostMessage(WM_CLOSE);
+		bClose=TRUE;
 	}
 	LRESULT OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 	{
