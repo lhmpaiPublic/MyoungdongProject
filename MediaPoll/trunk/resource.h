@@ -26,12 +26,19 @@
 #define IDD_COMPLETDLG                  247
 #define IDB_COMPLET                     248
 #define IDB_BTNMASK_1                   249
+#define IDR_GIF1                        251
+#define IDR_GIF2                        252
+#define IDR_GIF3                        253
+#define IDR_GIF4                        254
+#define IDR_GIF5                        255
+#define IDR_GIF6                        256
+
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        250
+#define _APS_NEXT_RESOURCE_VALUE        257
 #define _APS_NEXT_COMMAND_VALUE         32775
 #define _APS_NEXT_CONTROL_VALUE         1000
 #define _APS_NEXT_SYMED_VALUE           101

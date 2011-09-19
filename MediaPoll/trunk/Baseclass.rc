@@ -111,6 +111,18 @@ IDB_JPG1                JPG                     "res\\ImageFile\\shin.jpg"
 
 /////////////////////////////////////////////////////////////////////////////
 //
+// GIF
+//
+
+IDR_GIF1                GIF                     "res\\CouponGif\\coupongif1.gif"
+IDR_GIF6                GIF                     "res\\CouponGif\\coupongif6.gif"
+IDR_GIF2                GIF                     "res\\CouponGif\\coupongif2.gif"
+IDR_GIF3                GIF                     "res\\CouponGif\\coupongif3.gif"
+IDR_GIF4                GIF                     "res\\CouponGif\\coupongif4.gif"
+IDR_GIF5                GIF                     "res\\CouponGif\\coupongif5.gif"
+
+/////////////////////////////////////////////////////////////////////////////
+//
 // String Table
 //
 

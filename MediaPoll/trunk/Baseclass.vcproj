@@ -254,6 +254,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\res\gif2.bin"
+				>
+			</File>
+			<File
 				RelativePath=".\res\CouponGif\hearts.gif"
 				>
 			</File>
@@ -362,6 +366,34 @@
 				>
 				<File
 					RelativePath=".\res\BtnMask\1.png"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="CouponGif"
+				>
+				<File
+					RelativePath=".\res\CouponGif\coupongif1.gif"
+					>
+				</File>
+				<File
+					RelativePath=".\res\CouponGif\coupongif2.gif"
+					>
+				</File>
+				<File
+					RelativePath=".\res\CouponGif\coupongif3.gif"
+					>
+				</File>
+				<File
+					RelativePath=".\res\CouponGif\coupongif4.gif"
+					>
+				</File>
+				<File
+					RelativePath=".\res\CouponGif\coupongif5.gif"
+					>
+				</File>
+				<File
+					RelativePath=".\res\CouponGif\coupongif6.gif"
 					>
 				</File>
 			</Filter>
@@ -770,6 +802,62 @@
 				>
 				<File
 					RelativePath=".\Duali\DualiCardMg.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
+		<Filter
+			Name="GifWnd"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\GifWnd\GifWnd.h"
+					>
+				</File>
+				<File
+					RelativePath=".\GifWnd\PictureExWnd.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\GifWnd\PictureExWnd.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
+		<Filter
+			Name="AQDevice"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\AQDevice\AQCmdformat.h"
+					>
+				</File>
+				<File
+					RelativePath=".\AQDevice\AQDevice.h"
+					>
+				</File>
+				<File
+					RelativePath=".\AQDevice\DeviceCmd.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\AQDevice\AQCmdformat.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\AQDevice\DeviceCmd.cpp"
 					>
 				</File>
 			</Filter>

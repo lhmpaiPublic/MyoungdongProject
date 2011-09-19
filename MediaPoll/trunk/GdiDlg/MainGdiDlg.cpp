@@ -9,8 +9,6 @@
 //|
 //|
 //---------------------------------------------------------------
-#define ad_herry _T("http://imgnews.naver.net/image/057/2011/08/10/20110810202939_10_0_1094138_12_4_18.jpg")
-
 #define NOTICURL	_T("http://smartaq.com/")
 
 TCHAR filename[3][10] = {"ad1.avi", "ad2.avi","ad3.avi"};
@@ -257,7 +255,6 @@ void CMainGdiDlg::DrawPaint()
 //| 버튼 클릭 이벤트 메시지
 //|
 //---------------------------------------------------------------
-CString sendd = _T("NFC");
 BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 {
 	BOOL b=FALSE;
@@ -288,7 +285,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM1;
 			
-			coupondlg->init(COUPON_COMMANDNUM1);
+			coupondlg->init(IDR_GIF1);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -299,7 +296,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM2;
 
-			coupondlg->init(COUPON_COMMANDNUM2);
+			coupondlg->init(IDR_GIF2);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -311,7 +308,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM3;
 
-			coupondlg->init(COUPON_COMMANDNUM3);
+			coupondlg->init(IDR_GIF3);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -323,7 +320,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM4;
 
-			coupondlg->init(COUPON_COMMANDNUM4);
+			coupondlg->init(IDR_GIF4);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -335,7 +332,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM5;
 
-			coupondlg->init(COUPON_COMMANDNUM5);
+			coupondlg->init(IDR_GIF5);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -347,7 +344,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM6;
 
-			coupondlg->init(COUPON_COMMANDNUM6);
+			coupondlg->init(IDR_GIF6);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
