@@ -11,6 +11,9 @@ CAQCmdFormat::~CAQCmdFormat(void)
 
 }
 
+//STX
+const byte CAQCmdFormat::stx_aqformat = 0x02;
+
 //Command Value
 const byte CAQCmdFormat::NfcOpen = 0x10;
 const byte CAQCmdFormat::NfcClose = 0x11;
@@ -35,6 +38,7 @@ const byte CAQCmdFormat::Timeout = 0x03;
 
 //폴링 스타트 Data
 //Reader Mode Setting
+const byte CAQCmdFormat::Reader_None = 0x00;
 const byte CAQCmdFormat::Reader_TypeA = 0x01;
 const byte CAQCmdFormat::Reader_TypeB = 0x02;
 const byte CAQCmdFormat::Reader_Felica212 = 0x04;
@@ -42,6 +46,7 @@ const byte CAQCmdFormat::Reader_Felica424 = 0x08;
 const byte CAQCmdFormat::Reader_Iso15693 = 0x10;
 
 //P2P Mode Setting
+const byte CAQCmdFormat::P2P_None = 0x00;
 const byte CAQCmdFormat::P2P_106Kpassive = 0x01;
 const byte CAQCmdFormat::P2P_212Kpassive = 0x02;
 const byte CAQCmdFormat::P2P_424Kpassive = 0x04;
@@ -50,6 +55,7 @@ const byte CAQCmdFormat::P2P_212Kactive = 0x10;
 const byte CAQCmdFormat::P2P_424Kactive = 0x20;
 
 //Card Emulation Mode Setting
+const byte CAQCmdFormat::Card_None = 0x00;
 const byte CAQCmdFormat::Card_Hostcard = 0x01;
 const byte CAQCmdFormat::Card_Swpcard = 0x02;
 const byte CAQCmdFormat::Card_Wicard = 0x04;
@@ -69,6 +75,7 @@ const byte CAQCmdFormat::CardParameter_base = 0x04;
 //Reader Mode
 const byte CAQCmdFormat::ReaderEvent_base = 0x01;
 const byte CAQCmdFormat::ReaderEvent_TargetDiscovered[2] = {0x01, 0x10};
+const byte CAQCmdFormat::ReaderEvent_TargetEventResp[2] = {0x01, 0x11};
 //P2P Mode
 const byte CAQCmdFormat::P2PEvent_base = 0x02;
 //Card Mode
@@ -98,5 +105,30 @@ void CAQCmdFormat::ComputeCrc(char* Data, int Length, byte* TransmitFirst, byte*
 	*TransmitFirst = (byte)(wCrc&0xFF);
 	*TransmitSecond = (byte)((wCrc>>8)&0xFF);
 }
-
+//Command Data
+byte* CAQCmdFormat::makeCommandData(byte stx, byte cmd, byte* data, int datalen, byte* CommandData, int& CommandDatalen)
+{
+	memset(CommandData, NULL, CommandDatalen);
+	short len = (1+datalen)&0xFFFF;
+	CommandData[0]=stx;
+	CommandData[3]=cmd;
+	if(len<=CommandDatalen)
+	{
+		memcpy(&CommandData[1], &len, 2);
+		memcpy(&CommandData[4], &data[0], datalen);
+		CommandDatalen=len;
+		return (CommandData);
+	}
+	return NULL;
+}
+//Response Data
+byte CAQCmdFormat::RespCommandData(byte* data, int datalen, byte* RespCommandData, int& RespCommandDatalen, byte& RespCommand)
+{
+	memset(RespCommandData, NULL, RespCommandDatalen);
+	memcpy(&RespCommandDatalen, &data[1], 2);
+	RespCommandDatalen-=2;
+	memcpy(&RespCommandData[0], &data[5], RespCommandDatalen);
+	RespCommand=data[3];
+	return data[4];
+}
 

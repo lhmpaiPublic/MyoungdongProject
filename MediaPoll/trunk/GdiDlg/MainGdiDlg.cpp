@@ -75,9 +75,6 @@ void CMainGdiDlg::ControlDestroy()
 		delete dualicard;	dualicard=NULL;
 	}
 
-	//컴포트 닫기
-	nfcserial.Close();
-
 	couponbtn1.DestroyWindow();
 	couponbtn2.DestroyWindow();
 	couponbtn3.DestroyWindow();
@@ -124,9 +121,6 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 		pWMP->get_settings(&pSetting);
 		pSetting->put_volume(70);
 	}
-	//시리얼 통신
-	//nfcserial.Open(3);
-
 	//
 	dualicard = new CDualiCardMg();
 	dualicard->initInterfaceObject(_obj);
@@ -223,7 +217,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 			(*pBrowser)->Navigate2(&vUrl, &vNull, &vNull, &vNull, &vNull);
 		}
 	}
-	HRSRC		hSource = NULL;
+	//HRSRC		hSource = NULL;
 	//hSource = FindResource(_Module.GetModuleInstance(), MAKEINTRESOURCE(IDR_GIF2), "GIF");
 	//if(hSource){
 	//	hSource;
@@ -388,22 +382,6 @@ BOOL CMainGdiDlg::MediaPlayTimer(UINT_PTR nIDEvent)
  		}
 		break;
 	}
-// 	if(nfcserial.IsOpened())
-// 	{
-// 		debug->Write(_T("serial open"));
-// 		TCHAR data[MAX_PATH];
-// 		memset(data,NULL,MAX_PATH*sizeof(TCHAR));
-// 		int len = nfcserial.ReadData(data, MAX_PATH);
-// 		if(len>0)
-// 		{
-// 			CString str;
-// 			str.Format(_T("길이:%d"),len);
-// 			debug->Write(str.GetBuffer(0));
-// 			CString str2="data:";
-// 			str2+=CTypeChangHelp::byteToHexbyteValue(data, len);
-// 			debug->Write(str2.GetBuffer(0));
-// 		}
-// 	}
 	return b;
 }
 //--------------------------------------------------------------

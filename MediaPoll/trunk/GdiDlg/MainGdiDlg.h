@@ -49,9 +49,6 @@ public:
 	CString FilePath;
 	int filenum;
 
-	//시리얼 통신 클래스
-	CSerial nfcserial;
-
 	//
 	CCouponPopDlg* coupondlg;
 	//|=============================================

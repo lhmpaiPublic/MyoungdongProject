@@ -24,7 +24,7 @@ public:
 	BOOL Close( void );
 
 	int ReadData( void *, int );
-	int SendData( const char *, int );
+	int SendData( const byte *, int );
 	int ReadDataWaiting( void );
 
 	BOOL IsOpened( void ){ return( m_bOpened ); }

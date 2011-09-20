@@ -14,6 +14,8 @@ public:
 	//소멸자
 	~CAQCmdFormat(void);
 
+	//STX
+	static const byte stx_aqformat;
 	//Command Value
 	static const byte NfcOpen;
 	static const byte NfcClose;
@@ -38,6 +40,7 @@ public:
 
 	//폴링 스타트 Data
 	//Reader Mode Setting
+	static const byte Reader_None;
 	static const byte Reader_TypeA;
 	static const byte Reader_TypeB;
 	static const byte Reader_Felica212;
@@ -45,6 +48,7 @@ public:
 	static const byte Reader_Iso15693;
 
 	//P2P Mode Setting
+	static const byte P2P_None;
 	static const byte P2P_106Kpassive;
 	static const byte P2P_212Kpassive;
 	static const byte P2P_424Kpassive;
@@ -53,6 +57,7 @@ public:
 	static const byte P2P_424Kactive;
 
 	//Card Emulation Mode Setting
+	static const byte Card_None;
 	static const byte Card_Hostcard;
 	static const byte Card_Swpcard;
 	static const byte Card_Wicard;
@@ -72,6 +77,7 @@ public:
 	//Reader Mode
 	static const byte ReaderEvent_base;
 	static const byte ReaderEvent_TargetDiscovered[2];
+	static const byte ReaderEvent_TargetEventResp[2];
 	//P2P Mode
 	static const byte P2PEvent_base;
 	//Card Mode
@@ -84,6 +90,10 @@ public:
 	//Crc c 코드
 	static unsigned short UpdateCrc(unsigned char ch, unsigned short* lpwCrc);
 	static void ComputeCrc(char* Data, int Length, byte* TransmitFirst, byte* TransmitSecond);
+	//Command Data
+	static byte* makeCommandData(byte stx, byte cmd, byte* data, int datalen, byte* CommandData, int& CommandDatalen);
+	//Response Data
+	static byte RespCommandData(byte* data, int datalen, byte* RespCommandData, int& RespCommandDatalen, byte& RespCommand);
 };
 
 #endif //__AQCMDFORMAT_74F736E25AB94b5dA789E4730F58F2A1_H__
