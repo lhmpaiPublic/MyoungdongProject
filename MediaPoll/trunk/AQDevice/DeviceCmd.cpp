@@ -2,14 +2,15 @@
 #include "stdAfx.h"
 #include <tchar.h>
 
-#define MAX_COMMANDDATA 1024
 //--------------------------------------------------------------
 //|
 //|생성자
 //|
 //---------------------------------------------------------------
 CDeviceCmd::CDeviceCmd(void):
-nfcopenfd(0x00)
+nfcopenfd(0x00),
+RespFlag(None),
+bPolling(FALSE)
 {
 }
 //--------------------------------------------------------------
@@ -19,6 +20,14 @@ nfcopenfd(0x00)
 //---------------------------------------------------------------
 CDeviceCmd::~CDeviceCmd(void)
 {
+	if(bPolling)
+	{
+		PollingStop();
+	}
+	if(RespFlag!=None)
+	{
+		NFCClose(); RespFlag=None;
+	}
 	//컴포트 닫기
 	nfcserial.Close();
 }
@@ -27,39 +36,34 @@ CDeviceCmd::~CDeviceCmd(void)
 //|
 //|
 //---------------------------------------------------------------
-void CDeviceCmd::initDevice()
+void CDeviceCmd::initDevice(HWND _hWnd, IMyObject* _obj)
 {
+	//========================================
+	// 오브젝트 관리 생성 관리 클래스
+	//========================================
+	obj=_obj;
+	//========================================
+	// 디버그 출력 클래스
+	//========================================
+	debug=obj->GetOutputObject();
+
+	hWnd = _hWnd;
 	//시리얼 통신
 	nfcserial.Open(3);
+	NfcThread.Create(ThreadProcess, (LPVOID)this);
+	RespEvent.Create();
 
-	byte data[MAX_COMMANDDATA];
-	byte CommandData[MAX_COMMANDDATA];
-	int  CommandDatalen=MAX_COMMANDDATA;
-	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::NfcOpen, data, 0, &CommandData[0], CommandDatalen);
-	int sendsize = nfcserial.SendData(&CommandData[0], CommandDatalen);
-
-	int readsize = nfcserial.ReadData(data, MAX_COMMANDDATA);
-	byte Respdata[MAX_COMMANDDATA];
-	byte RespCommandData[MAX_COMMANDDATA];
-	int Resplen=MAX_COMMANDDATA;
-	byte RespCommand;
-	byte RespError = CAQCmdFormat::RespCommandData(Respdata, readsize, &RespCommandData[0], Resplen, RespCommand);
-	if(RespError==CAQCmdFormat::Ok && RespCommand==CAQCmdFormat::NfcOpen)
+	//NFC Open
+	if(NFCOpen())
 	{
-		// 오픈 fd 값 저장
-		nfcopenfd = RespCommandData[0];
-
-		//Polling Reader TypeA Mode
-		data[0]=CAQCmdFormat::Reader_TypeA;
-		data[1]=CAQCmdFormat::P2P_None;
-		data[2]=CAQCmdFormat::Card_None;
-		CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::PollingLoopStart, data, 0, &CommandData[0], CommandDatalen);
-		int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
-
-		int readsize = nfcserial.ReadData(data, MAX_COMMANDDATA);
-		byte RespError = CAQCmdFormat::RespCommandData(Respdata, readsize, &RespCommandData[0], Resplen, RespCommand);
-		if(RespError==CAQCmdFormat::Ok && RespCommand==CAQCmdFormat::PollingLoopStart)
+		//Polling Start
+		//Reader Mode TypeA
+		if(PollingStart(
+			CAQCmdFormat::Reader_TypeA,
+			CAQCmdFormat::P2P_None,
+			CAQCmdFormat::Card_None))
 		{
+
 		}
 	}
 }
@@ -68,25 +72,202 @@ void CDeviceCmd::initDevice()
 //|
 //|
 //---------------------------------------------------------------
-BOOL CDeviceCmd::EventLoop(byte* RespCommandData, int& Resplen)
+BOOL CDeviceCmd::NFCOpen()
+{
+	//NFC Open
+	byte data[MAX_COMMANDDATA];
+	byte CommandData[MAX_COMMANDDATA];
+	int  CommandDatalen=MAX_COMMANDDATA;
+
+	//NFC Open
+	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::NfcOpen, data, 0, &CommandData[0], CommandDatalen);
+	nfcserial.SendData(&CommandData[0], CommandDatalen);
+
+	//1초 대기
+	if(RespEvent.WaitForEvent(1000))
+	{
+		if(RespFlag==NfcOpen)
+		{
+			// 오픈 fd 값 저장
+			nfcopenfd = RespData[0];
+			return TRUE;
+		}
+	}
+	return FALSE;
+}
+
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CDeviceCmd::NFCClose()
+{
+	//NFC Open
+	byte data[MAX_COMMANDDATA];
+	byte CommandData[MAX_COMMANDDATA];
+	int  CommandDatalen=MAX_COMMANDDATA;
+
+	//NFC Close
+	data[0]=nfcopenfd;
+	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::NfcClose, data, 1, &CommandData[0], CommandDatalen);
+	int sendsize = nfcserial.SendData(&CommandData[0], CommandDatalen);
+
+	//1초 대기
+	if(RespEvent.WaitForEvent(1000))
+	{
+		if(RespFlag==NfcClose)
+		{
+			return TRUE;
+		}
+	}
+	return FALSE;
+}
+
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CDeviceCmd::PollingStart(byte reader, byte p2p, byte card)
+{
+	if(bPolling==FALSE)
+	{
+		//
+		byte data[MAX_COMMANDDATA];
+		byte CommandData[MAX_COMMANDDATA];
+		int  CommandDatalen=MAX_COMMANDDATA;
+
+		//Polling Reader TypeA Mode
+		// 	data[0]=CAQCmdFormat::Reader_TypeA;
+		// 	data[1]=CAQCmdFormat::P2P_None;
+		// 	data[2]=CAQCmdFormat::Card_None;
+		data[0]=reader;
+		data[1]=p2p;
+		data[2]=card;
+		CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::PollingLoopStart, data, 3, &CommandData[0], CommandDatalen);
+		int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
+		//1초 대기
+		if(RespEvent.WaitForEvent(1000))
+		{
+			if(RespFlag==PollingLoopStart)
+			{
+				bPolling=TRUE;
+				return TRUE;
+			}
+		}
+	}
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CDeviceCmd::PollingStop()
+{
+	if(bPolling==TRUE)
+	{
+		//
+		byte data[MAX_COMMANDDATA];
+		byte CommandData[MAX_COMMANDDATA];
+		int  CommandDatalen=MAX_COMMANDDATA;
+
+		CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::PollingLoopStop, data, 0, &CommandData[0], CommandDatalen);
+		int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
+		//1초 대기
+		if(RespEvent.WaitForEvent(1000))
+		{
+			if(RespFlag==PollingLoopStop)
+			{
+				bPolling=FALSE;
+				return TRUE;
+			}
+		}
+	}
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CDeviceCmd::NfcApduCommand(byte* data, int len)
+{
+	byte CommandData[MAX_COMMANDDATA];
+	int  CommandDatalen=MAX_COMMANDDATA;
+
+	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::NfcApduCmdResp, data, len, &CommandData[0], CommandDatalen);
+	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
+	//1초 대기
+	if(RespEvent.WaitForEvent(1000))
+	{
+		if(RespFlag==NfcApduCmdResp)
+		{
+			return TRUE;
+		}
+	}
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+CString mau = "00A404000BD4100000004151436F0001";
+BOOL CDeviceCmd::NfcLoop()
 {
 	if(nfcserial.IsOpened())
 	{
 		byte data[MAX_COMMANDDATA];
-		byte RespCommand;
-		int len = nfcserial.ReadData(data, MAX_COMMANDDATA);
-		if(len>0)
+		Resplen = nfcserial.ReadData(data, MAX_COMMANDDATA);
+		if(Resplen>0)
 		{
+			switch(NfcResponseLoop(data, Resplen))
+			{
+			case EventData:
+				{
+					PostMessage(hWnd, WM_NFCEVENTCALL, NULL, NULL);
+				}break;
+			case NfcOpen:
+				{
+					RespFlag=NfcOpen;
+					RespEvent.SetEvent();
+				}break;
+			case NfcClose:
+				{
+					RespFlag=NfcClose;
+					RespEvent.SetEvent();
+				}break;
+			case PollingLoopStart:
+				{
+					RespFlag=PollingLoopStart;
+					RespEvent.SetEvent();
+				}break;
+			case PollingLoopStop:
+				{
+					RespFlag=PollingLoopStop;
+					RespEvent.SetEvent();
+				}break;
+			case NfcApduCmdResp:
+				{
+					RespFlag=NfcApduCmdResp;
+					RespEvent.SetEvent();
+				}break;
+			}
+		}
+// 		if(len>0)
+// 		{
 // 			CString str;
 // 			str.format(_T("길이:%d"),len);
 // 			CString str2="data:";
 // 			str2+=CTypeChangHelp::bytetohexbytevalue(data, len);
-			byte RespError = CAQCmdFormat::RespCommandData(data, len, &RespCommandData[0], Resplen, RespCommand);
-			if(RespError==CAQCmdFormat::Ok && RespCommand==CAQCmdFormat::EventData)
-			{
-				return TRUE;
-			}
-		}
+// 			byte RespError = CAQCmdFormat::RespCommandData(data, len, &RespCommandData[0], Resplen, RespCommand);
+// 			if(RespError==CAQCmdFormat::Ok && RespCommand==CAQCmdFormat::EventData)
+// 			{
+// 				return TRUE;
+// 			}
+// 		}
 	}
 	return FALSE;
 
@@ -111,4 +292,55 @@ BOOL CDeviceCmd::EventLoop(byte* RespCommandData, int& Resplen)
 // 	data1[6]=0x20;
 // 	data1[7]=0x03;
 // 	byte RespError = CAQCmdFormat::RespCommandData(data1, 8, &RespCommandData[0], Resplen, RespCommand);
+}
+//Serial Polling Loop
+CDeviceCmd::ComKind CDeviceCmd::NfcResponseLoop(byte* data, int readlen)
+{
+	Resplen=MAX_COMMANDDATA;
+	byte RespCommand;
+	byte RespError = CAQCmdFormat::RespCommandData(data, readlen, &RespData[0], Resplen, RespCommand);
+	if(RespError==CAQCmdFormat::Ok)
+	{
+		return (CDeviceCmd::ComKind)RespCommand;
+	}
+	return None;
+}
+
+//--------------------------------------------------------------
+//|
+//| 
+//|
+//---------------------------------------------------------------
+DWORD WINAPI CDeviceCmd::ThreadProcess(LPVOID lpArg)
+{
+	CDeviceCmd *aqdevice = (CDeviceCmd *)lpArg;
+	while (aqdevice->NfcThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
+	{
+		aqdevice->NfcLoop();
+	}
+	return 0;
+}
+//--------------------------------------------------------------
+//|
+//| //Event Call
+//|
+//---------------------------------------------------------------
+BOOL CDeviceCmd::NfcEventCall()
+{
+	debug->Write(_T("event"));
+// 	RespFlag=EventData;
+// 	byte sendbuffer[MAX_COMMANDDATA];
+// 	memset(sendbuffer, 0, sizeof(sendbuffer));
+// 	int intlen = CTypeChangHelp::ChangeHexCord(mau, &sendbuffer[0], MAX_COMMANDDATA);
+// 	if(RespData[0]==CAQCmdFormat::PollingEventType_Reader)
+// 	{
+// 		NfcApduCommand(sendbuffer, intlen);
+// 	}
+// 	else if(RespData[0]==CAQCmdFormat::PollingEventType_P2p)
+// 	{
+// 	}
+// 	else if(RespData[0]==CAQCmdFormat::PollingEventType_Card)
+// 	{
+// 	}
+	return TRUE;
 }

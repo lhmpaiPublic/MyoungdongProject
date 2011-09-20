@@ -401,10 +401,6 @@
 		<Filter
 			Name="BaseClass"
 			>
-			<File
-				RelativePath=".\BaseClass\Synchronization.cpp"
-				>
-			</File>
 			<Filter
 				Name="Header Files"
 				>
@@ -428,6 +424,10 @@
 			<Filter
 				Name="Source Files"
 				>
+				<File
+					RelativePath=".\BaseClass\Synchronization.cpp"
+					>
+				</File>
 			</Filter>
 		</Filter>
 		<Filter

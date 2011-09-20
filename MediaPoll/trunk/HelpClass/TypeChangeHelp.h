@@ -62,5 +62,7 @@ public:
 
 	//
 	static CString byteToHexbyteValue(char* data, int len);
+	//
+	static int  ChangeHexCord(CString data, BYTE* hex, int maxlen);
 };
 #endif// __STRINGSTATIC_H__

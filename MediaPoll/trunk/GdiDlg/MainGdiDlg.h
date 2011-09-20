@@ -51,6 +51,8 @@ public:
 
 	//
 	CCouponPopDlg* coupondlg;
+	//aq 디바이스
+	CDeviceCmd AqDevice;
 	//|=============================================
 	//|듀얼아이 카드 클래스 생성
 	//|==================================================
@@ -91,6 +93,8 @@ public:
 
 	//
 	virtual BOOL MediaPlayTimer(UINT_PTR nIDEvent);
+	//
+	virtual BOOL NfcEventCall();
 	//
 	virtual BOOL CardFindConnectLoop(DWORD* conectflag);
 	//=======================================================//

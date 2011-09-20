@@ -37,6 +37,10 @@ const byte CAQCmdFormat::UnknownCommand = 0x02;
 const byte CAQCmdFormat::Timeout = 0x03;
 
 //폴링 스타트 Data
+//Tyep Value
+const byte CAQCmdFormat::PollingEventType_Reader = 0x01;
+const byte CAQCmdFormat::PollingEventType_P2p = 0x02;
+const byte CAQCmdFormat::PollingEventType_Card = 0x03;
 //Reader Mode Setting
 const byte CAQCmdFormat::Reader_None = 0x00;
 const byte CAQCmdFormat::Reader_TypeA = 0x01;
@@ -87,48 +91,80 @@ const byte CAQCmdFormat::CardEvent_FieldOff[2] = {0x03, 0x14};
 
 unsigned short CAQCmdFormat::UpdateCrc(unsigned char ch, unsigned short* lpwCrc)
 {
-	ch = (ch^(unsigned char)((*lpwCrc)&0x00FF));
+	ch = (ch^(unsigned char)((*lpwCrc) & 0x00FF));
 	ch = (ch^(ch<<4));
-	*lpwCrc = (*lpwCrc>>8)^((unsigned short)ch<<8)^((unsigned short)ch<<3)^((unsigned short)ch>>4);
+	*lpwCrc = (*lpwCrc >> 8)^((unsigned short)ch << 8)^((unsigned short)ch<<3)^((unsigned short)ch>>4);
 	return(*lpwCrc);
 }
-void CAQCmdFormat::ComputeCrc(char* Data, int Length, byte* TransmitFirst, byte* TransmitSecond)
+void CAQCmdFormat::ComputeCrc(byte *Data, int Length, byte& TransmitFirst, byte& TransmitSecond)
 {
 	unsigned char chBlock;
 	unsigned short wCrc;
-	wCrc = 0xFFFF; //ISO/IEC 13239(formetly ISO/IEC 3309)
-	do{
+	wCrc = 0xFFFF; /* ISO/IEC 13239 (formerly ISO/IEC 3309) */
+	do {
 		chBlock = *Data++;
 		UpdateCrc(chBlock, &wCrc);
-	}while(--Length);
-	wCrc = ~wCrc; //ISO/IEC 13239(formetly ISO/IEC 3309)
-	*TransmitFirst = (byte)(wCrc&0xFF);
-	*TransmitSecond = (byte)((wCrc>>8)&0xFF);
+	} while (--Length);
+	wCrc = ~wCrc; /* ISO/IEC 13239 (formerly ISO/IEC 3309) */
+	TransmitFirst = (byte) (wCrc & 0xFF);
+	TransmitSecond = (byte) ((wCrc >> 8) & 0xFF);
 }
 //Command Data
 byte* CAQCmdFormat::makeCommandData(byte stx, byte cmd, byte* data, int datalen, byte* CommandData, int& CommandDatalen)
 {
 	memset(CommandData, NULL, CommandDatalen);
-	short len = (1+datalen)&0xFFFF;
+	//cmd len + data len
+	CommandDatalen = (1+datalen)&0xFFFF;
 	CommandData[0]=stx;
+	//길이 카피
+	CommandData[1] = (byte) ((CommandDatalen >> 8) & 0xFF);
+	CommandData[2] = (byte) (CommandDatalen & 0xFF);
+	
+	//memcpy(&CommandData[1], &CommandDatalen, 2);
+	//명령
 	CommandData[3]=cmd;
-	if(len<=CommandDatalen)
-	{
-		memcpy(&CommandData[1], &len, 2);
-		memcpy(&CommandData[4], &data[0], datalen);
-		CommandDatalen=len;
-		return (CommandData);
-	}
-	return NULL;
+	//검증 코드
+	byte first, second;
+	
+	//data 카피
+	memcpy(&CommandData[4], &data[0], datalen);
+	//stx len + len len
+	CommandDatalen+=3;
+	//Crc 검증 코드
+	ComputeCrc(&CommandData[1], CommandDatalen-1, first, second);
+	//Serial Data Total len
+	//검증 코드 추가
+	CommandData[CommandDatalen++]=first;
+	CommandData[CommandDatalen++]=second;
+	return (CommandData);
 }
 //Response Data
 byte CAQCmdFormat::RespCommandData(byte* data, int datalen, byte* RespCommandData, int& RespCommandDatalen, byte& RespCommand)
 {
-	memset(RespCommandData, NULL, RespCommandDatalen);
-	memcpy(&RespCommandDatalen, &data[1], 2);
-	RespCommandDatalen-=2;
-	memcpy(&RespCommandData[0], &data[5], RespCommandDatalen);
-	RespCommand=data[3];
-	return data[4];
+	byte crc[2];
+	//검증 코드
+	byte first, second;
+	//Crc 검증 코드 stx len Crc len 빼기
+	ComputeCrc(&data[1], datalen-3, first, second);
+	//Crc 코드 추출
+	memcpy(&crc, &data[datalen-2], 2);
+	if(crc[0]==first && crc[1]==second)
+	{
+
+		memset(RespCommandData, NULL, RespCommandDatalen);
+		//Resp 데이터 길이
+		byte lenth[2];
+		lenth[0]=data[2];
+		lenth[1]=data[1];
+		memcpy(&RespCommandDatalen, &lenth[0], 2);
+		//Response command
+		RespCommand=data[3];
+		//순수 데이터 길이 cmd len , Resp len 데이터 길이 빼기
+		RespCommandDatalen-=2;
+		memcpy(&RespCommandData[0], &data[5], RespCommandDatalen);
+		//Resp Error 체크
+		return data[4];
+	}
+	return 0xFF;
 }
 

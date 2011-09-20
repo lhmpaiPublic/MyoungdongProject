@@ -4,8 +4,6 @@
 
 #pragma once
 
-#define WM_USERTIMER WM_USER + 100
-#define WM_NFCTIMER WM_USER + 110
 class CMainDlg : public CDialogImpl<CMainDlg>, public CUpdateUI<CMainDlg>,
 		public CMessageFilter, public CIdleHandler
 {
@@ -23,6 +21,7 @@ public:
 		MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
 		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
 		MESSAGE_HANDLER(WM_USERTIMER, OnUserTimer)
+		MESSAGE_HANDLER(WM_NFCEVENTCALL, OnNfcEventCall)
 		COMMAND_ID_HANDLER(IDOK, OnOK)
 		MSG_WM_TIMER(OnTimer)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
@@ -93,6 +92,10 @@ public:
 	//			
 	//======================================================//
 	LRESULT OnUserTimer(UINT uMsg, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
+	//======================================================//
+	//			
+	//======================================================//
+	LRESULT OnNfcEventCall(UINT uMsg, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 	//======================================================//
 	//			
 	//======================================================//

@@ -66,15 +66,18 @@ using namespace std;
 #include "ObjectCreate/ObjectCreate.h"
 //시리얼 통신
 #include "Serial/Serial.h"
+//AQ 디바이스 Command Class
+#include "AQDevice/AQDevice.h"
 //
 #include "Duali/Duali.h"
 //미디어 플레이어 임포트
 #import <wmp.dll> named_guids raw_interfaces_only
 //Gif파일 클래스
 #include "GifWnd/GifWnd.h"
-//AQ 디바이스 Command Class
-#include "AQDevice/AQDevice.h"
+
 #define  MAINCLOSE_DELAYTIME  11
+#define WM_USERTIMER WM_USER + 100
+#define WM_NFCEVENTCALL WM_USER + 110
 
 #if defined _M_IX86
   #pragma comment(linker, "/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='x86' publicKeyToken='6595b64144ccf1df' language='*'\"")

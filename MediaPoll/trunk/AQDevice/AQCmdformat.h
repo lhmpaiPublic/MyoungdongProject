@@ -39,6 +39,10 @@ public:
 	static const byte Timeout;
 
 	//폴링 스타트 Data
+	//Tyep Value
+	static const byte CAQCmdFormat::PollingEventType_Reader;
+	static const byte CAQCmdFormat::PollingEventType_P2p;
+	static const byte CAQCmdFormat::PollingEventType_Card;
 	//Reader Mode Setting
 	static const byte Reader_None;
 	static const byte Reader_TypeA;
@@ -89,7 +93,7 @@ public:
 
 	//Crc c 코드
 	static unsigned short UpdateCrc(unsigned char ch, unsigned short* lpwCrc);
-	static void ComputeCrc(char* Data, int Length, byte* TransmitFirst, byte* TransmitSecond);
+	static void ComputeCrc(byte *Data, int Length, byte& TransmitFirst, byte& TransmitSecond);
 	//Command Data
 	static byte* makeCommandData(byte stx, byte cmd, byte* data, int datalen, byte* CommandData, int& CommandDatalen);
 	//Response Data

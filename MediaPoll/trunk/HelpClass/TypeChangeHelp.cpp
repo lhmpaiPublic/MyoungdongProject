@@ -310,3 +310,26 @@ CString CTypeChangHelp::byteToHexbyteValue(char* data, int len)
 	}
 	return hex;
 }
+//--------------------------------------------------------------
+//|
+//|스트링2바이트의값을 BYTE핵사 값으로 변환한다
+//|
+//---------------------------------------------------------------
+int  CTypeChangHelp::ChangeHexCord(CString data, BYTE* hex, int maxlen)
+{
+	memset(hex, 0, maxlen);
+	int dwtransLen=data.GetLength()/2;
+	for(int i = 0 ; i < dwtransLen ; i++ )
+	{
+		hex[i] = (((BYTE)data.GetAt(i*2)) & 0x0F) << 4;
+
+		if( (BYTE)data.GetAt(i*2) > 0x39 )
+			hex[i] += 0x90;
+
+		hex[i] |= ((BYTE)data.GetAt(i*2+1)) & 0x0F;
+
+		if( (BYTE)data.GetAt(i*2+1) > 0x39 )
+			hex[i] += 0x09;
+	}
+	return dwtransLen;
+}

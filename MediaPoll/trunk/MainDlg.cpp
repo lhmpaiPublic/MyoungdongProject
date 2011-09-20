@@ -272,6 +272,19 @@ LRESULT CMainDlg::OnUserTimer(UINT uMsg, WPARAM /*wParam*/, LPARAM /*lParam*/, B
 //|
 //|
 //---------------------------------------------------------------
+LRESULT CMainDlg::OnNfcEventCall(UINT uMsg, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	if(gdi)
+	{
+		gdi->NfcEventCall();
+	}
+	return S_OK;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
 BOOL CMainDlg::OnEraseBkgnd(CDCHandle dc)
 {
 	dc.SetBkColor(RGB(0,0,0));

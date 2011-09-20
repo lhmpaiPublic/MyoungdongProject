@@ -127,6 +127,8 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 
 	//
 	coupondlg = new CCouponPopDlg();
+
+	AqDevice.initDevice(hWnd, obj);
 }
 //--------------------------------------------------------------
 //|
@@ -384,6 +386,20 @@ BOOL CMainGdiDlg::MediaPlayTimer(UINT_PTR nIDEvent)
 	}
 	return b;
 }
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+
+BOOL CMainGdiDlg::NfcEventCall()
+{
+	BOOL b=FALSE;
+
+	AqDevice.NfcEventCall();
+	return b;
+}
+
 //--------------------------------------------------------------
 //|
 //|강제로 다시 그리기
