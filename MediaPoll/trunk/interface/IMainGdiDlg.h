@@ -26,7 +26,7 @@ interface IMainGdiDlg
 	//
 	virtual BOOL MediaPlayTimer(UINT_PTR nIDEvent)=0;
 	//
-	virtual BOOL NfcEventCall()=0;
+	virtual BOOL NfcEventCall(WPARAM wParam)=0;
 	//
 	virtual BOOL CardFindConnectLoop(DWORD* conectflag)=0;
 };

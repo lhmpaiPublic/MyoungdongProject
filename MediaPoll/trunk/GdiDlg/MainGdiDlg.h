@@ -94,7 +94,7 @@ public:
 	//
 	virtual BOOL MediaPlayTimer(UINT_PTR nIDEvent);
 	//
-	virtual BOOL NfcEventCall();
+	virtual BOOL NfcEventCall(WPARAM wParam);
 	//
 	virtual BOOL CardFindConnectLoop(DWORD* conectflag);
 	//=======================================================//

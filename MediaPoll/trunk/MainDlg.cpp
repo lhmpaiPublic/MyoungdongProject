@@ -272,11 +272,11 @@ LRESULT CMainDlg::OnUserTimer(UINT uMsg, WPARAM /*wParam*/, LPARAM /*lParam*/, B
 //|
 //|
 //---------------------------------------------------------------
-LRESULT CMainDlg::OnNfcEventCall(UINT uMsg, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+LRESULT CMainDlg::OnNfcEventCall(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
 	if(gdi)
 	{
-		gdi->NfcEventCall();
+		gdi->NfcEventCall(wParam);
 	}
 	return S_OK;
 }

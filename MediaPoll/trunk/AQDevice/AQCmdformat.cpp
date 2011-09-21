@@ -24,9 +24,24 @@ const byte CAQCmdFormat::GetParameter = 0x15;
 const byte CAQCmdFormat::NdefDataWrite = 0x20;
 const byte CAQCmdFormat::NdefDataRead = 0x21;
 const byte CAQCmdFormat::NfcApduCmdResp = 0x22;
+const byte CAQCmdFormat::SessionClose = 0x23;
+const byte CAQCmdFormat::MifareAuth = 0x30;
+const byte CAQCmdFormat::MifareRead = 0x31;
+const byte CAQCmdFormat::MifareWrite = 0x32;
+const byte CAQCmdFormat::MifareInc = 0x33;
+const byte CAQCmdFormat::MifareDec = 0x34;
+const byte CAQCmdFormat::MifareTranser = 0x35;
+const byte CAQCmdFormat::MifareRestore = 0x36;
+const byte CAQCmdFormat::FelicaCmdResp = 0x37;
+const byte CAQCmdFormat::JewelTopazCmdResp = 0x38;
+const byte CAQCmdFormat::Iso15693CmdResp = 0x39;
 const byte CAQCmdFormat::Iso7816Open = 0x40;
 const byte CAQCmdFormat::Iso7816Close = 0x41;
 const byte CAQCmdFormat::Iso7816ApduCmdResp = 0x42;
+const byte CAQCmdFormat::NfcIp1Send = 0x50;
+const byte CAQCmdFormat::NfcIp1Recv = 0x51;
+const byte CAQCmdFormat::NppServer = 0x52;
+const byte CAQCmdFormat::NppClient = 0x53;
 const byte CAQCmdFormat::EventData = 0x80;
 const byte CAQCmdFormat::ReadReaderVersion = 0x99;
 
@@ -78,16 +93,28 @@ const byte CAQCmdFormat::CardParameter_base = 0x04;
 //Event Data
 //Reader Mode
 const byte CAQCmdFormat::ReaderEvent_base = 0x01;
-const byte CAQCmdFormat::ReaderEvent_TargetDiscovered[2] = {0x01, 0x10};
-const byte CAQCmdFormat::ReaderEvent_TargetEventResp[2] = {0x01, 0x11};
+const byte CAQCmdFormat::ReaderEvent_TargetDiscovered = 0x10;
+const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_TypeA=0x01;
+const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_MifareTag=0x02;
+const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_TypeB=0x04;
+const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_Felica=0x08;
+const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_JewelTopaz=0x10;
+const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_Iso15693=0x20;
+const byte CAQCmdFormat::ReaderEvent_TargetEventLost = 0x11;
 //P2P Mode
 const byte CAQCmdFormat::P2PEvent_base = 0x02;
+const byte CAQCmdFormat::P2PEvent_NfcActivated=0x10;
+const byte CAQCmdFormat::P2PEvent_NfcActivated_PassiveMode=0x00;
+const byte CAQCmdFormat::P2PEvent_NfcActivated_ActiveMode=0x01;
+const byte CAQCmdFormat::P2PEvent_NfcDeactivated=0x11;
+const byte CAQCmdFormat::P2PEvent_NfcReciveData=0x12;
+const byte CAQCmdFormat::P2PEvent_NfcNppData=0x13;
 //Card Mode
 const byte CAQCmdFormat::CardEvent_base = 0x03;
-const byte CAQCmdFormat::CardEvent_FieldOn[2] = {0x03, 0x11};
-const byte CAQCmdFormat::CardEvent_CardDeactivated[2] = {0x03, 0x12};
-const byte CAQCmdFormat::CardEvent_CardActivated[2] = {0x03, 0x13};
-const byte CAQCmdFormat::CardEvent_FieldOff[2] = {0x03, 0x14};
+const byte CAQCmdFormat::CardEvent_FieldOn = 0x11;
+const byte CAQCmdFormat::CardEvent_CardDeactivated = 0x12;
+const byte CAQCmdFormat::CardEvent_CardActivated = 0x13;
+const byte CAQCmdFormat::CardEvent_FieldOff = 0x14;
 
 unsigned short CAQCmdFormat::UpdateCrc(unsigned char ch, unsigned short* lpwCrc)
 {

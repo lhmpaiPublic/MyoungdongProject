@@ -862,6 +862,38 @@
 				</File>
 			</Filter>
 		</Filter>
+		<Filter
+			Name="NfcDataParser"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\NfcDataParser\AdvertRecord.h"
+					>
+				</File>
+				<File
+					RelativePath=".\NfcDataParser\CouponRecord.h"
+					>
+				</File>
+				<File
+					RelativePath=".\NfcDataParser\NfcDataParser.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\NfcDataParser\AdvertRecord.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\NfcDataParser\CouponRecord.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
 	</Files>
 	<Globals>
 	</Globals>

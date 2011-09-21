@@ -26,9 +26,24 @@ public:
 	static const byte NdefDataWrite;
 	static const byte NdefDataRead;
 	static const byte NfcApduCmdResp;
+	static const byte SessionClose;
+	static const byte MifareAuth;
+	static const byte MifareRead;
+	static const byte MifareWrite;
+	static const byte MifareInc;
+	static const byte MifareDec;
+	static const byte MifareTranser;
+	static const byte MifareRestore;
+	static const byte FelicaCmdResp;
+	static const byte JewelTopazCmdResp;
+	static const byte Iso15693CmdResp;
 	static const byte Iso7816Open;
 	static const byte Iso7816Close;
 	static const byte Iso7816ApduCmdResp;
+	static const byte NfcIp1Send;
+	static const byte NfcIp1Recv;
+	static const byte NppServer;
+	static const byte NppClient;
 	static const byte EventData;
 	static const byte ReadReaderVersion;
 
@@ -80,16 +95,28 @@ public:
 	//Event Data
 	//Reader Mode
 	static const byte ReaderEvent_base;
-	static const byte ReaderEvent_TargetDiscovered[2];
-	static const byte ReaderEvent_TargetEventResp[2];
+	static const byte ReaderEvent_TargetDiscovered;
+	static const byte ReaderEvent_TargetDiscovered_TypeA;
+	static const byte ReaderEvent_TargetDiscovered_MifareTag;
+	static const byte ReaderEvent_TargetDiscovered_TypeB;
+	static const byte ReaderEvent_TargetDiscovered_Felica;
+	static const byte ReaderEvent_TargetDiscovered_JewelTopaz;
+	static const byte ReaderEvent_TargetDiscovered_Iso15693;
+	static const byte ReaderEvent_TargetEventLost;
 	//P2P Mode
 	static const byte P2PEvent_base;
+	static const byte P2PEvent_NfcActivated;
+	static const byte P2PEvent_NfcActivated_PassiveMode;
+	static const byte P2PEvent_NfcActivated_ActiveMode;
+	static const byte P2PEvent_NfcDeactivated;
+	static const byte P2PEvent_NfcReciveData;
+	static const byte P2PEvent_NfcNppData;
 	//Card Mode
 	static const byte CardEvent_base;
-	static const byte CardEvent_FieldOn[2];
-	static const byte CardEvent_CardDeactivated[2];
-	static const byte CardEvent_CardActivated[2];
-	static const byte CardEvent_FieldOff[2];
+	static const byte CardEvent_FieldOn;
+	static const byte CardEvent_CardDeactivated;
+	static const byte CardEvent_CardActivated;
+	static const byte CardEvent_FieldOff;
 
 	//Crc c ÄÚµå
 	static unsigned short UpdateCrc(unsigned char ch, unsigned short* lpwCrc);

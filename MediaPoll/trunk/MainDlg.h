@@ -95,7 +95,7 @@ public:
 	//======================================================//
 	//			
 	//======================================================//
-	LRESULT OnNfcEventCall(UINT uMsg, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
+	LRESULT OnNfcEventCall(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 	//======================================================//
 	//			
 	//======================================================//

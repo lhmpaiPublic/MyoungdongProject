@@ -6,7 +6,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-#define MAX_COMMANDDATA 1024
+#define MAX_COMMANDDATA 512
 #define THREAD_LOOPTIME 200
 class CDeviceCmd
 {
@@ -27,11 +27,33 @@ class CDeviceCmd
 		NdefDataWrite = 0x20,
 		NdefDataRead = 0x21,
 		NfcApduCmdResp = 0x22,
+		SessionClose = 0x23,
+		MifareAuth = 0x30,
+		MifareRead = 0x31,
+		MifareWrite = 0x32,
+		MifareInc = 0x33,
+		MifareDec = 0x34,
+		MifareTranser = 0x35,
+		MifareRestore = 0x36,
+		FelicaCmdResp = 0x37,
+		JewelTopazCmdResp = 0x38,
+		Iso15693CmdResp = 0x39,
 		Iso7816Open = 0x40,
 		Iso7816Close = 0x41,
 		Iso7816ApduCmdResp = 0x42,
+		NfcIp1Send = 0x50,
+		NfcIp1Recv = 0x51,
+		NppServer = 0x52,
+		NppClient = 0x53,
 		EventData = 0x80,
 		ReadReaderVersion = 0x99};
+
+		//NFC 상태 플래그
+		enum EventType{
+			NfcEventReaderType = 0x01,
+			NfcEventP2pType = 0x02,
+			NfcEventCardType = 0x03
+		};
 	//NFC Open fd
 	byte nfcopenfd;
 	//시리얼 통신 클래스
@@ -48,7 +70,8 @@ class CDeviceCmd
 	CThread NfcThread;
 	//
 	BOOL bPolling;
-	//Polling Type
+	//Polling data
+	byte PollingStartData[3];
 
 	//메시지 이벤트 윈도우 핸들
 	HWND hWnd;
@@ -66,19 +89,31 @@ public:
 	BOOL NFCOpen();
 	//NFC Close
 	BOOL NFCClose();
+	// 	data[0]=CAQCmdFormat::Reader_TypeA;
+	// 	data[1]=CAQCmdFormat::P2P_None;
+	// 	data[2]=CAQCmdFormat::Card_None;
 	//Polling Start
-	BOOL PollingStart(byte reader, byte p2p, byte card);
+	BOOL PollingStart(BOOL bData=FALSE, byte reader=CAQCmdFormat::Reader_TypeA, byte p2p=CAQCmdFormat::P2P_None, byte card=CAQCmdFormat::Card_None);
 	//Polling Stop
-	BOOL PollingStop();
+	BOOL PollingStop(BOOL brestart=FALSE);
+	//Session close
+	BOOL SEssionClose();
 	//Serial Polling Loop
 	ComKind NfcResponseLoop(byte* data, int readlen);
 	//Apdu cmdresp
 	BOOL NfcApduCommand(byte* data, int len);
 
 	//Event Call
-	BOOL NfcEventCall();
+	BOOL NfcEventCall(WPARAM wParam);
 
 	//thread 함수
 	static DWORD WINAPI ThreadProcess(LPVOID lpArg);
+
+	//Reader Mode Event
+	void ReaderEventMessage(byte* data, int len);
+	//P2p Mode Event
+	void P2pEventMessage(byte* data, int len);
+	//Card Mode Event
+	void CardEventMessage(byte* data, int len);
 };
 #endif// __DEVICECMD_74F736E25AB94b5dA789E4730F58F2A1_H__

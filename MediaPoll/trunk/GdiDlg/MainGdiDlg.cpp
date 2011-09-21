@@ -162,6 +162,9 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	_tcscpy_s(fontinfo.lfFaceName,sizeof(fontinfo.lfFaceName),_T("±¼¸²Ã¼"));
 	fontcolor=RGB(255,0,0);
 
+// 	byte apdu[MAX_PATH];
+// 	int apdulen = MAX_PATH;
+// 	CouponRecord::makeApduData("D52A", apdu, apdulen);
 	CRect parentRect;
 	GetWindowRect(_hWnd, &parentRect);
 
@@ -392,11 +395,10 @@ BOOL CMainGdiDlg::MediaPlayTimer(UINT_PTR nIDEvent)
 //|
 //---------------------------------------------------------------
 
-BOOL CMainGdiDlg::NfcEventCall()
+BOOL CMainGdiDlg::NfcEventCall(WPARAM wParam)
 {
 	BOOL b=FALSE;
-
-	AqDevice.NfcEventCall();
+	AqDevice.NfcEventCall(wParam);
 	return b;
 }
 
