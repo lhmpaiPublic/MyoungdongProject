@@ -29,6 +29,7 @@ extern CAppModule _Module;
 #include <atlframe.h>
 #include <atlctrls.h>
 #include <atldlgs.h>
+#include <atlcoll.h>
 //COleDateTime 클래스
 #include <ATLComTime.h>
 
@@ -54,6 +55,8 @@ using namespace std;
 #include "MultiMediaTimer/MultiMediaTimer.h"
 //리소스 해더파일
 #include "resource.h"
+//저장소
+#include "Storage/Storage.h"
 //윈도우 베이스 클래스
 #include "BaseClass/BaseClass.h"
 //버튼 Sub 베이스 클래스

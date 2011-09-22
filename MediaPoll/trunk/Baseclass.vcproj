@@ -894,6 +894,38 @@
 				</File>
 			</Filter>
 		</Filter>
+		<Filter
+			Name="Storage"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\Storage\AtlmapNfcData.h"
+					>
+				</File>
+				<File
+					RelativePath=".\Storage\AtlmapStorageBitmap.h"
+					>
+				</File>
+				<File
+					RelativePath=".\Storage\Storage.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\Storage\AtlmapNfcData.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\Storage\AtlmapStorageBitmap.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
 	</Files>
 	<Globals>
 	</Globals>

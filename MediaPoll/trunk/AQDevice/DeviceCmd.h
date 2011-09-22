@@ -80,6 +80,8 @@ class CDeviceCmd
 	HWND hWnd;
 	// Nfc data num
 	int NFCCommandNum;
+	//Command data 历厘家
+	CAtlmapNfcData commanddata;
 public:
 	//积己磊
 	CDeviceCmd(void);
@@ -124,5 +126,7 @@ public:
 	void CardEventMessage(byte* data, int len);
 	// set NFCCommandNum
 	void SetNFCCommandNum(int num);
+	//
+	void LoadCommandData();
 };
 #endif// __DEVICECMD_74F736E25AB94b5dA789E4730F58F2A1_H__

@@ -2,7 +2,8 @@
 #include "stdAfx.h"
 #include <tchar.h>
 
-#define MODECHANGE_B7A15A9D01DC403996FC45F7F92F52D3
+//#define MODECHANGE_B7A15A9D01DC403996FC45F7F92F52D3
+
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -50,6 +51,7 @@ void CDeviceCmd::initDevice(HWND _hWnd, IMyObject* _obj)
 	//========================================
 	debug=obj->GetOutputObject();
 
+	LoadCommandData();
 	hWnd = _hWnd;
 	//시리얼 통신
 	nfcserial.Open(3);
@@ -75,6 +77,42 @@ void CDeviceCmd::initDevice(HWND _hWnd, IMyObject* _obj)
 void CDeviceCmd::SetNFCCommandNum(int num)
 {
 	NFCCommandNum=num;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CDeviceCmd::LoadCommandData()
+{
+	byte apdu[MAX_COMMANDDATA];
+	int apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("D52A", apdu, apdulen);
+	commanddata.AddData(0, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("D52H", apdu, apdulen);
+	commanddata.AddData(1, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("D53P", apdu, apdulen);
+	commanddata.AddData(2, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("D52L", apdu, apdulen);
+	commanddata.AddData(3, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("D53R", apdu, apdulen);
+	commanddata.AddData(4, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("D52C", apdu, apdulen);
+	commanddata.AddData(5, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	AdvertRecord::makeApduData("Galaxy Note", "samasung", "Product Ad", apdu, apdulen);
+	commanddata.AddData(6, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	AdvertRecord::makeApduData("Mercedes Benz CLS", "Benz", "Brand Ad", apdu, apdulen);
+	commanddata.AddData(7, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	AdvertRecord::makeApduData("Blue Salt", "AQ Cinema", "Movie Ad", apdu, apdulen);
+	commanddata.AddData(8, apdu, apdulen);
 }
 //--------------------------------------------------------------
 //|
@@ -363,42 +401,8 @@ BOOL CDeviceCmd::NfcLoop()
 				}break;
 			}
 		}
-// 		if(len>0)
-// 		{
-// 			CString str;
-// 			str.format(_T("길이:%d"),len);
-// 			CString str2="data:";
-// 			str2+=CTypeChangHelp::bytetohexbytevalue(data, len);
-// 			byte RespError = CAQCmdFormat::RespCommandData(data, len, &RespCommandData[0], Resplen, RespCommand);
-// 			if(RespError==CAQCmdFormat::Ok && RespCommand==CAQCmdFormat::EventData)
-// 			{
-// 				return TRUE;
-// 			}
-// 		}
 	}
 	return FALSE;
-
-// 	byte data[1024];
-// 	byte CommandData[1024];
-// 	int  CommandDatalen=1024;
-// 	data[0]=0x10;
-// 	data[1]=0x20;
-// 	data[2]=0x03;
-// 	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::NfcOpen, data, 3, &CommandData[0], CommandDatalen);
-
-// 	byte data1[1024];
-// 	byte RespCommandData[1024];
-// 	int Resplen=1024;
-// 	byte RespCommand;
-// 	data1[0]=0x02;
-// 	data1[1]=0x05;
-// 	data1[2]=0x00;
-// 	data1[3]=0x10;
-// 	data1[4]=0x00;
-// 	data1[5]=0x10;
-// 	data1[6]=0x20;
-// 	data1[7]=0x03;
-// 	byte RespError = CAQCmdFormat::RespCommandData(data1, 8, &RespCommandData[0], Resplen, RespCommand);
 }
 //Serial Polling Loop
 CDeviceCmd::ComKind CDeviceCmd::NfcResponseLoop(byte* data, int readlen)
@@ -456,20 +460,6 @@ BOOL CDeviceCmd::NfcEventCall(WPARAM wParam)
 			}
 		}break;
 	}
-// 	RespFlag=EventData;
-// 	byte sendbuffer[MAX_COMMANDDATA];
-// 	memset(sendbuffer, 0, sizeof(sendbuffer));
-// 	int intlen = CTypeChangHelp::ChangeHexCord(mau, &sendbuffer[0], MAX_COMMANDDATA);
-// 	if(RespData[0]==CAQCmdFormat::PollingEventType_Reader)
-// 	{
-// 		NfcApduCommand(sendbuffer, intlen);
-// 	}
-// 	else if(RespData[0]==CAQCmdFormat::PollingEventType_P2p)
-// 	{
-// 	}
-// 	else if(RespData[0]==CAQCmdFormat::PollingEventType_Card)
-// 	{
-// 	}
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -482,7 +472,6 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 	if(data[0]==CAQCmdFormat::ReaderEvent_TargetDiscovered)
 	{
 		byte sendbuffer[MAX_COMMANDDATA];
-		memset(sendbuffer, 0, sizeof(sendbuffer));
 		int intlen = CTypeChangHelp::ChangeHexCord(mau, &sendbuffer[0], MAX_COMMANDDATA);
 		if(NfcApduCommand(sendbuffer, intlen))
 		{
@@ -506,6 +495,17 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 			}
 		}
 #else
+		intlen = commanddata.GetData(NFCCommandNum, &sendbuffer[0], MAX_COMMANDDATA);
+		if(NfcApduCommand(sendbuffer, intlen))
+		{
+			debug->Write(_T("Data Apdu Ok"));
+		}
+		else
+		{
+			debug->Write(_T("event Apdu Error"));
+			PollingStop(TRUE);
+			return;
+		}
 		if(SESSIONClose())
 		{
 			debug->Write(_T("Session Ok"));
