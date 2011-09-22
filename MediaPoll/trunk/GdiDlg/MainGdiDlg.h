@@ -93,8 +93,10 @@ public:
 
 	//
 	virtual BOOL MediaPlayTimer(UINT_PTR nIDEvent);
-	//
+	//NFC Call
 	virtual BOOL NfcEventCall(WPARAM wParam);
+	//UI 조정 이벤트 받기 위한 함수
+	virtual BOOL NfcAqDeviceMessage(WPARAM wParam);
 	//
 	virtual BOOL CardFindConnectLoop(DWORD* conectflag);
 	//=======================================================//

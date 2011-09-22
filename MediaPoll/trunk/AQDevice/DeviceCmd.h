@@ -50,10 +50,13 @@ class CDeviceCmd
 
 		//NFC 상태 플래그
 		enum EventType{
+			NfcEventUnKnownType = 0x00,
 			NfcEventReaderType = 0x01,
 			NfcEventP2pType = 0x02,
 			NfcEventCardType = 0x03
 		};
+	//event Type Setting
+	EventType SettingType;
 	//NFC Open fd
 	byte nfcopenfd;
 	//시리얼 통신 클래스
@@ -71,11 +74,12 @@ class CDeviceCmd
 	//
 	BOOL bPolling;
 	//Polling data
-	byte PollingStartData[3];
+	byte PollingStartData[4];
 
 	//메시지 이벤트 윈도우 핸들
 	HWND hWnd;
-
+	// Nfc data num
+	int NFCCommandNum;
 public:
 	//생성자
 	CDeviceCmd(void);
@@ -97,15 +101,18 @@ public:
 	//Polling Stop
 	BOOL PollingStop(BOOL brestart=FALSE);
 	//Session close
-	BOOL SEssionClose();
+	BOOL SESSIONClose();
 	//Serial Polling Loop
 	ComKind NfcResponseLoop(byte* data, int readlen);
 	//Apdu cmdresp
 	BOOL NfcApduCommand(byte* data, int len);
 
+	//Ndef data Write
+	BOOL NDEFDataWrite(byte* data, int len);
+	//Ndef data Read
+	BOOL NDEFDataRead();
 	//Event Call
 	BOOL NfcEventCall(WPARAM wParam);
-
 	//thread 함수
 	static DWORD WINAPI ThreadProcess(LPVOID lpArg);
 
@@ -115,5 +122,7 @@ public:
 	void P2pEventMessage(byte* data, int len);
 	//Card Mode Event
 	void CardEventMessage(byte* data, int len);
+	// set NFCCommandNum
+	void SetNFCCommandNum(int num);
 };
 #endif// __DEVICECMD_74F736E25AB94b5dA789E4730F58F2A1_H__

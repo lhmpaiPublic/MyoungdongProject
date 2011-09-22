@@ -43,7 +43,7 @@ extern CAppModule _Module;
 using namespace std;
 
 //#include <mpconfig.h>
-
+#include "InfiniteGlobal/InfiniteGlobal.h"
 #include "TempletHelper/TempletHelper.h"
 #include "ImageLoadApi/ImageLoadApi.h"
 //Help Class

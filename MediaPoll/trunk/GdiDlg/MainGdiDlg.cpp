@@ -283,22 +283,26 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 // 			delete(buffer);
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
 			
 			coupondlg->init(IDR_GIF1);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
 			b=TRUE;
 		}break;
 	case IDC_COUPONBUT_2:
 		{
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM2;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
 			coupondlg->init(IDR_GIF2);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
 			b=TRUE;
 
 		}break;
@@ -306,11 +310,13 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		{
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM3;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
 			coupondlg->init(IDR_GIF3);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
 			b=TRUE;
 			
 		}break;
@@ -318,11 +324,13 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		{
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM4;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
 			coupondlg->init(IDR_GIF4);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
 			b=TRUE;
 				
 		}break;
@@ -330,11 +338,13 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		{
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM5;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
 			coupondlg->init(IDR_GIF5);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
 			b=TRUE;
 					
 		}break;
@@ -342,11 +352,13 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		{
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM6;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
 			coupondlg->init(IDR_GIF6);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
 			b=TRUE;
 					
 		}break;
@@ -382,6 +394,7 @@ BOOL CMainGdiDlg::MediaPlayTimer(UINT_PTR nIDEvent)
 				if(bCouponClick==FALSE)
 				{
 					NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+					AqDevice.SetNFCCommandNum(NFCCommandNum);
 				}
 			}
  		}
@@ -397,8 +410,30 @@ BOOL CMainGdiDlg::MediaPlayTimer(UINT_PTR nIDEvent)
 
 BOOL CMainGdiDlg::NfcEventCall(WPARAM wParam)
 {
+	return AqDevice.NfcEventCall(wParam);;
+}
+
+//--------------------------------------------------------------
+//|
+//| UI 조정 이벤트 받기 위한 함수
+//|
+//---------------------------------------------------------------
+BOOL CMainGdiDlg::NfcAqDeviceMessage(WPARAM wParam)
+{
 	BOOL b=FALSE;
-	AqDevice.NfcEventCall(wParam);
+	switch (wParam)
+	{
+	case AQDCMSG_COMPLET:
+		{
+			if(bCouponClick=TRUE)
+			{
+				coupondlg->DlgClose(); bCouponClick=FALSE;
+			}
+			CCompletPopDlg comdlg;
+			comdlg.init(IDB_COMPLET);
+			comdlg.DoModal(hWnd);
+		}break;
+	}
 	return b;
 }
 
