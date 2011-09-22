@@ -98,7 +98,5 @@ public:
 	//
 	virtual BOOL CardFindConnectLoop(DWORD* conectflag);
 	//=======================================================//
-	unsigned short UpdateCrc(unsigned char ch, unsigned short *lpwCrc);
-	void ComputeCrc(char *Data, int Length, BYTE *TransmitFirst, BYTE *TransmitSecond);
 };
 #endif// __MAINGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

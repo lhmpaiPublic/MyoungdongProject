@@ -414,29 +414,6 @@ void CMainGdiDlg::MainGdiinvalidateRect(CRect* Rc, BOOL bErase)
 	UpdateWindow(hWnd);
 }
 
-unsigned short CMainGdiDlg::UpdateCrc(unsigned char ch, unsigned short *lpwCrc)
-{
-	ch = (ch^(unsigned char)((*lpwCrc) & 0x00FF));
-	ch = (ch^(ch<<4));
-	*lpwCrc = (*lpwCrc >> 8)^((unsigned short)ch << 8)^((unsigned short)ch<<3)^((unsigned short)ch>>4);
-	return(*lpwCrc);
-}
-
-void CMainGdiDlg::ComputeCrc(char *Data, int Length, BYTE *TransmitFirst, BYTE *TransmitSecond)
-{
-	unsigned char chBlock;
-	unsigned short wCrc;
-	wCrc = 0xFFFF; /* ISO/IEC 13239 (formerly ISO/IEC 3309) */
-	do {
-		chBlock = *Data++;
-		UpdateCrc(chBlock, &wCrc);
-	} while (--Length);
-	wCrc = ~wCrc; /* ISO/IEC 13239 (formerly ISO/IEC 3309) */
-	*TransmitFirst = (BYTE) (wCrc & 0xFF);
-	*TransmitSecond = (BYTE) ((wCrc >> 8) & 0xFF);
-	return;
-}
-
 //--------------------------------------------------------------
 //|
 //| 

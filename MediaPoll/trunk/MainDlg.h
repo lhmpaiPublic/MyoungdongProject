@@ -22,6 +22,7 @@ public:
 		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
 		MESSAGE_HANDLER(WM_USERTIMER, OnUserTimer)
 		MESSAGE_HANDLER(WM_NFCEVENTCALL, OnNfcEventCall)
+		MESSAGE_HANDLER(WM_NFCAQDEVICEMESSAGE, OnNfcAqDeviceMessage)
 		COMMAND_ID_HANDLER(IDOK, OnOK)
 		MSG_WM_TIMER(OnTimer)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
@@ -96,6 +97,10 @@ public:
 	//			
 	//======================================================//
 	LRESULT OnNfcEventCall(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
+	//======================================================//
+	//			
+	//======================================================//
+	LRESULT OnNfcAqDeviceMessage(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 	//======================================================//
 	//			
 	//======================================================//

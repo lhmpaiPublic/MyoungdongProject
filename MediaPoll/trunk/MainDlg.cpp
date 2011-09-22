@@ -285,6 +285,16 @@ LRESULT CMainDlg::OnNfcEventCall(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BO
 //|
 //|
 //---------------------------------------------------------------
+LRESULT CMainDlg::OnNfcAqDeviceMessage(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+
+	return S_OK;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
 BOOL CMainDlg::OnEraseBkgnd(CDCHandle dc)
 {
 	dc.SetBkColor(RGB(0,0,0));
