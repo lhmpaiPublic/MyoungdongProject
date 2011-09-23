@@ -30,6 +30,12 @@ static CString sendcommand[] =	   {"00DC04000FD208046171636F75706F6E4435324C","0
 #define COUPON_COMMANDNUM4	3
 #define COUPON_COMMANDNUM5	4
 #define COUPON_COMMANDNUM6	5
+#define COUPON_COMMANDNUM7	0
+#define COUPON_COMMANDNUM8	1
+#define COUPON_COMMANDNUM9	2
+#define COUPON_COMMANDNUM10	3
+#define COUPON_COMMANDNUM11	4
+#define COUPON_COMMANDNUM12	5
 #define ADVERT_COMMANDNUM1	6
 #define ADVERT_COMMANDNUM2	7
 #define ADVERT_COMMANDNUM3	8
@@ -44,11 +50,13 @@ obj(NULL),
 hWnd(NULL),
 pBrowser(NULL),
 filenum(0),
-dualicard(NULL),
+//dualicard(NULL),
 bCardConnection(FALSE),
 NFCCommandNum(ADVERT_COMMANDNUM1),
 bCouponClick(FALSE),
-coupondlg(NULL)
+coupondlg(NULL),
+aniFlag(0),
+aniTime(0)
 {}
 //--------------------------------------------------------------
 //|
@@ -69,11 +77,11 @@ void CMainGdiDlg::ControlDestroy()
 	//|=============================================
 	//|듀얼아이 카드 클래스 해제
 	//|==================================================
-	if(dualicard)
-	{
-		dualicard->Release();
-		delete dualicard;	dualicard=NULL;
-	}
+// 	if(dualicard)
+// 	{
+// 		dualicard->Release();
+// 		delete dualicard;	dualicard=NULL;
+// 	}
 
 	couponbtn1.DestroyWindow();
 	couponbtn2.DestroyWindow();
@@ -81,6 +89,12 @@ void CMainGdiDlg::ControlDestroy()
 	couponbtn4.DestroyWindow();
 	couponbtn5.DestroyWindow();
 	couponbtn6.DestroyWindow();
+	couponbtn7.DestroyWindow();
+	couponbtn8.DestroyWindow();
+	couponbtn9.DestroyWindow();
+	couponbtn10.DestroyWindow();
+	couponbtn11.DestroyWindow();
+	couponbtn12.DestroyWindow();
 
 	mpw.DestroyWindow();
 }
@@ -122,8 +136,8 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 		pSetting->put_volume(70);
 	}
 	//
-	dualicard = new CDualiCardMg();
-	dualicard->initInterfaceObject(_obj);
+// 	dualicard = new CDualiCardMg();
+// 	dualicard->initInterfaceObject(_obj);
 
 	//
 	coupondlg = new CCouponPopDlg();
@@ -168,45 +182,87 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	CRect parentRect;
 	GetWindowRect(_hWnd, &parentRect);
 
-	CGdiPlusBitmapResource pBitmap;
- 	pBitmap.Load(IDB_CPPNG1,"PNG");
- 	CBitmap bit = pBitmap.GetWinBitmap();
+	CGdiPlusBitmapResource pBitmap1;
+ 	pBitmap1.Load(IDB_CPPNG01,"PNG");
+ 	CBitmap bit1 = pBitmap1.GetWinBitmap();
 	BITMAP bitmap;
-	::GetObject(bit, sizeof(BITMAP), &bitmap); 
+	::GetObject(bit1, sizeof(BITMAP), &bitmap); 
 	int imgX = bitmap.bmWidth/3;
 	int imgY = bitmap.bmHeight;
 	couponbtn1.Create(hWnd, CRect(parentRect.left, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_1);
-	couponbtn1.initSuperButton(bit);
-
-	CGdiPlusBitmapResource pBitmap1;
-	pBitmap1.Load(IDB_CPPNG2,"PNG");
-	CBitmap bit1 = pBitmap1.GetWinBitmap();
-	couponbtn2.Create(hWnd, CRect(imgX, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_2);
-	couponbtn2.initSuperButton(bit1);
+	couponbtn1.initSuperButton(bit1);
 
 	CGdiPlusBitmapResource pBitmap2;
-	pBitmap2.Load(IDB_CPPNG3,"PNG");
+	pBitmap2.Load(IDB_CPPNG02,"PNG");
 	CBitmap bit2 = pBitmap2.GetWinBitmap();
-	couponbtn3.Create(hWnd, CRect(imgX*2, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_3);
-	couponbtn3.initSuperButton(bit2);
+	couponbtn2.Create(hWnd, CRect(imgX, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_2);
+	couponbtn2.initSuperButton(bit2);
 
 	CGdiPlusBitmapResource pBitmap3;
-	pBitmap3.Load(IDB_CPPNG4,"PNG");
+	pBitmap3.Load(IDB_CPPNG03,"PNG");
 	CBitmap bit3 = pBitmap3.GetWinBitmap();
-	couponbtn4.Create(hWnd, CRect(parentRect.left, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_4);
-	couponbtn4.initSuperButton(bit3);
+	couponbtn3.Create(hWnd, CRect(imgX*2, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_3);
+	couponbtn3.initSuperButton(bit3);
 
 	CGdiPlusBitmapResource pBitmap4;
-	pBitmap4.Load(IDB_CPPNG5,"PNG");
+	pBitmap4.Load(IDB_CPPNG04,"PNG");
 	CBitmap bit4 = pBitmap4.GetWinBitmap();
-	couponbtn5.Create(hWnd, CRect(imgX, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_5);
-	couponbtn5.initSuperButton(bit4);
+	couponbtn4.Create(hWnd, CRect(parentRect.left, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_4);
+	couponbtn4.initSuperButton(bit4);
 
 	CGdiPlusBitmapResource pBitmap5;
-	pBitmap5.Load(IDB_CPPNG6,"PNG");
+	pBitmap5.Load(IDB_CPPNG05,"PNG");
 	CBitmap bit5 = pBitmap5.GetWinBitmap();
+	couponbtn5.Create(hWnd, CRect(imgX, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_5);
+	couponbtn5.initSuperButton(bit5);
+
+	CGdiPlusBitmapResource pBitmap6;
+	pBitmap6.Load(IDB_CPPNG06,"PNG");
+	CBitmap bit6 = pBitmap6.GetWinBitmap();
 	couponbtn6.Create(hWnd, CRect(imgX*2, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_6);
-	couponbtn6.initSuperButton(bit5);
+	couponbtn6.initSuperButton(bit6);
+
+	CGdiPlusBitmapResource pBitmap7;
+	pBitmap7.Load(IDB_CPPNG07,"PNG");
+	CBitmap bit7 = pBitmap7.GetWinBitmap();
+	couponbtn7.Create(hWnd, CRect(parentRect.left, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_7);
+	couponbtn7.initSuperButton(bit7);
+	couponbtn7.ShowWindow(SW_HIDE);
+
+	CGdiPlusBitmapResource pBitmap8;
+	pBitmap8.Load(IDB_CPPNG08,"PNG");
+	CBitmap bit8 = pBitmap8.GetWinBitmap();
+	couponbtn8.Create(hWnd, CRect(imgX, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_8);
+	couponbtn8.initSuperButton(bit8);
+	couponbtn8.ShowWindow(SW_HIDE);
+
+	CGdiPlusBitmapResource pBitmap9;
+	pBitmap9.Load(IDB_CPPNG09,"PNG");
+	CBitmap bit9 = pBitmap9.GetWinBitmap();
+	couponbtn9.Create(hWnd, CRect(imgX*2, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_9);
+	couponbtn9.initSuperButton(bit9);
+	couponbtn9.ShowWindow(SW_HIDE);
+
+	CGdiPlusBitmapResource pBitmap10;
+	pBitmap10.Load(IDB_CPPNG10,"PNG");
+	CBitmap bit10 = pBitmap10.GetWinBitmap();
+	couponbtn10.Create(hWnd, CRect(parentRect.left, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_10);
+	couponbtn10.initSuperButton(bit10);
+	couponbtn10.ShowWindow(SW_HIDE);
+
+	CGdiPlusBitmapResource pBitmap11;
+	pBitmap11.Load(IDB_CPPNG11,"PNG");
+	CBitmap bit11 = pBitmap11.GetWinBitmap();
+	couponbtn11.Create(hWnd, CRect(imgX, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_11);
+	couponbtn11.initSuperButton(bit11);
+	couponbtn11.ShowWindow(SW_HIDE);
+
+	CGdiPlusBitmapResource pBitmap12;
+	pBitmap12.Load(IDB_CPPNG12,"PNG");
+	CBitmap bit12 = pBitmap12.GetWinBitmap();
+	couponbtn12.Create(hWnd, CRect(imgX*2, 826+imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_12);
+	couponbtn12.initSuperButton(bit12);
+	couponbtn12.ShowWindow(SW_HIDE);
 
 	//미디어 플레이어
 	mpw.Create(hWnd, CRect(0, 0, parentRect.right, 826),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
@@ -251,6 +307,52 @@ void CMainGdiDlg::DrawPaint()
 }
 //--------------------------------------------------------------
 //|
+//|버튼 애니메이션
+//|
+//---------------------------------------------------------------
+void CMainGdiDlg::buttonAnimation()
+{
+	aniTime++;
+	if(++aniTime>10)
+	{
+		if(aniFlag==0)
+		{
+			couponbtn1.ShowWindow(SW_HIDE);
+			couponbtn2.ShowWindow(SW_HIDE);
+			couponbtn3.ShowWindow(SW_HIDE);
+			couponbtn4.ShowWindow(SW_HIDE);
+			couponbtn5.ShowWindow(SW_HIDE);
+			couponbtn6.ShowWindow(SW_HIDE);
+
+			couponbtn7.ShowWindow(SW_SHOW);
+			couponbtn8.ShowWindow(SW_SHOW);
+			couponbtn9.ShowWindow(SW_SHOW);
+			couponbtn10.ShowWindow(SW_SHOW);
+			couponbtn11.ShowWindow(SW_SHOW);
+			couponbtn12.ShowWindow(SW_SHOW);
+		}
+		else
+		{
+			couponbtn1.ShowWindow(SW_SHOW);
+			couponbtn2.ShowWindow(SW_SHOW);
+			couponbtn3.ShowWindow(SW_SHOW);
+			couponbtn4.ShowWindow(SW_SHOW);
+			couponbtn5.ShowWindow(SW_SHOW);
+			couponbtn6.ShowWindow(SW_SHOW);
+
+			couponbtn7.ShowWindow(SW_HIDE);
+			couponbtn8.ShowWindow(SW_HIDE);
+			couponbtn9.ShowWindow(SW_HIDE);
+			couponbtn10.ShowWindow(SW_HIDE);
+			couponbtn11.ShowWindow(SW_HIDE);
+			couponbtn12.ShowWindow(SW_HIDE);
+		}
+		aniTime=0;
+		++aniFlag%=2;
+	}
+}
+//--------------------------------------------------------------
+//|
 //| 버튼 클릭 이벤트 메시지
 //|
 //---------------------------------------------------------------
@@ -285,7 +387,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			NFCCommandNum = COUPON_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 			
-			coupondlg->init(IDR_GIF1);
+			coupondlg->init(IDR_GIF01);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -298,7 +400,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			NFCCommandNum = COUPON_COMMANDNUM2;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF2);
+			coupondlg->init(IDR_GIF02);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -312,7 +414,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			NFCCommandNum = COUPON_COMMANDNUM3;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF3);
+			coupondlg->init(IDR_GIF03);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -326,7 +428,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			NFCCommandNum = COUPON_COMMANDNUM4;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF4);
+			coupondlg->init(IDR_GIF04);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -340,7 +442,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			NFCCommandNum = COUPON_COMMANDNUM5;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF5);
+			coupondlg->init(IDR_GIF05);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
@@ -354,13 +456,95 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			NFCCommandNum = COUPON_COMMANDNUM6;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF6);
+			coupondlg->init(IDR_GIF06);
+			coupondlg->DoModal(hWnd);
+			bCouponClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+			b=TRUE;					
+		}break;
+	case IDC_COUPONBUT_7:
+		{
+			bCouponClick=TRUE;
+			NFCCommandNum = COUPON_COMMANDNUM7;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+
+			coupondlg->init(IDR_GIF07);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 			b=TRUE;
-					
+
+		}break;
+	case IDC_COUPONBUT_8:
+		{
+			bCouponClick=TRUE;
+			NFCCommandNum = COUPON_COMMANDNUM8;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+
+			coupondlg->init(IDR_GIF08);
+			coupondlg->DoModal(hWnd);
+			bCouponClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+			b=TRUE;
+
+		}break;
+	case IDC_COUPONBUT_9:
+		{
+			bCouponClick=TRUE;
+			NFCCommandNum = COUPON_COMMANDNUM9;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+
+			coupondlg->init(IDR_GIF09);
+			coupondlg->DoModal(hWnd);
+			bCouponClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+			b=TRUE;
+
+		}break;
+	case IDC_COUPONBUT_10:
+		{
+			bCouponClick=TRUE;
+			NFCCommandNum = COUPON_COMMANDNUM10;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+
+			coupondlg->init(IDR_GIF10);
+			coupondlg->DoModal(hWnd);
+			bCouponClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+			b=TRUE;					
+		}break;
+	case IDC_COUPONBUT_11:
+		{
+			bCouponClick=TRUE;
+			NFCCommandNum = COUPON_COMMANDNUM11;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+
+			coupondlg->init(IDR_GIF11);
+			coupondlg->DoModal(hWnd);
+			bCouponClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+			b=TRUE;
+
+		}break;
+	case IDC_COUPONBUT_12:
+		{
+			bCouponClick=TRUE;
+			NFCCommandNum = COUPON_COMMANDNUM12;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+
+			coupondlg->init(IDR_GIF12);
+			coupondlg->DoModal(hWnd);
+			bCouponClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+			b=TRUE;
+
 		}break;
 	}
 	return b;
@@ -400,6 +584,7 @@ BOOL CMainGdiDlg::MediaPlayTimer(UINT_PTR nIDEvent)
  		}
 		break;
 	}
+	buttonAnimation();
 	return b;
 }
 //--------------------------------------------------------------
@@ -455,43 +640,43 @@ void CMainGdiDlg::MainGdiinvalidateRect(CRect* Rc, BOOL bErase)
 //|
 //---------------------------------------------------------------
 //00 DC 04 00 0F D2 08 04 61 71 63 6F 75 70 6F 6E 44 35 32 41
-BOOL CMainGdiDlg::CardFindConnectLoop(DWORD* conectflag)
-{
-	BOOL b=FALSE;
-	if(!bCardConnection&&dualicard->FindCard())
-	{
-		debug->Write(_T("findding"));
-		//카드 인식을 한번만하도록
-		CString scardRecv="";
-		b = dualicard->ApduCommand("00A404000BD4100000004151436F0001",scardRecv);
-		if(b)
-		{
-			bCardConnection=TRUE;
-			debug->Write(_T("detect"));
-			b = dualicard->ApduCommand(sendcommand[NFCCommandNum],scardRecv);
-			if(b)
-			{
-				debug->Write(_T("senddata"));
-
-				if(bCouponClick=TRUE)
-				{
-					coupondlg->DlgClose(); bCouponClick=FALSE;
-				}
-				CCompletPopDlg comdlg;
-				comdlg.init(IDB_COMPLET);
-				comdlg.DoModal(hWnd);
-			}
-		}
-	}
-	else if(bCardConnection)
-	{
-		CString scardRecv="";
-		b = dualicard->ApduCommand("00A404000BD4100000004151436F0001",scardRecv);
-		if(b==FALSE)
-		{
-			bCardConnection=FALSE;
-			debug->Write(_T("detect release"));
-		}
-	}
-	return b;
-}
+// BOOL CMainGdiDlg::CardFindConnectLoop(DWORD* conectflag)
+// {
+// 	BOOL b=FALSE;
+// 	if(!bCardConnection&&dualicard->FindCard())
+// 	{
+// 		debug->Write(_T("findding"));
+// 		//카드 인식을 한번만하도록
+// 		CString scardRecv="";
+// 		b = dualicard->ApduCommand("00A404000BD4100000004151436F0001",scardRecv);
+// 		if(b)
+// 		{
+// 			bCardConnection=TRUE;
+// 			debug->Write(_T("detect"));
+// 			b = dualicard->ApduCommand(sendcommand[NFCCommandNum],scardRecv);
+// 			if(b)
+// 			{
+// 				debug->Write(_T("senddata"));
+// 
+// 				if(bCouponClick=TRUE)
+// 				{
+// 					coupondlg->DlgClose(); bCouponClick=FALSE;
+// 				}
+// 				CCompletPopDlg comdlg;
+// 				comdlg.init(IDB_COMPLET);
+// 				comdlg.DoModal(hWnd);
+// 			}
+// 		}
+// 	}
+// 	else if(bCardConnection)
+// 	{
+// 		CString scardRecv="";
+// 		b = dualicard->ApduCommand("00A404000BD4100000004151436F0001",scardRecv);
+// 		if(b==FALSE)
+// 		{
+// 			bCardConnection=FALSE;
+// 			debug->Write(_T("detect release"));
+// 		}
+// 	}
+// 	return b;
+// }

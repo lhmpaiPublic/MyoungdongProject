@@ -30,7 +30,7 @@ interface IMainGdiDlg
 	//UI 조정 이벤트 받기 위한 함수
 	virtual BOOL NfcAqDeviceMessage(WPARAM wParam)=0;
 	//
-	virtual BOOL CardFindConnectLoop(DWORD* conectflag)=0;
+	//virtual BOOL CardFindConnectLoop(DWORD* conectflag)=0;
 };
 
 #endif //__MAINIGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

@@ -15,6 +15,12 @@
 #define IDC_COUPONBUT_4		     304
 #define IDC_COUPONBUT_5		     305
 #define IDC_COUPONBUT_6		     306
+#define IDC_COUPONBUT_7		     307
+#define IDC_COUPONBUT_8		     308
+#define IDC_COUPONBUT_9		     309
+#define IDC_COUPONBUT_10		 310
+#define IDC_COUPONBUT_11		 311
+#define IDC_COUPONBUT_12		 312
 #define IDC_COUPONBUT_X		     309
 
 #define IDC_GIF1	321

@@ -19,7 +19,7 @@
 CSuperButton::CSuperButton(void):
 mgnum(0),
 bNeedImage(TRUE),
-alpcolor(NULL)
+alpcolor(RGB(0,0,0))
 #ifndef WINCE
 ,m_bTracking(FALSE)
 ,m_bHover(FALSE)
@@ -231,6 +231,12 @@ void CSuperButton::DrawButton(CDC * pDC, UINT state)
 	butimage[mgnum].GetSize(bmSize);
 	pOldBitmap = pMemDC -> SelectBitmap(butimage[mgnum]);
 	pDC -> BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+// 	BLENDFUNCTION bf;
+// 	bf.BlendOp=AC_SRC_OVER;
+// 	bf.BlendFlags=0;
+// 	bf.SourceConstantAlpha=120;
+// 	bf.AlphaFormat=0;
+// 	pDC->AlphaBlend(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,bmSize.cx, bmSize.cy,bf);
 	pMemDC -> SelectBitmap(pOldBitmap);
 	delete pMemDC;
 }
@@ -389,8 +395,15 @@ BOOL CSuperButton::OnEraseBkgnd(CDCHandle dc)
 	butimage[mgnum].GetSize(bmSize);
 	pOldBitmap = pMemDC -> SelectBitmap(butimage[mgnum]);
 	dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+// 	BLENDFUNCTION bf;
+// 	bf.BlendOp=AC_SRC_OVER;
+// 	bf.BlendFlags=0;
+// 	bf.SourceConstantAlpha=120;
+// 	bf.AlphaFormat=0;
+// 	dc.AlphaBlend(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,bmSize.cx, bmSize.cy,bf);
 	pMemDC -> SelectBitmap(pOldBitmap);
 	delete pMemDC;
+	//dc.SetBkMode(TRANSPARENT);
 
 	return TRUE;
 }

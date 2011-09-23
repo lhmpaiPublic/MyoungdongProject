@@ -10,6 +10,8 @@ class CWTLIExplorer;
 class CCouponPopDlg;
 class CMainGdiDlg : public IMainGdiDlg
 {
+	DWORD aniFlag;
+	DWORD aniTime;
 public:
 	//생성자
 	CMainGdiDlg();
@@ -42,6 +44,12 @@ public:
 	CSuperButton couponbtn4;
 	CSuperButton couponbtn5;
 	CSuperButton couponbtn6;
+	CSuperButton couponbtn7;
+	CSuperButton couponbtn8;
+	CSuperButton couponbtn9;
+	CSuperButton couponbtn10;
+	CSuperButton couponbtn11;
+	CSuperButton couponbtn12;
 
 	CWTLIExplorer* pBrowser;
 
@@ -56,7 +64,7 @@ public:
 	//|=============================================
 	//|듀얼아이 카드 클래스 생성
 	//|==================================================
-	CDualiCardMg* dualicard;
+	//CDualiCardMg* dualicard;
 	BOOL bCardConnection;
 	int NFCCommandNum;
 	BOOL bCouponClick;
@@ -67,6 +75,8 @@ public:
 	virtual void MainGdiinvalidateRect(CRect* Rc, BOOL bErase);
 
 	CString   ChangeExt(CString sPathName, CString sNewExt, char find=_T('\\'));
+
+	void buttonAnimation();
 	//=======================================================//
 	//======================================================//
 	//			변수
@@ -98,7 +108,7 @@ public:
 	//UI 조정 이벤트 받기 위한 함수
 	virtual BOOL NfcAqDeviceMessage(WPARAM wParam);
 	//
-	virtual BOOL CardFindConnectLoop(DWORD* conectflag);
+	//virtual BOOL CardFindConnectLoop(DWORD* conectflag);
 	//=======================================================//
 };
 #endif// __MAINGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

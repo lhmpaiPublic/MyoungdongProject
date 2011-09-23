@@ -248,11 +248,11 @@ void CMainDlg::OnMouseMove(UINT nFlags, CPoint point)
 void CMainDlg::OnMMTimer(UINT uID)
 {
  	PostMessage(WM_USERTIMER);
-	if(gdi)
-	{
-		DWORD flag;
-		gdi->CardFindConnectLoop(&flag);
-	}
+// 	if(gdi)
+// 	{
+// 		DWORD flag;
+// 		gdi->CardFindConnectLoop(&flag);
+// 	}
 }
 //--------------------------------------------------------------
 //|
@@ -297,6 +297,7 @@ LRESULT CMainDlg::OnNfcAqDeviceMessage(UINT uMsg, WPARAM wParam, LPARAM /*lParam
 //---------------------------------------------------------------
 BOOL CMainDlg::OnEraseBkgnd(CDCHandle dc)
 {
+	dc.SetBkMode(TRANSPARENT);
 	dc.SetBkColor(RGB(0,0,0));
 	return TRUE;
 }
