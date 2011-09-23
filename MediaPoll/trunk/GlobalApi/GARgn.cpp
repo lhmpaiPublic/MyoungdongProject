@@ -143,7 +143,7 @@ HRGN GARgn::CreateRoundRectRgn (int left, int top, int right, int bottom, int el
 //|
 //|
 //---------------------------------------------------------------
-BOOL GARgn::ImageLoadRgn(HMODULE hModule,UINT ResourceName, LPCTSTR ResourceType, CRgn& rgn)
+BOOL GARgn::ImageLoadRgn(HMODULE hModule,UINT ResourceName, LPCTSTR ResourceType, CRgnHandle& rgn)
 //=============================================================================
 {
 	BOOL bResult = FALSE;
@@ -193,10 +193,11 @@ BOOL GARgn::ImageLoadRgn(HMODULE hModule,UINT ResourceName, LPCTSTR ResourceType
 //|윈도우 비트맵으로 모양 만들기(Rgn 저장)
 //|
 //---------------------------------------------------------------
-BOOL GARgn::SetShapeBitmap(CBitmapHandle hBitmap, COLORREF rgbstart,COLORREF rgbend, CRgn& rgn)
+BOOL GARgn::SetShapeBitmap(CBitmapHandle hBitmap, COLORREF rgbstart,COLORREF rgbend, CRgnHandle& rgn)
 {
-	memset(&rgn,0,sizeof(CRgn));
-	rgn.CreateRectRgn(0, 0, 0, 0);
+	CRgn rgnBitmap;
+	memset(&rgnBitmap,0,sizeof(CRgn));
+	rgnBitmap.CreateRectRgn(0, 0, 0, 0);
 	SIZE bmSize;
 	hBitmap.GetSize(bmSize);
 	BITMAPINFOHEADER Header32Bit;
@@ -291,7 +292,9 @@ BOOL GARgn::SetShapeBitmap(CBitmapHandle hBitmap, COLORREF rgbstart,COLORREF rgb
 						CRgn NewRgn;
 						if(NewRgn.CreateFromData(NULL, sizeof(RGNDATAHEADER) + (sizeof(RECT) * dwMaxRect), pRgnData))
 						{
-							rgn.CombineRgn(NewRgn.m_hRgn, RGN_OR);
+							rgnBitmap.CombineRgn(NewRgn.m_hRgn, RGN_OR);
+							rgn=NULL;
+							rgn=rgnBitmap.Detach();
 						}
 						pRgnData->rdh.nCount=0;
 						SetRect(&pRgnData->rdh.rcBound, MAXLONG, MAXLONG, 0, 0);
@@ -303,7 +306,9 @@ BOOL GARgn::SetShapeBitmap(CBitmapHandle hBitmap, COLORREF rgbstart,COLORREF rgb
 		CRgn NewRgn;
 		if(NewRgn.CreateFromData(NULL, sizeof(RGNDATAHEADER) + (sizeof(RECT) * dwMaxRect), pRgnData))
 		{
-			rgn.CombineRgn(NewRgn.m_hRgn, RGN_OR);
+			rgnBitmap.CombineRgn(NewRgn.m_hRgn, RGN_OR);
+			rgn=NULL;
+			rgn=rgnBitmap.Detach();
 		}
 		::GlobalUnlock(hRgnData);
 		::GlobalFree(hRgnData);

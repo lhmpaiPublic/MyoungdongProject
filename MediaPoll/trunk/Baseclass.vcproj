@@ -681,14 +681,6 @@
 					>
 				</File>
 			</Filter>
-			<Filter
-				Name="Source Files"
-				>
-				<File
-					RelativePath=".\TempletHelper\TPMemory.cpp"
-					>
-				</File>
-			</Filter>
 		</Filter>
 		<Filter
 			Name="Explorer"

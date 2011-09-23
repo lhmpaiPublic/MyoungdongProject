@@ -191,6 +191,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	int imgY = bitmap.bmHeight;
 	couponbtn1.Create(hWnd, CRect(parentRect.left, 826, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_1);
 	couponbtn1.initSuperButton(bit1);
+	//couponbtn1.initRgnSuperButton(IDB_CPPNG01, IDB_BTNMASK_1);
 
 	CGdiPlusBitmapResource pBitmap2;
 	pBitmap2.Load(IDB_CPPNG02,"PNG");
@@ -333,6 +334,7 @@ void CMainGdiDlg::buttonAnimation()
 		}
 		else
 		{
+			//::AnimateWindow(couponbtn1.m_hWnd,1000,AW_ACTIVATE);
 			couponbtn1.ShowWindow(SW_SHOW);
 			couponbtn2.ShowWindow(SW_SHOW);
 			couponbtn3.ShowWindow(SW_SHOW);

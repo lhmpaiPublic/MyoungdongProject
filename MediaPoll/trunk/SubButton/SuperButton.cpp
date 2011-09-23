@@ -18,8 +18,7 @@
 //---------------------------------------------------------------
 CSuperButton::CSuperButton(void):
 mgnum(0),
-bNeedImage(TRUE),
-alpcolor(RGB(0,0,0))
+bNeedImage(TRUE)
 #ifndef WINCE
 ,m_bTracking(FALSE)
 ,m_bHover(FALSE)
@@ -158,6 +157,45 @@ void CSuperButton::initSuperButton(CBitmap bit, BOOL bOwnerDraw)
 }
 //--------------------------------------------------------------
 //|
+//|초기화 함수
+//|
+//---------------------------------------------------------------
+void CSuperButton::initRgnSuperButton(UINT ImageId, UINT MaskId, BOOL bOwnerDraw)
+{
+	fontinfo.lfHeight   = 12;
+	fontinfo.lfWeight   = 0;
+	fontinfo.lfEscapement  = 0;
+	fontinfo.lfOrientation  = 0;
+	fontinfo.lfWeight   = FW_BOLD;
+	fontinfo.lfItalic   = FALSE;
+	fontinfo.lfUnderline  = FALSE;
+	fontinfo.lfStrikeOut  = FALSE;
+	fontinfo.lfCharSet   = DEFAULT_CHARSET;
+	fontinfo.lfClipPrecision = CLIP_CHARACTER_PRECIS;
+	fontinfo.lfQuality   = DEFAULT_QUALITY;
+	fontinfo.lfPitchAndFamily = DEFAULT_PITCH | FF_DONTCARE;
+	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("굴림체"));
+	fontcolor=0;
+
+	_GARgn::ImageLoadRgn(_Module.GetResourceInstance(),MaskId ,"PNG",m_hRgn);
+	SetWindowRgn(m_hRgn, true);
+	CGdiPlusBitmapResource pBitmap;
+	pBitmap.Load(ImageId,"PNG");
+	CBitmap bit = pBitmap.GetWinBitmap();
+	if(bit && RgnDivideHbitmap(bit))
+	{
+		bNeedImage=TRUE;
+		SIZE bmSize;
+		butimage[0].GetSize(bmSize);
+		SetWindowPos(NULL, 0,0, bmSize.cx,bmSize.cy,SWP_NOMOVE|SWP_NOOWNERZORDER);
+		if(bOwnerDraw)
+		{
+			ModifyStyle (0x0FL, BS_OWNERDRAW  | BS_PUSHBUTTON, SWP_FRAMECHANGED);
+		}
+	}
+}
+//--------------------------------------------------------------
+//|
 //|오너 드로우 함수
 //|
 //---------------------------------------------------------------
@@ -182,16 +220,31 @@ void CSuperButton::DrawItem(LPDRAWITEMSTRUCT lpdis)
 		delete pMemDC;
 		bNeedImage=FALSE;
 	}
-// 	if(alpcolor)
-// 	{
-		DrawButton(&dc,lpdis->itemState);
-// 	}
-// 	else
-// 	{
-// 		DrawButtonTransparentBlt(&dc,lpdis->itemState);
-// 	}
+	DrawButton(&dc,lpdis->itemState);
 }
+void CSuperButton::MakeButtonImage(CDC * pDC,const CBitmapHandle butimg)
+{
+	// get region
+	HRGN hRgn = CreateRectRgn(0, 0, 0, 0);
+	GetWindowRgn(hRgn);
 
+	CDC * pMemDC = new CDC;
+	HDC hdc = GetDC();
+	pMemDC -> CreateCompatibleDC(pDC->m_hDC);
+
+	CBitmap pOldBitmap;
+	SIZE bmSize;
+	butimg.GetSize(bmSize);
+	pOldBitmap = pMemDC -> SelectBitmap(butimg);
+
+	//최종 버튼 이미지 만들기
+	::SelectClipRgn(pDC ->m_hDC, hRgn);
+	pDC -> BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+	::SelectClipRgn(pDC -> m_hDC, NULL);
+	//비트맵으로 만들기 위해서 돌려야 함
+	pMemDC -> SelectBitmap(pOldBitmap);
+	SAFEDELETE(pMemDC);
+}
 //--------------------------------------------------------------
 //|
 //|그려주는 함수
@@ -230,63 +283,17 @@ void CSuperButton::DrawButton(CDC * pDC, UINT state)
 	SIZE bmSize;
 	butimage[mgnum].GetSize(bmSize);
 	pOldBitmap = pMemDC -> SelectBitmap(butimage[mgnum]);
-	pDC -> BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
 // 	BLENDFUNCTION bf;
 // 	bf.BlendOp=AC_SRC_OVER;
 // 	bf.BlendFlags=0;
 // 	bf.SourceConstantAlpha=120;
 // 	bf.AlphaFormat=0;
 // 	pDC->AlphaBlend(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,bmSize.cx, bmSize.cy,bf);
-	pMemDC -> SelectBitmap(pOldBitmap);
-	delete pMemDC;
-}
-void CSuperButton::DrawButtonTransparentBlt(CDC * pDC, UINT state)
-{
-	if(butimage.size()<BUT_MAXNUM)
-		return;
-	if (state & ODS_DISABLED)
-	{
-		mgnum=3;
-	}
-	else 
-	{
-		if (state & ODS_SELECTED)
-		{
-			mgnum=2;
-		}
-		else
-		{
-#ifndef WINCE
-			if (m_bHover)
-				mgnum=1;
-			else 
-#endif //WINCE
-				mgnum=0;
-		}	
-	}
-	// create memory DC
-	pDC->SetBkColor(RGB(255,0,0));
-	CDC * pMemDC = new CDC;
-	pMemDC -> CreateCompatibleDC(pDC->m_hDC);
-	CBitmap pOldBitmap;
-
-	SIZE bmSize;
-	butimage[mgnum].GetSize(bmSize);
-	pOldBitmap = pMemDC -> SelectBitmap(butimage[mgnum]);
 	pDC -> BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
-	pDC ->TransparentBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0, 0,bmSize.cx, bmSize.cy,	*alpcolor); //투명 처리될 색상의 RGB값
 	pMemDC -> SelectBitmap(pOldBitmap);
 	delete pMemDC;
 }
-//--------------------------------------------------------------
-//|
-//|Alpa 설정
-//|
-//---------------------------------------------------------------
-void CSuperButton::SetAlpaColor(COLORREF _alpacolor)
-{
-	alpcolor=new COLORREF; *alpcolor= _alpacolor;
-}
+
 //--------------------------------------------------------------
 //|
 //|폰트 설정
@@ -428,15 +435,72 @@ LRESULT CSuperButton::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPara
 //---------------------------------------------------------------
 void CSuperButton::butClear()
 {
-	if(alpcolor)
-	{
-		delete alpcolor; alpcolor=NULL;
-	}
 	for (int but=0; but<(int)butimage.size(); but++)
 	{
 		DeleteObject(butimage[but]);
 	}
 	butimage.clear();
+	if(m_hRgn)
+	{
+		m_hRgn.DeleteObject();
+	}
+}
+//--------------------------------------------------------------
+//|
+//|버튼 이미지 저장(이미지만 4단계의 이미지로 분리한다)
+//|
+//---------------------------------------------------------------
+BOOL CSuperButton::RgnDivideHbitmap(CBitmap hbit)
+{
+	SIZE bmSize;
+	if(hbit.GetSize(bmSize))
+	{
+		LONG width=bmSize.cx/BUT_MAXNUM;
+		LONG Height=bmSize.cy;
+		BITMAPINFOHEADER Header32Bit;
+		::memset(&Header32Bit, 0, sizeof(Header32Bit));
+		Header32Bit.biSize   = sizeof(BITMAPINFOHEADER);
+		Header32Bit.biWidth   = width;
+		Header32Bit.biHeight  = Height;
+		Header32Bit.biPlanes  = 1;
+		Header32Bit.biBitCount  = 32;
+		Header32Bit.biCompression = BI_RGB;
+
+		HDC hdc = GetDC();
+		HDC hMemDC = ::CreateCompatibleDC(hdc);
+		HDC hBmpDC = ::CreateCompatibleDC(hMemDC);
+		CBitmap hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hbit);
+
+		HRGN hRgn = CreateRectRgn(0, 0, 0, 0);
+		GetWindowRgn(hRgn);
+		for(int bt = 0; bt<BUT_MAXNUM; bt++)
+		{
+			void *pBmpBits = NULL;
+			CBitmapHandle h32BitBmp;
+			if(h32BitBmp.CreateDIBSection(hMemDC,(BITMAPINFO*)&Header32Bit,DIB_RGB_COLORS,&pBmpBits,NULL,0))
+			{
+				BITMAP bmpInfo32;
+				::GetObject(h32BitBmp, sizeof(bmpInfo32), &bmpInfo32);
+				if(bmpInfo32.bmWidthBytes % 4 > 0)
+					bmpInfo32.bmWidthBytes += (4 - (bmpInfo32.bmWidthBytes % 4));
+				CBitmap hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
+
+				//최종 버튼 이미지 만들기
+				::SelectClipRgn(hMemDC, hRgn);
+				::StretchBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight,hBmpDC, width*bt, 0, width,Height, SRCCOPY);
+				::SelectClipRgn(hMemDC, NULL);
+				::SelectObject(hMemDC, hOldBmp);
+				butimage.push_back(h32BitBmp);
+			}
+		}
+		::SelectObject(hBmpDC, hOldBmp2);
+		::DeleteDC(hBmpDC);
+		::DeleteDC(hMemDC);
+		::DeleteDC(hdc);
+		if(butimage.size()==BUT_MAXNUM)
+			return TRUE;
+	}
+	return FALSE;
 }
 //--------------------------------------------------------------
 //|
@@ -475,6 +539,7 @@ BOOL CSuperButton::DivideHbitmap(CBitmap hbit)
 				if(bmpInfo32.bmWidthBytes % 4 > 0)
 					bmpInfo32.bmWidthBytes += (4 - (bmpInfo32.bmWidthBytes % 4));
 				CBitmap hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
+
 				::StretchBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight,hBmpDC, width*bt, 0, width,Height, SRCCOPY);
 				::SelectObject(hMemDC, hOldBmp);
 				butimage.push_back(h32BitBmp);
