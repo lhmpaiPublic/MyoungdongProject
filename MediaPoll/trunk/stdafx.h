@@ -85,6 +85,7 @@ using namespace std;
 #define WM_USERTIMER WM_USER + 100
 #define WM_NFCEVENTCALL WM_USER + 110
 #define WM_NFCAQDEVICEMESSAGE WM_USER + 120
+#define WM_COUPONCLICKMSG WM_USER + 130
 
 #if defined _M_IX86
   #pragma comment(linker, "/manifestdependency:\"type='win32' name='Microsoft.Windows.Common-Controls' version='6.0.0.0' processorArchitecture='x86' publicKeyToken='6595b64144ccf1df' language='*'\"")

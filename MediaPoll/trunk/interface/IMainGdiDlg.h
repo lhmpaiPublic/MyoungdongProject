@@ -30,6 +30,8 @@ interface IMainGdiDlg
 	//UI 조정 이벤트 받기 위한 함수
 	virtual BOOL NfcAqDeviceMessage(WPARAM wParam)=0;
 	//
+	virtual BOOL CouponClickMessage(WPARAM wParam)=0;
+	//
 	//virtual BOOL CardFindConnectLoop(DWORD* conectflag)=0;
 };
 

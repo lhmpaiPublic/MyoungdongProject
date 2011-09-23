@@ -42,6 +42,7 @@ public:
 	//|
 	//---------------------------------------------------------------
 	void OnMMTimer(UINT uID);
+	//종료함수
 	LRESULT OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
 	//--------------------------------------------------------------
 	//|

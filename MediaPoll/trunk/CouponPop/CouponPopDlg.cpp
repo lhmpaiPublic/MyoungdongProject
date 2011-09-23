@@ -61,10 +61,6 @@ void CCouponPopDlg::OnMMTimer(UINT uID)
 }
 LRESULT CCouponPopDlg::OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 {
-	// GDI+
-	//		delete m_image;
-	//		couponbtnx.DestroyWindow();
-	//		couponpopimg.DestroyWindow();
 	EndDialog(wID);
 	return 0;
 }

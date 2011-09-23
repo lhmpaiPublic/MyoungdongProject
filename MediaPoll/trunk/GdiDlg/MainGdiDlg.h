@@ -8,10 +8,9 @@
 
 class CWTLIExplorer;
 class CCouponPopDlg;
+class CCouponDlg;
 class CMainGdiDlg : public IMainGdiDlg
 {
-	DWORD aniFlag;
-	DWORD aniTime;
 public:
 	//생성자
 	CMainGdiDlg();
@@ -37,21 +36,9 @@ public:
 	CComPtr<WMPLib::IWMPSettings> pSetting;
 	//
 	CSuperStatic mpw;
-	//모드 변경 버튼
-	CSuperButton couponbtn1;
-	CSuperButton couponbtn2;
-	CSuperButton couponbtn3;
-	CSuperButton couponbtn4;
-	CSuperButton couponbtn5;
-	CSuperButton couponbtn6;
-	CSuperButton couponbtn7;
-	CSuperButton couponbtn8;
-	CSuperButton couponbtn9;
-	CSuperButton couponbtn10;
-	CSuperButton couponbtn11;
-	CSuperButton couponbtn12;
 
 	CWTLIExplorer* pBrowser;
+	CCouponDlg* CouponDlg;
 
 	//경로 저장
 	CString FilePath;
@@ -76,7 +63,6 @@ public:
 
 	CString   ChangeExt(CString sPathName, CString sNewExt, char find=_T('\\'));
 
-	void buttonAnimation();
 	//=======================================================//
 	//======================================================//
 	//			변수
@@ -107,6 +93,8 @@ public:
 	virtual BOOL NfcEventCall(WPARAM wParam);
 	//UI 조정 이벤트 받기 위한 함수
 	virtual BOOL NfcAqDeviceMessage(WPARAM wParam);
+	//UI CouponClick Msg
+	virtual BOOL CouponClickMessage(WPARAM wParam);
 	//
 	//virtual BOOL CardFindConnectLoop(DWORD* conectflag);
 	//=======================================================//

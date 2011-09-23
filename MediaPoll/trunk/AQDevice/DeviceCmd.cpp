@@ -498,6 +498,7 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 		intlen = commanddata.GetData(NFCCommandNum, &sendbuffer[0], MAX_COMMANDDATA);
 		if(NfcApduCommand(sendbuffer, intlen))
 		{
+			PostMessage(hWnd, WM_NFCAQDEVICEMESSAGE, AQDCMSG_COMPLET, NULL);
 			debug->Write(_T("Data Apdu Ok"));
 		}
 		else

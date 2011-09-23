@@ -67,8 +67,9 @@ void CSuperButton::initSuperButton(UINT ImageId, BOOL bOwnerDraw)
 	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("±¼¸²Ã¼"));
 	fontcolor=0;
 
-	CBitmap bit;
-	bit.LoadOEMBitmap(ImageId);
+	CGdiPlusBitmapResource pBitmap;
+	pBitmap.Load(ImageId,"PNG");
+	CBitmap bit = pBitmap.GetWinBitmap();
 	if(DivideHbitmap(bit))
 	{
 		bNeedImage=TRUE;

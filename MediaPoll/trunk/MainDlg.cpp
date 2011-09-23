@@ -287,7 +287,23 @@ LRESULT CMainDlg::OnNfcEventCall(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BO
 //---------------------------------------------------------------
 LRESULT CMainDlg::OnNfcAqDeviceMessage(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
-
+	if(gdi)
+	{
+		gdi->NfcAqDeviceMessage(wParam);
+	}
+	return S_OK;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+LRESULT CMainDlg::OnCouponClickMessage(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	if(gdi)
+	{
+		gdi->CouponClickMessage(wParam);
+	}
 	return S_OK;
 }
 //--------------------------------------------------------------
@@ -297,7 +313,6 @@ LRESULT CMainDlg::OnNfcAqDeviceMessage(UINT uMsg, WPARAM wParam, LPARAM /*lParam
 //---------------------------------------------------------------
 BOOL CMainDlg::OnEraseBkgnd(CDCHandle dc)
 {
-	dc.SetBkMode(TRANSPARENT);
 	dc.SetBkColor(RGB(0,0,0));
 	return TRUE;
 }
