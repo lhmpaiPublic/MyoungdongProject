@@ -72,11 +72,9 @@ LRESULT CCouponDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPar
 	couponbtn12.Create(m_hWnd, CRect(imgX*2, imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_12);
 	couponbtn12.initSuperButton(IDB_CPPNG12);
 	couponbtn12.ShowWindow(SW_HIDE);
-
-	//투명도 설정
-	SetWindowLong( GWL_EXSTYLE, GetWindowLong( GWL_EXSTYLE) | WS_EX_LAYERED);
-	SetLayeredWindowAttributes(m_hWnd,0, 247, LWA_ALPHA);
-	SetWindowPos(NULL, CRect(0, 826, imgX*3, 826+(imgY*2)), 0);
+		//투명도 설정
+	//SetWindowLong( GWL_EXSTYLE, GetWindowLong( GWL_EXSTYLE) | WS_EX_LAYERED);
+	//SetWindowPos(NULL, CRect(0, 826, imgX*3, 826+(imgY*2)), 0);
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -137,66 +135,6 @@ void CCouponDlg::OnMouseMove(UINT nFlags, CPoint point)
 void CCouponDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
 {
 	GetParent().PostMessage(WM_COUPONCLICKMSG, nID);
-// 	BOOL b=FALSE;
-// 	switch(nID)
-// 	{
-// 	case IDC_COUPONBUT_1:
-// 		{
-// 			
-// 		}break;
-// 	case IDC_COUPONBUT_2:
-// 		{
-// 
-// 
-// 		}break;
-// 	case IDC_COUPONBUT_3:
-// 		{
-// 	
-// 
-// 		}break;
-// 	case IDC_COUPONBUT_4:
-// 		{
-// 
-// 
-// 		}break;
-// 	case IDC_COUPONBUT_5:
-// 		{
-// 
-// 
-// 		}break;
-// 	case IDC_COUPONBUT_6:
-// 		{
-// 
-// 				
-// 		}break;
-// 	case IDC_COUPONBUT_7:
-// 		{
-// 
-// 
-// 		}break;
-// 	case IDC_COUPONBUT_8:
-// 		{
-// 
-// 
-// 		}break;
-// 	case IDC_COUPONBUT_9:
-// 		{
-// 
-// 
-// 		}break;
-// 	case IDC_COUPONBUT_10:
-// 		{
-// 
-// 		}break;
-// 	case IDC_COUPONBUT_11:
-// 		{
-// 
-// 		}break;
-// 	case IDC_COUPONBUT_12:
-// 		{
-// 
-// 		}break;
-// 	}
 }
 //--------------------------------------------------------------
 //|
@@ -208,6 +146,7 @@ void CCouponDlg::buttonAnimation()
 	aniTime++;
 	if(++aniTime>10)
 	{
+		SetLayeredWindowAttributes(m_hWnd,0, 247, LWA_ALPHA);
 		if(aniFlag==0)
 		{
 			couponbtn1.ShowWindow(SW_HIDE);
