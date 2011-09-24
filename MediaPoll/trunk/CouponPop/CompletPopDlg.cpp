@@ -36,6 +36,7 @@ LRESULT CCompletPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*
 }
 LRESULT CCompletPopDlg::OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 {
+	m_Timer.StopTimer();
 	m_image.DestroyWindow();
 	EndDialog(wID);
 	return 0;

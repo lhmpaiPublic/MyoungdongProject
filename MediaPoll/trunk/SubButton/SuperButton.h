@@ -11,6 +11,10 @@
 #define BUT_MAXNUM	3
 class CSuperButton : public CWindowImpl<CSuperButton, CButton>, public COwnerDraw<CSuperButton>,public CMessageFilter
 {
+	LONG xpos;
+	LONG ypos;
+	LONG width;
+	LONG Height;
 	//
 	typedef vector<CBitmapHandle> VECBITHANDLE;
 	//폰트 설정
@@ -79,6 +83,11 @@ public:
 	BOOL RgnDivideHbitmap(CBitmap hbit);
 	//
 	void MakeButtonImage(CDC * pDC,const CBitmapHandle butimg);
+	
+	//
+	void SetChangePos();
+	//
+	BOOL MoveAnimation(int& ymove);
 #ifndef WINCE
 	//버튼의 후버를 위한 함수
 	void OnMouseHover(WPARAM wParam, CPoint ptPos);

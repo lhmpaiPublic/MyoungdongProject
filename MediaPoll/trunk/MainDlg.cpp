@@ -72,12 +72,12 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 	//=============================================
 	// 종료버튼
 	//=============================================
-	CGdiPlusBitmapResource pBitmap;
-	pBitmap.Load(IDB_CPPNGX,"PNG");
-	CBitmap bit = pBitmap.GetWinBitmap();
+// 	CGdiPlusBitmapResource pBitmap;
+// 	pBitmap.Load(IDB_CPPNGX,"PNG");
+// 	CBitmap bit = pBitmap.GetWinBitmap();
 	CloseBut.Create(m_hWnd, CRect(1080-90, 20, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDOK);
 	//이미지(비트맵) 인자로 넘긴다
-	CloseBut.initSuperButton(bit);
+	CloseBut.initSuperButton(IDB_CPPNGX);
 
 	//동영상 바꾸기 타이머
 	m_Timer.SetTimerOwner(this); 
@@ -190,7 +190,7 @@ void CMainDlg::CloseDialog(int nVal)
 {
 	DestroyWindow();
 	::PostQuitMessage(nVal);
-	KillTimer(MAINCLOSE_DELAYTIME);
+	//KillTimer(MAINCLOSE_DELAYTIME);
 }
 //--------------------------------------------------------------
 //|

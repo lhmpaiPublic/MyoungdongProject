@@ -425,7 +425,7 @@ CDeviceCmd::ComKind CDeviceCmd::NfcResponseLoop(byte* data, int readlen)
 DWORD WINAPI CDeviceCmd::ThreadProcess(LPVOID lpArg)
 {
 	CDeviceCmd *aqdevice = (CDeviceCmd *)lpArg;
-	while (aqdevice->NfcThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
+	while (aqdevice->NfcThread.m_hThread && aqdevice->NfcThread.WaitForThread(THREAD_LOOPTIME)==FALSE)
 	{
 		aqdevice->NfcLoop();
 	}

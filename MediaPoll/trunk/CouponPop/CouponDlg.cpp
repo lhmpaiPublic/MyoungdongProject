@@ -6,7 +6,8 @@
 #include "CouponDlg.h"
 CCouponDlg::CCouponDlg():
 aniFlag(0),
-aniTime(0)
+aniTime(0),
+bDestoryFlag(FALSE)
 {
 
 }
@@ -22,6 +23,9 @@ LRESULT CCouponDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPar
 	ATLASSERT(pLoop != NULL);
 	pLoop->AddMessageFilter(this);
 
+	NfcThread.Create(ThreadProcess, (LPVOID)this);
+	RespEvent.Create();
+
 	CGdiPlusBitmapResource pBitmap1;
 	pBitmap1.Load(IDB_CPPNG01,"PNG");
 	CBitmap bit1 = pBitmap1.GetWinBitmap();
@@ -29,6 +33,7 @@ LRESULT CCouponDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPar
 	::GetObject(bit1, sizeof(BITMAP), &bitmap); 
 	int imgX = bitmap.bmWidth/3;
 	int imgY = bitmap.bmHeight;
+
 	couponbtn1.Create(m_hWnd, CRect(0, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_1);
 	couponbtn1.initSuperButton(bit1);
 	//couponbtn1.initRgnSuperButton(IDB_CPPNG01, IDB_BTNMASK_1);
@@ -49,32 +54,33 @@ LRESULT CCouponDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPar
 	couponbtn6.initSuperButton(IDB_CPPNG06);
 
 
-	couponbtn7.Create(m_hWnd, CRect(0, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_7);
+	couponbtn7.Create(m_hWnd, CRect(0, imgY*2, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_7);
 	couponbtn7.initSuperButton(IDB_CPPNG07);
-	couponbtn7.ShowWindow(SW_HIDE);
+	//couponbtn7.ShowWindow(SW_HIDE);
 
-	couponbtn8.Create(m_hWnd, CRect(imgX, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_8);
+	couponbtn8.Create(m_hWnd, CRect(imgX, imgY*2, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_8);
 	couponbtn8.initSuperButton(IDB_CPPNG08);
-	couponbtn8.ShowWindow(SW_HIDE);
+	//couponbtn8.ShowWindow(SW_HIDE);
 
-	couponbtn9.Create(m_hWnd, CRect(imgX*2, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_9);
+	couponbtn9.Create(m_hWnd, CRect(imgX*2, imgY*2, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_9);
 	couponbtn9.initSuperButton(IDB_CPPNG09);
-	couponbtn9.ShowWindow(SW_HIDE);
+	//couponbtn9.ShowWindow(SW_HIDE);
 
-	couponbtn10.Create(m_hWnd, CRect(0, imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_10);
+	couponbtn10.Create(m_hWnd, CRect(0, imgY*3, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_10);
 	couponbtn10.initSuperButton(IDB_CPPNG10);
-	couponbtn10.ShowWindow(SW_HIDE);
+	//couponbtn10.ShowWindow(SW_HIDE);
 
-	couponbtn11.Create(m_hWnd, CRect(imgX, imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_11);
+	couponbtn11.Create(m_hWnd, CRect(imgX, imgY*3, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_11);
 	couponbtn11.initSuperButton(IDB_CPPNG11);
-	couponbtn11.ShowWindow(SW_HIDE);
+	//couponbtn11.ShowWindow(SW_HIDE);
 
-	couponbtn12.Create(m_hWnd, CRect(imgX*2, imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_12);
+	couponbtn12.Create(m_hWnd, CRect(imgX*2, imgY*3, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_12);
 	couponbtn12.initSuperButton(IDB_CPPNG12);
-	couponbtn12.ShowWindow(SW_HIDE);
-		//투명도 설정
+	//couponbtn12.ShowWindow(SW_HIDE);
+	//투명도 설정
 	//SetWindowLong( GWL_EXSTYLE, GetWindowLong( GWL_EXSTYLE) | WS_EX_LAYERED);
-	//SetWindowPos(NULL, CRect(0, 826, imgX*3, 826+(imgY*2)), 0);
+	SetWindowPos(NULL, CRect(0, 826, imgX*3, 826+(imgY*2)), 0);
+	
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -89,6 +95,7 @@ LRESULT CCouponDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
 
+	bDestoryFlag=TRUE;
 	couponbtn1.DestroyWindow();
 	couponbtn2.DestroyWindow();
 	couponbtn3.DestroyWindow();
@@ -143,44 +150,58 @@ void CCouponDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
 //---------------------------------------------------------------
 void CCouponDlg::buttonAnimation()
 {
-	aniTime++;
-	if(++aniTime>10)
+	if(++aniTime>20)
 	{
-		SetLayeredWindowAttributes(m_hWnd,0, 247, LWA_ALPHA);
-		if(aniFlag==0)
-		{
-			couponbtn1.ShowWindow(SW_HIDE);
-			couponbtn2.ShowWindow(SW_HIDE);
-			couponbtn3.ShowWindow(SW_HIDE);
-			couponbtn4.ShowWindow(SW_HIDE);
-			couponbtn5.ShowWindow(SW_HIDE);
-			couponbtn6.ShowWindow(SW_HIDE);
+		static int  xMove = 0;
+		static int  yMove = 0;
+		yMove+=18;
+		BOOL anistop;
+		anistop = couponbtn1.MoveAnimation(yMove)&0x01;
+		couponbtn4.MoveAnimation(yMove);
+		couponbtn7.MoveAnimation(yMove);
+		couponbtn10.MoveAnimation(yMove);
 
-			couponbtn7.ShowWindow(SW_SHOW);
-			couponbtn8.ShowWindow(SW_SHOW);
-			couponbtn9.ShowWindow(SW_SHOW);
-			couponbtn10.ShowWindow(SW_SHOW);
-			couponbtn11.ShowWindow(SW_SHOW);
-			couponbtn12.ShowWindow(SW_SHOW);
-		}
-		else
-		{
-			//::AnimateWindow(couponbtn1.m_hWnd,1000,AW_ACTIVATE);
-			couponbtn1.ShowWindow(SW_SHOW);
-			couponbtn2.ShowWindow(SW_SHOW);
-			couponbtn3.ShowWindow(SW_SHOW);
-			couponbtn4.ShowWindow(SW_SHOW);
-			couponbtn5.ShowWindow(SW_SHOW);
-			couponbtn6.ShowWindow(SW_SHOW);
+		couponbtn2.MoveAnimation(yMove);
+		couponbtn5.MoveAnimation(yMove);
+		couponbtn8.MoveAnimation(yMove);
+		couponbtn11.MoveAnimation(yMove);
 
-			couponbtn7.ShowWindow(SW_HIDE);
-			couponbtn8.ShowWindow(SW_HIDE);
-			couponbtn9.ShowWindow(SW_HIDE);
-			couponbtn10.ShowWindow(SW_HIDE);
-			couponbtn11.ShowWindow(SW_HIDE);
-			couponbtn12.ShowWindow(SW_HIDE);
+		couponbtn3.MoveAnimation(yMove);
+		couponbtn6.MoveAnimation(yMove);
+		couponbtn9.MoveAnimation(yMove);
+		couponbtn12.MoveAnimation(yMove);
+		
+		if(anistop)
+		{
+			yMove=0; aniTime=0;
+			couponbtn1.SetChangePos();
+			couponbtn2.SetChangePos();
+			couponbtn3.SetChangePos();
+			couponbtn4.SetChangePos();
+			couponbtn5.SetChangePos();
+			couponbtn6.SetChangePos();
+			couponbtn7.SetChangePos();
+			couponbtn8.SetChangePos();
+			couponbtn9.SetChangePos();
+			couponbtn10.SetChangePos();
+			couponbtn11.SetChangePos();
+			couponbtn12.SetChangePos();
 		}
-		aniTime=0;
-		++aniFlag%=2;
+
 	}
+}
+
+//--------------------------------------------------------------
+//|
+//| 
+//|
+//---------------------------------------------------------------
+DWORD WINAPI CCouponDlg::ThreadProcess(LPVOID lpArg)
+{
+	CCouponDlg *CouponDlg = (CCouponDlg *)lpArg;
+	while (CouponDlg->NfcThread.m_hThread  && CouponDlg->NfcThread.WaitForThread(COUPONDLGTHREAD_LOOPTIME)==FALSE)
+	{
+		CouponDlg->buttonAnimation();
+	}
+	return 0;
 }

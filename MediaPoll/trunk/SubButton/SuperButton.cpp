@@ -80,6 +80,11 @@ void CSuperButton::initSuperButton(UINT ImageId, BOOL bOwnerDraw)
 		{
 			ModifyStyle (0x0FL, BS_OWNERDRAW  | BS_PUSHBUTTON, SWP_FRAMECHANGED);
 		}
+		//자신의 위치 저장
+		CRect rc;
+		GetWindowRect(&rc);
+		xpos = rc.left;
+		ypos = rc.top;
 	}
 }
 #ifdef WINCE
@@ -154,6 +159,11 @@ void CSuperButton::initSuperButton(CBitmap bit, BOOL bOwnerDraw)
 		{
 			ModifyStyle (0x0FL, BS_OWNERDRAW | BS_PUSHBUTTON, SWP_FRAMECHANGED);
 		}
+		//자신의 위치 저장
+		CRect rc;
+		GetWindowRect(&rc);
+		xpos = rc.left;
+		ypos = rc.top;
 	}
 }
 //--------------------------------------------------------------
@@ -193,6 +203,11 @@ void CSuperButton::initRgnSuperButton(UINT ImageId, UINT MaskId, BOOL bOwnerDraw
 		{
 			ModifyStyle (0x0FL, BS_OWNERDRAW  | BS_PUSHBUTTON, SWP_FRAMECHANGED);
 		}
+		//자신의 위치 저장
+		CRect rc;
+		GetWindowRect(&rc);
+		xpos = rc.left;
+		ypos = rc.top;
 	}
 }
 //--------------------------------------------------------------
@@ -456,8 +471,8 @@ BOOL CSuperButton::RgnDivideHbitmap(CBitmap hbit)
 	SIZE bmSize;
 	if(hbit.GetSize(bmSize))
 	{
-		LONG width=bmSize.cx/BUT_MAXNUM;
-		LONG Height=bmSize.cy;
+		width=bmSize.cx/BUT_MAXNUM;
+		Height=bmSize.cy;
 		BITMAPINFOHEADER Header32Bit;
 		::memset(&Header32Bit, 0, sizeof(Header32Bit));
 		Header32Bit.biSize   = sizeof(BITMAPINFOHEADER);
@@ -513,8 +528,8 @@ BOOL CSuperButton::DivideHbitmap(CBitmap hbit)
 	SIZE bmSize;
 	if(hbit.GetSize(bmSize))
 	{
-		LONG width=bmSize.cx/BUT_MAXNUM;
-		LONG Height=bmSize.cy;
+		width=bmSize.cx/BUT_MAXNUM;
+		Height=bmSize.cy;
 		BITMAPINFOHEADER Header32Bit;
 		::memset(&Header32Bit, 0, sizeof(Header32Bit));
 		Header32Bit.biSize   = sizeof(BITMAPINFOHEADER);
@@ -586,6 +601,26 @@ void CSuperButton::OnMouseMove(UINT nFlags, CPoint point)
 		tme.dwHoverTime = 1;
 		m_bTracking = _TrackMouseEvent(&tme);
 	}
+}
+
+//
+void CSuperButton::SetChangePos()
+{
+	ypos-=Height;
+	if(ypos<0)
+	{
+		ypos=Height*3;
+	}
+}
+//
+BOOL CSuperButton::MoveAnimation(int& ymove)
+{
+	MoveWindow(xpos,ypos-ymove, width, Height,TRUE);
+	if(ymove>Height)
+	{
+		return TRUE;
+	}
+	return FALSE;
 }
 #endif //WINCE
 #ifdef WINCE

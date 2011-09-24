@@ -4,12 +4,17 @@
 
 #pragma once
 
-
+#define COUPONDLGTHREAD_LOOPTIME 50
 class CCouponDlg : public CDialogImpl<CCouponDlg>, public CMessageFilter
 {
 	DWORD aniFlag;
 	DWORD aniTime;
 	HWND hWnd;
+	BOOL bDestoryFlag;
+	//
+	CEvent RespEvent;
+	//
+	CThread NfcThread;
 public:
 	enum { IDD = IDD_COUPONPOP };
 
@@ -38,7 +43,6 @@ public:
 	//======================================================//
 	//			
 	//======================================================//
-	CMultiMediaTimer<CCouponDlg> m_Timer;
 // Handler prototypes (uncomment arguments if needed):
 //	LRESULT MessageHandler(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 //	LRESULT CommandHandler(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
@@ -63,7 +67,6 @@ public:
 	//|
 	//|
 	//---------------------------------------------------------------
-	void OnMMTimer(UINT uID);
 	LRESULT OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
 	//--------------------------------------------------------------
 	//|
@@ -89,4 +92,7 @@ public:
 	//|
 	//---------------------------------------------------------------
 	void buttonAnimation();
+	//
+	//thread ÇÔ¼ö
+	static DWORD WINAPI ThreadProcess(LPVOID lpArg);
 };

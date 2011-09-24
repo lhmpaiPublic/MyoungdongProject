@@ -44,7 +44,7 @@ LRESULT CCouponPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*l
 	{ 
 		return TRUE; 
 	} 
-	m_Timer.SetCount(2); 
+	m_Timer.SetCount(1); 
 	m_Timer.StartTimer(); 
 	return TRUE;
 }
@@ -61,6 +61,7 @@ void CCouponPopDlg::OnMMTimer(UINT uID)
 }
 LRESULT CCouponPopDlg::OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 {
+	m_Timer.StopTimer();
 	EndDialog(wID);
 	return 0;
 }

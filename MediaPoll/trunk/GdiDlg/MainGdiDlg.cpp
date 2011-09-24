@@ -128,10 +128,11 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 // 	dualicard = new CDualiCardMg();
 // 	dualicard->initInterfaceObject(_obj);
 
-	//
+	//ÄíÆù ÆË¾÷ Ã¢(GIF)
 	coupondlg = new CCouponPopDlg();
-
+	//ÄíÆù ¸®½ºÆ® Ã¢
 	CouponDlg = new CCouponDlg();
+	CouponDlg->init(hWnd);
 	CouponDlg->Create(hWnd);
 	CouponDlg->ShowWindow(SW_SHOW);
 
@@ -254,7 +255,6 @@ BOOL CMainGdiDlg::MediaPlayTimer(UINT_PTR nIDEvent)
  		}
 		break;
 	}
-	CouponDlg->buttonAnimation();
 	return b;
 }
 //--------------------------------------------------------------
