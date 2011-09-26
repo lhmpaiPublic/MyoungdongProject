@@ -301,7 +301,7 @@ static char hexChar[] = {
 	0x38 , 0x39 , 0x41 , 0x42 ,
 	0x43 , 0x44 , 0x45 , 0x46 
 };
-CString CTypeChangHelp::byteToHexbyteValue(char* data, int len) 
+CString CTypeChangHelp::byteToHexbyteValue(byte* data, int len) 
 {
 	CString hex="";
 	for (int i = 0, h = 0; i < len; i++, h+=2) {

@@ -61,7 +61,7 @@ public:
 	static LPCTSTR FindChars(LPCTSTR p1, LPCTSTR p2);
 
 	//
-	static CString byteToHexbyteValue(char* data, int len);
+	static CString byteToHexbyteValue(byte* data, int len);
 	//
 	static int  ChangeHexCord(CString data, BYTE* hex, int maxlen);
 };

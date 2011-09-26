@@ -51,8 +51,6 @@ obj(NULL),
 hWnd(NULL),
 pBrowser(NULL),
 filenum(0),
-//dualicard(NULL),
-bCardConnection(FALSE),
 NFCCommandNum(ADVERT_COMMANDNUM1),
 bCouponClick(FALSE),
 coupondlg(NULL)
@@ -72,16 +70,6 @@ CMainGdiDlg::~CMainGdiDlg()
 //---------------------------------------------------------------
 void CMainGdiDlg::ControlDestroy()
 {
-
-	//|=============================================
-	//|듀얼아이 카드 클래스 해제
-	//|==================================================
-// 	if(dualicard)
-// 	{
-// 		dualicard->Release();
-// 		delete dualicard;	dualicard=NULL;
-// 	}
-
 	mpw.DestroyWindow();
 	
 	//CouponDlg->DestroyWindow();
@@ -125,8 +113,6 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 		pSetting->put_volume(70);
 	}
 	//
-// 	dualicard = new CDualiCardMg();
-// 	dualicard->initInterfaceObject(_obj);
 
 	//쿠폰 팝업 창(GIF)
 	coupondlg = new CCouponPopDlg();
@@ -279,26 +265,6 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 	{
 	case IDC_COUPONBUT_1:
 		{
-			// 			char *buffer = (char*)malloc(32);
-			// 			memset(buffer, NULL, 32 * sizeof(char));
-			// 
-			// 			byte first, second;
-			// 
-			// 			buffer[0] = 0x02;
-			// 			buffer[1] = 0x00;
-			// 			buffer[2] = 0x01;
-			// 			buffer[3] = 0x01;
-			// 
-			// 			ComputeCrc(&buffer[1], 3, &first, &second);
-			// 			buffer[4] = first;
-			// 			buffer[5] = second;
-			// 			
-			// 			int sendsize = nfcserial.SendData(buffer, 6);
-			// 			CString str;
-			// 			str.Format(_T("%d"),sendsize);
-			// 			debug->Write(str.GetBuffer(0));
-			// 
-			// 			delete(buffer);
 			bCouponClick=TRUE;
 			NFCCommandNum = COUPON_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -500,50 +466,3 @@ void CMainGdiDlg::MainGdiinvalidateRect(CRect* Rc, BOOL bErase)
 	//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 	UpdateWindow(hWnd);
 }
-
-//--------------------------------------------------------------
-//|
-//| 
-//|
-//---------------------------------------------------------------
-//00 DC 04 00 0F D2 08 04 61 71 63 6F 75 70 6F 6E 44 35 32 41
-// BOOL CMainGdiDlg::CardFindConnectLoop(DWORD* conectflag)
-// {
-// 	BOOL b=FALSE;
-// 	if(!bCardConnection&&dualicard->FindCard())
-// 	{
-// 		debug->Write(_T("findding"));
-// 		//카드 인식을 한번만하도록
-// 		CString scardRecv="";
-// 		b = dualicard->ApduCommand("00A404000BD4100000004151436F0001",scardRecv);
-// 		if(b)
-// 		{
-// 			bCardConnection=TRUE;
-// 			debug->Write(_T("detect"));
-// 			b = dualicard->ApduCommand(sendcommand[NFCCommandNum],scardRecv);
-// 			if(b)
-// 			{
-// 				debug->Write(_T("senddata"));
-// 
-// 				if(bCouponClick=TRUE)
-// 				{
-// 					coupondlg->DlgClose(); bCouponClick=FALSE;
-// 				}
-// 				CCompletPopDlg comdlg;
-// 				comdlg.init(IDB_COMPLET);
-// 				comdlg.DoModal(hWnd);
-// 			}
-// 		}
-// 	}
-// 	else if(bCardConnection)
-// 	{
-// 		CString scardRecv="";
-// 		b = dualicard->ApduCommand("00A404000BD4100000004151436F0001",scardRecv);
-// 		if(b==FALSE)
-// 		{
-// 			bCardConnection=FALSE;
-// 			debug->Write(_T("detect release"));
-// 		}
-// 	}
-// 	return b;
-// }

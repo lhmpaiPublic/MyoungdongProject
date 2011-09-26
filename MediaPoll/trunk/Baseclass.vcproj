@@ -783,34 +783,6 @@
 			</Filter>
 		</Filter>
 		<Filter
-			Name="Duali"
-			>
-			<Filter
-				Name="Header Files"
-				>
-				<File
-					RelativePath=".\Duali\DualCardDllHeader.h"
-					>
-				</File>
-				<File
-					RelativePath=".\Duali\Duali.h"
-					>
-				</File>
-				<File
-					RelativePath=".\Duali\DualiCardMg.h"
-					>
-				</File>
-			</Filter>
-			<Filter
-				Name="Source Files"
-				>
-				<File
-					RelativePath=".\Duali\DualiCardMg.cpp"
-					>
-				</File>
-			</Filter>
-		</Filter>
-		<Filter
 			Name="GifWnd"
 			>
 			<Filter

@@ -17,7 +17,10 @@ class CDeviceCmd
 	IOutput* debug;
 	//NFC 상태 플래그
 	enum ComKind{
-		None =  0x00,
+		Ok =  0x00,
+		CrcError = 0x01,
+		UnKnownCommand = 0x02,
+		Timeout = 0x03,
 		NfcOpen = 0x10,
 		NfcClose = 0x11,
 		PollingLoopStart = 0x12,
@@ -46,7 +49,8 @@ class CDeviceCmd
 		NppServer = 0x52,
 		NppClient = 0x53,
 		EventData = 0x80,
-		ReadReaderVersion = 0x99};
+		ReadReaderVersion = 0x99,
+		None = 0xFF};
 
 		//NFC 상태 플래그
 		enum EventType{

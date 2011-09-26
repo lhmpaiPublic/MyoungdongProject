@@ -94,8 +94,25 @@ int CAtlmapNfcData::GetData(int name, byte* data, int datalen)
 	if(storage.Lookup(name, dt))
 	{
 		datalen = dt.datalen;
-		memcpy(data, dt.data, dt.datalen);
-		return dt.datalen;
+		memcpy(data, dt.data, datalen);
+		return datalen;
+	}
+	return 0;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+int CAtlmapNfcData::GetNdefData(int name, byte* data, int datalen)
+{
+	if(storage.IsEmpty()) return NULL;
+	Data dt;
+	if(storage.Lookup(name, dt))
+	{
+		datalen = dt.datalen-5;
+		memcpy(data, &dt.data[5], datalen);
+		return datalen;
 	}
 	return 0;
 }

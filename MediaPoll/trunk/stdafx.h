@@ -74,8 +74,6 @@ using namespace std;
 #include "Serial/Serial.h"
 //AQ 디바이스 Command Class
 #include "AQDevice/AQDevice.h"
-//
-#include "Duali/Duali.h"
 //미디어 플레이어 임포트
 #import <wmp.dll> named_guids raw_interfaces_only
 //Gif파일 클래스

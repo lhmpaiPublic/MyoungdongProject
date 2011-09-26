@@ -49,10 +49,8 @@ public:
 	//aq 디바이스
 	CDeviceCmd AqDevice;
 	//|=============================================
-	//|듀얼아이 카드 클래스 생성
+	//|카드 메시지 상태 변수
 	//|==================================================
-	//CDualiCardMg* dualicard;
-	BOOL bCardConnection;
 	int NFCCommandNum;
 	BOOL bCouponClick;
 	//======================================================//

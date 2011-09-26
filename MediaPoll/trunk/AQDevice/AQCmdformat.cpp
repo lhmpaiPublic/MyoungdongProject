@@ -116,6 +116,10 @@ const byte CAQCmdFormat::CardEvent_CardDeactivated = 0x12;
 const byte CAQCmdFormat::CardEvent_CardActivated = 0x13;
 const byte CAQCmdFormat::CardEvent_FieldOff = 0x14;
 
+//
+const CString CAQCmdFormat::mau = "00A404000BD4100000004151436F0001";
+const CString CAQCmdFormat::mode_w_cmd = "00F10100020202";
+
 unsigned short CAQCmdFormat::UpdateCrc(unsigned char ch, unsigned short* lpwCrc)
 {
 	ch = (ch^(unsigned char)((*lpwCrc) & 0x00FF));
@@ -177,7 +181,6 @@ byte CAQCmdFormat::RespCommandData(byte* data, int datalen, byte* RespCommandDat
 	memcpy(&crc, &data[datalen-2], 2);
 	if(crc[0]==first && crc[1]==second)
 	{
-
 		memset(RespCommandData, NULL, RespCommandDatalen);
 		//Resp 데이터 길이
 		byte lenth[2];
@@ -192,6 +195,9 @@ byte CAQCmdFormat::RespCommandData(byte* data, int datalen, byte* RespCommandDat
 		//Resp Error 체크
 		return data[4];
 	}
+	memset(RespCommandData, NULL, RespCommandDatalen);
+	RespCommandDatalen=datalen;
+	memcpy(&RespCommandData[0], &data[0], RespCommandDatalen);
 	return 0xFF;
 }
 

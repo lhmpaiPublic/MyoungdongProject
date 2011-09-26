@@ -31,5 +31,7 @@ public:
 	BOOL DeleteDataAll();
 	//(Key 이름으로)
 	int GetData(int name, byte* data, int datalen);
+	//
+	int GetNdefData(int name, byte* data, int datalen);
 };
 #endif// __ATLMAPNFCDATA_B7A15A9D01DC403996FC45F7F92F52D3_H__

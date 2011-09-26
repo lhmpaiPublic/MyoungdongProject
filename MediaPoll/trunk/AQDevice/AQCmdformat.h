@@ -118,6 +118,11 @@ public:
 	static const byte CardEvent_CardActivated;
 	static const byte CardEvent_FieldOff;
 
+	//카드 연결 커맨드
+	static const CString mau;
+	//상대(휴대폰) Card Change Command
+	static const CString mode_w_cmd;
+
 	//Crc c 코드
 	static unsigned short UpdateCrc(unsigned char ch, unsigned short* lpwCrc);
 	static void ComputeCrc(byte *Data, int Length, byte& TransmitFirst, byte& TransmitSecond);
