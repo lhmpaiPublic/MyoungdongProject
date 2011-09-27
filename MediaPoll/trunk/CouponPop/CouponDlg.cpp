@@ -150,7 +150,7 @@ void CCouponDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
 //---------------------------------------------------------------
 void CCouponDlg::buttonAnimation()
 {
-	if(++aniTime>20)
+	if(++aniTime>60)
 	{
 		static int  xMove = 0;
 		static int  yMove = 0;
