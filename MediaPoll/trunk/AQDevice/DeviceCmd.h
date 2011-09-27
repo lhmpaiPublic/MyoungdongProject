@@ -68,6 +68,10 @@ class CDeviceCmd
 	//Resp Flag
 	ComKind RespFlag;
 	// 받은 데이터 길이
+	byte NfcReceiveData[MAX_COMMANDDATA];
+	//받은 데이터 길이
+	int NfcReceivelen;
+	// 받은 데이터 길이
 	byte RespData[MAX_COMMANDDATA];
 	//받은 데이터 길이
 	int Resplen;
@@ -91,6 +95,8 @@ public:
 	CDeviceCmd(void);
 	//소멸자
 	~CDeviceCmd(void);
+	//실제 파서할 데이터 추출 함수
+	int GetNfcLoddingData(byte* data, int& datalen);
 	//이벤트 루프
 	BOOL NfcLoop();
 	//디바이스 초기화
@@ -105,7 +111,7 @@ public:
 	//Polling Start
 	BOOL PollingStart(BOOL bData=FALSE, byte reader=CAQCmdFormat::Reader_TypeA, byte p2p=CAQCmdFormat::P2P_None, byte card=CAQCmdFormat::Card_None);
 	//Polling Stop
-	BOOL PollingStop(BOOL brestart=FALSE);
+	BOOL PollingStop();
 	//Session close
 	BOOL SESSIONClose();
 	//Serial Polling Loop

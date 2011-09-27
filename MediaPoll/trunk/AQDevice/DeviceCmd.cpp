@@ -14,7 +14,8 @@ nfcopenfd(0x00),
 RespFlag(UnKnownCommand),
 bPolling(FALSE),
 SettingType(NfcEventUnKnownType),
-NFCCommandNum(0)
+NFCCommandNum(0),
+NfcReceivelen(0)
 {
 }
 //--------------------------------------------------------------
@@ -218,7 +219,7 @@ BOOL CDeviceCmd::PollingStart(BOOL bData, byte reader, byte p2p, byte card)
 //|
 //|
 //---------------------------------------------------------------
-BOOL CDeviceCmd::PollingStop(BOOL brestart)
+BOOL CDeviceCmd::PollingStop()
 {
 	if(bPolling==TRUE)
 	{
@@ -235,10 +236,6 @@ BOOL CDeviceCmd::PollingStop(BOOL brestart)
 			if(RespFlag==PollingLoopStop)
 			{
 				bPolling=FALSE;
-				if(brestart)
-				{
-					return PollingStart();
-				}
 				return TRUE;
 			}
 		}
@@ -289,7 +286,7 @@ BOOL CDeviceCmd::NfcApduCommand(byte* data, int len)
 			CString dt = CTypeChangHelp::byteToHexbyteValue(RespData, Resplen);
 			//debug->Write(dt.GetBuffer(0));
 			CString ComFind = dt.Right(4);
-			debug->Write(ComFind.GetBuffer(0));
+			//debug->Write(ComFind.GetBuffer(0));
 			if(dt.GetLength()>=4 && ComFind.Compare("9000")==0)
 			{
 				return TRUE;
@@ -310,7 +307,7 @@ BOOL CDeviceCmd::NDEFDataWrite(byte* data, int len)
 
 	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::NdefDataWrite, data, len, &CommandData[0], CommandDatalen);
 	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
-	debug->Write(dt.GetBuffer(0));
+	//debug->Write(dt.GetBuffer(0));
 	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
 	//1초 대기
 	if(RespEvent.WaitForEvent(1000))
@@ -349,86 +346,129 @@ BOOL CDeviceCmd::NDEFDataRead()
 }
 //--------------------------------------------------------------
 //|
+//| 
+//|
+//---------------------------------------------------------------
+int CDeviceCmd::GetNfcLoddingData(byte* data, int& datalen)
+{
+	if(NfcReceivelen)
+	{
+		memset(&data[0], NULL, datalen);
+		//Resp 데이터 길이
+		byte lenth[2];
+		lenth[0]=NfcReceiveData[2];
+		lenth[1]=NfcReceiveData[1];
+		//데이터 길이 
+		memcpy(&datalen, &lenth[0], 2);
+		//stx len + len len 2 +  Crc len 추가
+		datalen+=5;
+		if(NfcReceivelen>=datalen)
+		{
+			memcpy(&data[0], &NfcReceiveData[0], datalen);
+			//
+			//남은 데이터 조정
+			NfcReceivelen-=datalen;
+			if(NfcReceivelen>0)
+			{
+				byte backdata[MAX_COMMANDDATA];
+				memcpy(&backdata[0], &NfcReceiveData[datalen], NfcReceivelen);
+				//조정 데이터 저장
+				memcpy(&NfcReceiveData[0], &backdata[0], NfcReceivelen);
+			}
+			return datalen;
+		}
+	}
+	return 0;
+}
+//--------------------------------------------------------------
+//|
 //|
 //|
 //---------------------------------------------------------------
 BOOL CDeviceCmd::NfcLoop()
 {
-	if(nfcserial.IsOpened())
+	if(NfcReceivelen==0)
 	{
-		byte data[MAX_COMMANDDATA];
-		Resplen = nfcserial.ReadData(data, MAX_COMMANDDATA);
-		if(Resplen>0)
+		if(nfcserial.IsOpened())
 		{
-			byte RespError;
-			switch(RespError = NfcResponseLoop(data, Resplen))
+			memset(&NfcReceiveData[0], NULL, MAX_COMMANDDATA);
+			NfcReceivelen = nfcserial.ReadData(NfcReceiveData, MAX_COMMANDDATA);
+		}
+	}
+	// 받은 데이터 길이
+	int datalen=MAX_COMMANDDATA;
+	byte data[MAX_COMMANDDATA];
+	Resplen = GetNfcLoddingData(&data[0], datalen);
+	if(Resplen>0)
+	{
+		byte RespError;
+		switch(RespError = NfcResponseLoop(data, Resplen))
+		{
+		case EventData:
 			{
-			case EventData:
-				{
-					RespFlag=EventData;
-					PostMessage(hWnd, WM_NFCEVENTCALL, EventData, NULL);
-				}break;
-			case NfcOpen:
-				{
-					RespFlag=NfcOpen;
-					RespEvent.SetEvent();
-				}break;
-			case NfcClose:
-				{
-					RespFlag=NfcClose;
-					RespEvent.SetEvent();
-				}break;
-			case PollingLoopStart:
-				{
-					RespFlag=PollingLoopStart;
-					RespEvent.SetEvent();
-				}break;
-			case PollingLoopStop:
-				{
-					RespFlag=PollingLoopStop;
-					RespEvent.SetEvent();
-				}break;
-			case NfcApduCmdResp:
-				{
-					RespFlag=NfcApduCmdResp;
-					RespEvent.SetEvent();
-				}break;
-			case SessionClose:
-				{
-					RespFlag=SessionClose;
-					RespEvent.SetEvent();
-				}break;
-			case NdefDataWrite:
-				{
-					RespFlag=NdefDataWrite;
-					RespEvent.SetEvent();
-				}break;
-			case NdefDataRead:
-				{
-					RespFlag=NdefDataRead;
-					RespEvent.SetEvent();
-				}break;
-			case CrcError:
-				{
-					RespFlag=CrcError;
-					PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
-				}break;
-			case UnKnownCommand:
-				{
-					RespFlag=UnKnownCommand;
-					PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
-				}break;
-			case Timeout:
-				{
-					RespFlag=Timeout;
-					PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
-				}break;
-			default:
-				{
-					RespFlag=None;
-					PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
-				}break;
-			}
+				RespFlag=EventData;
+				PostMessage(hWnd, WM_NFCEVENTCALL, EventData, NULL);
+			}break;
+		case NfcOpen:
+			{
+				RespFlag=NfcOpen;
+				RespEvent.SetEvent();
+			}break;
+		case NfcClose:
+			{
+				RespFlag=NfcClose;
+				RespEvent.SetEvent();
+			}break;
+		case PollingLoopStart:
+			{
+				RespFlag=PollingLoopStart;
+				RespEvent.SetEvent();
+			}break;
+		case PollingLoopStop:
+			{
+				RespFlag=PollingLoopStop;
+				RespEvent.SetEvent();
+			}break;
+		case NfcApduCmdResp:
+			{
+				RespFlag=NfcApduCmdResp;
+				RespEvent.SetEvent();
+			}break;
+		case SessionClose:
+			{
+				RespFlag=SessionClose;
+				RespEvent.SetEvent();
+			}break;
+		case NdefDataWrite:
+			{
+				RespFlag=NdefDataWrite;
+				RespEvent.SetEvent();
+			}break;
+		case NdefDataRead:
+			{
+				RespFlag=NdefDataRead;
+				RespEvent.SetEvent();
+			}break;
+		case CrcError:
+			{
+				RespFlag=CrcError;
+				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
+			}break;
+		case UnKnownCommand:
+			{
+				RespFlag=UnKnownCommand;
+				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
+			}break;
+		case Timeout:
+			{
+				RespFlag=Timeout;
+				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
+			}break;
+		default:
+			{
+				RespFlag=None;
+				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
+			}break;
 		}
 	}
 	return FALSE;
@@ -471,7 +511,6 @@ BOOL CDeviceCmd::NfcEventCall(WPARAM wParam)
 	{
 	case EventData:
 		{
-			debug->Write(_T("event"));
 			switch(RespData[0])
 			{
 			case NfcEventReaderType:
@@ -491,23 +530,46 @@ BOOL CDeviceCmd::NfcEventCall(WPARAM wParam)
 	case CrcError:
 		{
 			debug->Write(_T("CrcError"));
-			PollingStop(TRUE);
+			if(PollingStop())
+			{
+				//Polling Start
+				//Reader Mode TypeA
+				if(PollingStart(TRUE, CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
+				{
+					SettingType=NfcEventReaderType;
+				}
+			}
 		}break;
 	case UnKnownCommand:
 		{
 			debug->Write(_T("UnKnownCommand"));
-			PollingStop(TRUE);
+			if(PollingStop())
+			{
+				//Polling Start
+				//Reader Mode TypeA
+				if(PollingStart(TRUE, CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
+				{
+					SettingType=NfcEventReaderType;
+				}
+			}
 		}break;
 	case Timeout:
 		{
 			debug->Write(_T("Timeout"));
-			PollingStop(TRUE);
+			if(PollingStop())
+			{
+				//Polling Start
+				//Reader Mode TypeA
+				if(PollingStart(TRUE, CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
+				{
+					SettingType=NfcEventReaderType;
+				}
+			}
 		}break;
 	default:
 		{
-			debug->Write("FF");
 			CString dt = CTypeChangHelp::byteToHexbyteValue(RespData, Resplen);
-			debug->Write(dt.GetBuffer(0));
+			//debug->Write(dt.GetBuffer(0));
 		}break;
 	}
 	return TRUE;
@@ -529,8 +591,15 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 		}
 		else
 		{
-			debug->Write(_T("event Apdu Error"));
-			PollingStop(TRUE);
+			if(PollingStop())
+			{
+				//Polling Start
+				//Reader Mode TypeA
+				if(PollingStart(TRUE, CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
+				{
+					SettingType=NfcEventReaderType;
+				}
+			}
 			return;
 		}
 
@@ -543,8 +612,15 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 		}
 		else
 		{
-			debug->Write(_T("Card Mode Change Error"));
-			PollingStop(TRUE);
+			if(PollingStop())
+			{
+				//Polling Start
+				//Reader Mode TypeA
+				if(PollingStart(TRUE, CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
+				{
+					SettingType=NfcEventReaderType;
+				}
+			}
 			return;
 		}
 
@@ -553,33 +629,48 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 			intlen = commanddata.GetNdefData(NFCCommandNum, &sendbuffer[0], MAX_COMMANDDATA);
 			if(NDEFDataWrite(sendbuffer, intlen))
 			{
-				debug->Write(_T("data write Ok"));
 				if(PollingStart(TRUE, CAQCmdFormat::Reader_None, CAQCmdFormat::P2P_None,	CAQCmdFormat::Card_Hostcard))
 				{
 					SettingType=NfcEventCardType;
-					debug->Write(_T("Card Mode Start Ok"));
 				}
 				else
 				{
-					if(PollingStop(TRUE))
+					if(PollingStop())
 					{
-						debug->Write(_T("Card Mode Start Ok"));
-						return;
+						//Polling Start
+						//Reader Mode TypeA
+						if(PollingStart(TRUE, CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
+						{
+							SettingType=NfcEventReaderType;
+						}
 					}
-					debug->Write(_T("Card Mode Start No"));
 				}
 			}
 			else
 			{
-				debug->Write(_T("NDEFDataWrite Error"));
-				PollingStop(TRUE);
+				if(PollingStop())
+				{
+					//Polling Start
+					//Reader Mode TypeA
+					if(PollingStart(TRUE, CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
+					{
+						SettingType=NfcEventReaderType;
+					}
+				}
 				return;
 			}
 		}
 		else
 		{
-			debug->Write(_T("PollingStop Error"));
-			PollingStop(TRUE);
+			if(PollingStop())
+			{
+				//Polling Start
+				//Reader Mode TypeA
+				if(PollingStart(TRUE, CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
+				{
+					SettingType=NfcEventReaderType;
+				}
+			}
 			return;
 		}
 #else
@@ -587,12 +678,18 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 		if(NfcApduCommand(sendbuffer, intlen))
 		{
 			PostMessage(hWnd, WM_NFCAQDEVICEMESSAGE, AQDCMSG_COMPLET, NULL);
-			debug->Write(_T("Data Apdu Ok"));
 		}
 		else
 		{
-			debug->Write(_T("event Apdu Error"));
-			PollingStop(TRUE);
+			if(PollingStop())
+			{
+				//Polling Start
+				//Reader Mode TypeA
+				if(PollingStart(TRUE, CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
+				{
+					SettingType=NfcEventReaderType;
+				}
+			}
 			return;
 		}
 		if(SESSIONClose())
@@ -602,14 +699,29 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 		else
 		{
 			debug->Write(_T("Session Ok"));
-			PollingStop(TRUE);
+			if(PollingStop())
+			{
+				//Polling Start
+				//Reader Mode TypeA
+				if(PollingStart(TRUE, CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
+				{
+					SettingType=NfcEventReaderType;
+				}
+			}
 		}
 #endif
 
 	}else if(data[0]==CAQCmdFormat::ReaderEvent_TargetEventLost)
 	{
-		PollingStop(TRUE);
-		debug->Write(_T("Restart"));
+		if(PollingStop())
+		{
+			//Polling Start
+			//Reader Mode TypeA
+			if(PollingStart(TRUE, CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
+			{
+				SettingType=NfcEventReaderType;
+			}
+		}
 	}
 }
 //--------------------------------------------------------------
@@ -631,7 +743,6 @@ void CDeviceCmd::CardEventMessage(byte* data, int len)
 	if(data[0]==CAQCmdFormat::CardEvent_FieldOn)
 	{
 		debug->Write(_T("FieldOn"));
-		PollingStop(TRUE);
 	}
 	else if(data[0]==CAQCmdFormat::CardEvent_CardDeactivated)
 	{
@@ -644,5 +755,14 @@ void CDeviceCmd::CardEventMessage(byte* data, int len)
 	else if(data[0]==CAQCmdFormat::CardEvent_FieldOff)
 	{
 		debug->Write(_T("FieldOff"));
+		if(PollingStop())
+		{
+			//Polling Start
+			//Reader Mode TypeA
+			if(PollingStart(TRUE, CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
+			{
+				SettingType=NfcEventReaderType;
+			}
+		}
 	}
 }
