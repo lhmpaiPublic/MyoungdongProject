@@ -88,32 +88,51 @@ void CDeviceCmd::LoadCommandData()
 {
 	byte apdu[MAX_COMMANDDATA];
 	int apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("D52A", apdu, apdulen);
+	CouponRecord::makeApduData("E52P", apdu, apdulen);
 	commanddata.AddData(0, apdu, apdulen);
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("D52H", apdu, apdulen);
+	CouponRecord::makeApduData("E51B", apdu, apdulen);
 	commanddata.AddData(1, apdu, apdulen);
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("D53P", apdu, apdulen);
+	CouponRecord::makeApduData("E53D", apdu, apdulen);
 	commanddata.AddData(2, apdu, apdulen);
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("D52L", apdu, apdulen);
+	CouponRecord::makeApduData("E52A", apdu, apdulen);
 	commanddata.AddData(3, apdu, apdulen);
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("D53R", apdu, apdulen);
+	CouponRecord::makeApduData("E52L", apdu, apdulen);
 	commanddata.AddData(4, apdu, apdulen);
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("D52C", apdu, apdulen);
+	CouponRecord::makeApduData("E53K", apdu, apdulen);
 	commanddata.AddData(5, apdu, apdulen);
 	apdulen = MAX_COMMANDDATA;
-	AdvertRecord::makeApduData("Galaxy Note", "samasung", "Product Ad", apdu, apdulen);
+	CouponRecord::makeApduData("E51F", apdu, apdulen);
 	commanddata.AddData(6, apdu, apdulen);
 	apdulen = MAX_COMMANDDATA;
-	AdvertRecord::makeApduData("Mercedes Benz CLS", "Benz", "Brand Ad", apdu, apdulen);
+	CouponRecord::makeApduData("E53G", apdu, apdulen);
 	commanddata.AddData(7, apdu, apdulen);
 	apdulen = MAX_COMMANDDATA;
-	AdvertRecord::makeApduData("Blue Salt", "AQ Cinema", "Movie Ad", apdu, apdulen);
+	CouponRecord::makeApduData("E53B", apdu, apdulen);
 	commanddata.AddData(8, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E53C", apdu, apdulen);
+	commanddata.AddData(9, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E51G", apdu, apdulen);
+	commanddata.AddData(10, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E51K", apdu, apdulen);
+	commanddata.AddData(11, apdu, apdulen);
+
+	apdulen = MAX_COMMANDDATA;
+	AdvertRecord::makeApduData("Galaxy Note", "samasung", "Product Ad", apdu, apdulen);
+	commanddata.AddData(12, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	AdvertRecord::makeApduData("Mercedes Benz CLS", "Benz", "Brand Ad", apdu, apdulen);
+	commanddata.AddData(13, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	AdvertRecord::makeApduData("Blue Salt", "AQ Cinema", "Movie Ad", apdu, apdulen);
+	commanddata.AddData(14, apdu, apdulen);
 }
 //--------------------------------------------------------------
 //|
