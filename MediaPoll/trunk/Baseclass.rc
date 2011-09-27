@@ -101,6 +101,7 @@ IDB_CPPNG11             PNG                     "res\\Couponbtn\\11.png"
 IDB_CPPNG12             PNG                     "res\\Couponbtn\\12.png"
 IDB_COMPLET             PNG                     "res\\CompletImg\\1.png"
 IDB_BTNMASK_1           PNG                     "res\\BtnMask\\1.png"
+IDB_DLGMASK_1           PNG                     "res\\DlgMask\\1.png"
 
 /////////////////////////////////////////////////////////////////////////////
 //

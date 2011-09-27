@@ -6,6 +6,9 @@
 #define IDD_MAINDLG                     129
 #define IDD_COUPONPOP                   130
 #define IDD_COMPLETDLG                  131
+#define IDR_GIF10                       210
+#define IDR_GIF11                       211
+#define IDR_GIF12                       212
 #define IDB_SUNSET                      213
 #define IDB_JPG1                        222
 #define IDB_CPPNG01                     223
@@ -23,7 +26,6 @@
 #define IDB_CPPNGX                      236
 #define IDB_COMPLET                     248
 #define IDB_BTNMASK_1                   249
-
 #define IDR_GIF01                       261
 #define IDR_GIF02                       262
 #define IDR_GIF03                       263
@@ -33,15 +35,14 @@
 #define IDR_GIF07                       267
 #define IDR_GIF08                       268
 #define IDR_GIF09                       269
-#define IDR_GIF10                       210
-#define IDR_GIF11                       211
-#define IDR_GIF12                       212
+#define IDB_PNG1                        269
+#define IDB_DLGMASK_1                   269
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        269
+#define _APS_NEXT_RESOURCE_VALUE        270
 #define _APS_NEXT_COMMAND_VALUE         32775
 #define _APS_NEXT_CONTROL_VALUE         1000
 #define _APS_NEXT_SYMED_VALUE           101

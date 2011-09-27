@@ -7,6 +7,8 @@
 
 class CCompletPopDlg : public CDialogImpl<CCompletPopDlg>, public CMessageFilter
 {
+	//Rgn
+	CRgnHandle m_hRgn;
 public:
 	enum { IDD = IDD_COMPLETDLG };
 

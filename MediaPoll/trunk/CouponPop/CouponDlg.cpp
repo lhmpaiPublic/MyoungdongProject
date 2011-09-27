@@ -157,19 +157,19 @@ void CCouponDlg::buttonAnimation()
 		yMove+=18;
 		BOOL anistop;
 		anistop = couponbtn1.MoveAnimation(yMove)&0x01;
-		couponbtn4.MoveAnimation(yMove);
-		couponbtn7.MoveAnimation(yMove);
-		couponbtn10.MoveAnimation(yMove);
+		anistop = couponbtn4.MoveAnimation(yMove)&0x01;
+		anistop = couponbtn7.MoveAnimation(yMove)&0x01;
+		anistop = couponbtn10.MoveAnimation(yMove)&0x01;
 
-		couponbtn2.MoveAnimation(yMove);
-		couponbtn5.MoveAnimation(yMove);
-		couponbtn8.MoveAnimation(yMove);
-		couponbtn11.MoveAnimation(yMove);
+		anistop = couponbtn2.MoveAnimation(yMove)&0x01;
+		anistop = couponbtn5.MoveAnimation(yMove)&0x01;
+		anistop = couponbtn8.MoveAnimation(yMove)&0x01;
+		anistop = couponbtn11.MoveAnimation(yMove)&0x01;
 
-		couponbtn3.MoveAnimation(yMove);
-		couponbtn6.MoveAnimation(yMove);
-		couponbtn9.MoveAnimation(yMove);
-		couponbtn12.MoveAnimation(yMove);
+		anistop = couponbtn3.MoveAnimation(yMove)&0x01;
+		anistop = couponbtn6.MoveAnimation(yMove)&0x01;
+		anistop = couponbtn9.MoveAnimation(yMove)&0x01;
+		anistop = couponbtn12.MoveAnimation(yMove)&0x01;
 		
 		if(anistop)
 		{

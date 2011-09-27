@@ -902,6 +902,10 @@
 				</File>
 			</Filter>
 		</Filter>
+		<File
+			RelativePath=".\res\DlgMask\1.png"
+			>
+		</File>
 	</Files>
 	<Globals>
 	</Globals>

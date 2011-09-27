@@ -21,6 +21,9 @@ LRESULT CCompletPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*
 	m_image.Create(m_hWnd, CRect(0, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COMPLET);
 	m_image.initSuperStatic(bitx);
 
+	_GARgn::ImageLoadRgn(_Module.GetResourceInstance(),IDB_DLGMASK_1 ,"PNG",m_hRgn);
+	SetWindowRgn(m_hRgn, true);
+
 	int XCenter=(1080/2)-imghalfX;
 	int YCenter=(826+(530/2))-imghalfY;
 	SetWindowPos(NULL, CRect(XCenter, YCenter, XCenter+bitmapx.bmWidth, YCenter+bitmapx.bmHeight), 0);
@@ -28,14 +31,18 @@ LRESULT CCompletPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*
 	//사운드
 	GASound::SoundPlay(_T("TaDa.WAV"));
 	//투명도 설정
-	SetWindowLong( GWL_EXSTYLE, GetWindowLong( GWL_EXSTYLE) | WS_EX_LAYERED);
-	SetLayeredWindowAttributes(m_hWnd,RGB(255,0,0), 255, LWA_ALPHA|LWA_COLORKEY);
+	//SetWindowLong( GWL_EXSTYLE, GetWindowLong( GWL_EXSTYLE) | WS_EX_LAYERED);
+	//SetLayeredWindowAttributes(m_hWnd,RGB(255,0,0), 255, LWA_ALPHA|LWA_COLORKEY);
 	//종료 타이머
 	SetTimer(0,3000,NULL);
 	return TRUE;
 }
 LRESULT CCompletPopDlg::OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 {
+	if(m_hRgn)
+	{
+		m_hRgn.DeleteObject();
+	}
 	m_Timer.StopTimer();
 	m_image.DestroyWindow();
 	EndDialog(wID);

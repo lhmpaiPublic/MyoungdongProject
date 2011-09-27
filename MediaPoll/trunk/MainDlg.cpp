@@ -77,7 +77,8 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 // 	CBitmap bit = pBitmap.GetWinBitmap();
 	CloseBut.Create(m_hWnd, CRect(1080-90, 20, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDOK);
 	//이미지(비트맵) 인자로 넘긴다
-	CloseBut.initSuperButton(IDB_CPPNGX);
+	//CloseBut.initSuperButton(IDB_CPPNGX);
+	CloseBut.initRgnSuperButton(IDB_CPPNGX, IDB_BTNMASK_1);
 
 	//동영상 바꾸기 타이머
 	m_Timer.SetTimerOwner(this); 
