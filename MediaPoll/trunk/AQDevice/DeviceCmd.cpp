@@ -631,6 +631,7 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 			{
 				if(PollingStart(TRUE, CAQCmdFormat::Reader_None, CAQCmdFormat::P2P_None,	CAQCmdFormat::Card_Hostcard))
 				{
+					PostMessage(hWnd, WM_NFCAQDEVICEMESSAGE, AQDCMSG_COMPLET, NULL);
 					SettingType=NfcEventCardType;
 				}
 				else
