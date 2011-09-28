@@ -15,6 +15,9 @@
 //=======================================================//
 class CTraceWinDebug : public IOutput
 {
+	static HINSTANCE instance;
+	static TCHAR  clipString[MAX_PATH];
+	static BOOL bListClick;
 	typedef deque<CString, allocator<CString> > CHARDEQUE;
 	typedef queue<CString,CHARDEQUE> CHARQUEUE;
 	CHARQUEUE qData;

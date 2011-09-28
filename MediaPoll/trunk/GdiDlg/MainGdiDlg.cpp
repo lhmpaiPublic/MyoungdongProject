@@ -231,7 +231,6 @@ BOOL CMainGdiDlg::MediaPlayTimer(UINT_PTR nIDEvent)
 			}
 			else if(state==WMPLib::wmppsPlaying)
 			{
-				//debug->Write(_T("playing"));
 				if(bCouponClick==FALSE)
 				{
 					NFCCommandNum = filenum+ADVERT_COMMANDNUM1;

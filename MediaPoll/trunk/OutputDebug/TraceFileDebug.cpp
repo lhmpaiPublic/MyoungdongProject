@@ -3,6 +3,7 @@
 #include "TraceFileDebug.h"
 
 #define  DEBUGFILE_MAXLEN 100
+#define  DEBUGTHREAD_LOOPTIME 200
 //--------------------------------------------------------------
 //|
 //|»ý¼ºÀÚ
@@ -84,12 +85,8 @@ void CTraceFileDebug::OutputThread()
 //---------------------------------------------------------------
 void CTraceFileDebug::OutputString()
 {
-	while(OutputEvent.WaitForEvent())
+	if(OutputEvent.WaitForEvent())
 	{
-		if(bClose)
-		{
-			break;
-		}
 		if(_filestream.is_open())
 		{
 			while (!qData.empty())
@@ -100,7 +97,6 @@ void CTraceFileDebug::OutputString()
 			}
 		}
 	}
-	CloseFileDebugEvent.SetEvent();
 }
 //--------------------------------------------------------------
 //|
@@ -110,8 +106,18 @@ void CTraceFileDebug::OutputString()
 DWORD WINAPI CTraceFileDebug::OutputProcess(LPVOID lpArg)
 {
 	CTraceFileDebug *debug = (CTraceFileDebug *)lpArg;
-	if(debug)
-		debug->OutputString();
+	while (debug->Outputthread.IsRunning() && debug->Outputthread.WaitForThread(DEBUGTHREAD_LOOPTIME)==FALSE)
+	{
+		if(debug->bClose)
+		{
+			break;
+		}
+		if(debug)
+		{
+			debug->OutputString();
+		}
+	}
+	debug->CloseFileDebugEvent.SetEvent();
 	return 0;
 }
 //--------------------------------------------------------------

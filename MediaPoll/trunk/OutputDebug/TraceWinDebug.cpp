@@ -4,13 +4,108 @@
 #include <strsafe.h>
 
 #define  DEBUGWINDOW_MAXLEN 76
+#define  ID_MENUCOPY 301
+#define  LIST_1 333
+#define  DEBUGTHREAD_LOOPTIME 200
 //--------------------------------------------------------------
 //|
 //|Window CALLBACK Func
 //|
 //---------------------------------------------------------------
+HINSTANCE CTraceWinDebug::instance=NULL;
+TCHAR CTraceWinDebug::clipString[MAX_PATH]={0,};
+BOOL CTraceWinDebug::bListClick=FALSE;
 LRESULT CALLBACK CTraceWinDebug::WndProc(HWND hWnd, DWORD uMsg, WPARAM wParam, LPARAM lparam)
 {
+	HDC         hdc ; 
+	PAINTSTRUCT ps ; 
+	POINT point; 
+	int wmId, wmEvent;
+	static int iSelectList1;
+	switch (uMsg) 
+	{ 
+	case WM_CREATE : 
+		return 0 ; 
+	case WM_PAINT : 
+		hdc = BeginPaint (hWnd, &ps) ; 
+		EndPaint (hWnd, &ps) ; 
+		return 0 ; 
+	case WM_RBUTTONDOWN: 
+		{
+			//마우스 좌표를 얻는다. 
+			point.x= LOWORD(lparam); 
+			point.y= HIWORD(lparam); 
+			//좌표를 클라이언트 좌표로 전환 
+			ClientToScreen(hWnd,&point); 
+		}
+		break; 
+	case WM_CONTEXTMENU: 
+		{
+			//현재 마우스 위치를 알고 
+			GetCursorPos(&point); 
+			//Floating 메뉴 출력 
+			CMenu menuPopup;
+			menuPopup.CreatePopupMenu();
+			menuPopup.AppendMenu(MF_STRING, ID_MENUCOPY, _T("복사"));
+			menuPopup.AppendMenu(MF_SEPARATOR);
+			menuPopup.TrackPopupMenu(TPM_LEFTALIGN | TPM_TOPALIGN | TPM_LEFTBUTTON, point.x, point.y, hWnd);
+		}
+		return 0; 
+	case WM_COMMAND: 
+		{
+			wmId = LOWORD(wParam);
+			wmEvent = HIWORD(wParam);
+			switch (wmId)
+			{
+			case ID_MENUCOPY:
+				{
+					HGLOBAL hmem;
+					TCHAR* ptr;
+					int datalen = _tcslen(clipString);
+					if(datalen>0)
+					{
+						hmem=GlobalAlloc(GHND, _tcslen(clipString)+1);
+						ptr=(TCHAR*)GlobalLock(hmem);
+						memcpy(ptr, clipString, _tcslen(clipString)+1);
+						GlobalUnlock(hmem);
+						if(OpenClipboard(hWnd))
+						{
+							EmptyClipboard();
+							SetClipboardData(CF_TEXT, hmem);
+							CloseClipboard();
+						}else
+						{
+							GlobalFree(hmem);
+						}
+					}
+				}
+				break;
+			case LIST_1:
+				{
+					bListClick=TRUE;
+					switch (wmEvent)
+					{
+					case LBN_SELCHANGE:
+						{
+							iSelectList1=SendMessage(GetDlgItem(hWnd, LIST_1),LB_GETCURSEL,0,0);
+							memset(clipString, NULL, MAX_PATH);
+							SendMessage(GetDlgItem(hWnd, LIST_1), LB_GETTEXT, iSelectList1,(LPARAM) clipString);
+						}
+						break;
+					case LBN_DBLCLK:
+						{
+							bListClick=FALSE;
+						}break;
+					}
+				}break;
+			}
+		}
+		break; 
+	case WM_DESTROY : 
+		//PostQuitMessage (0) ; 
+		return 0 ; 
+
+	} 
 	return DefWindowProc(hWnd, uMsg, wParam, lparam);
 }
 //--------------------------------------------------------------
@@ -20,6 +115,8 @@ LRESULT CALLBACK CTraceWinDebug::WndProc(HWND hWnd, DWORD uMsg, WPARAM wParam, L
 //---------------------------------------------------------------
 CTraceWinDebug::CTraceWinDebug(TCHAR* name, DWORD width, DWORD height)
 {
+	// 스래드 생성
+	OutputThread();
 	bClose=FALSE;
 	_width = width;
 	hwinicon = AtlLoadIconImage(IDR_MAINFRAME);
@@ -29,7 +126,7 @@ CTraceWinDebug::CTraceWinDebug(TCHAR* name, DWORD width, DWORD height)
 	//윈도우 생성
 	// 인스턴스를 얻는 방법에 대해서 설명한다.
 	//============================================
-	HINSTANCE instance = GetModuleHandle( NULL );
+	instance = GetModuleHandle( NULL );
 	WNDCLASS wc;
 	// 윈도우 클래스 작성.
 	wc.style   = CS_HREDRAW | CS_VREDRAW;
@@ -64,7 +161,7 @@ CTraceWinDebug::CTraceWinDebug(TCHAR* name, DWORD width, DWORD height)
 	//============================================
 	// 리스트박스를 생성한다
 	//=============================================
-	_listbox = CreateWindow( _T("LISTBOX"), _T(""), WS_CHILD | WS_VSCROLL, 0, 0, rc.right, rc.bottom, _window, NULL, instance, NULL );
+	_listbox = CreateWindow(_T("LISTBOX"), _T(""), WS_CHILD | WS_VSCROLL | LBS_NOTIFY, 0, 0, rc.right, rc.bottom, _window, (HMENU)LIST_1, instance, NULL );
 	if(_listbox == NULL)
 	{
 		MessageBox(NULL, _T("cannot create LISTBOX for TraceWindow"), _T("Alert"), MB_OK);
@@ -75,8 +172,6 @@ CTraceWinDebug::CTraceWinDebug(TCHAR* name, DWORD width, DWORD height)
 	//ShowWindow( _window, SW_SHOW );
 	// 리스트박스를 화면에 보이게한다.
 	ShowWindow( _listbox, SW_SHOW );
-	// 스래드 생성
-	OutputThread();
 }
 //--------------------------------------------------------------
 //|
@@ -85,15 +180,15 @@ CTraceWinDebug::CTraceWinDebug(TCHAR* name, DWORD width, DWORD height)
 //---------------------------------------------------------------
 CTraceWinDebug::~CTraceWinDebug()
 {
-	while(qData.empty()==false)
-		qData.pop();
-	if(OutputEvent.IsOpen())
-	{
-		bClose=TRUE;
-		OutputEvent.SetEvent();
-		Sleep(1);
-	}
-	Outputthread.WaitForThread();
+// 	while(qData.empty()==false)
+// 		qData.pop();
+// 	if(OutputEvent.IsOpen())
+// 	{
+// 		OutputEvent.SetEvent();
+// 		Sleep(1);
+// 	}
+	Outputthread.Release();
+	//Outputthread.WaitForThread();
 	if(hwinicon)  DestroyIcon(hwinicon);
 	hwinicon=NULL;
 	if(_listbox) DestroyWindow(_listbox);
@@ -106,17 +201,18 @@ CTraceWinDebug::~CTraceWinDebug()
 //---------------------------------------------------------------
 void CTraceWinDebug::Release()
 {
-	while(qData.empty()==false)
-		qData.pop();
-	if(OutputEvent.IsOpen())
-	{
-		bClose=TRUE;
-		CloseWinDebugEvent.Create();
-		OutputEvent.SetEvent();
-		CloseWinDebugEvent.WaitForEvent();
-	}
+// 	while(qData.empty()==false)
+// 		qData.pop();
+// 	if(OutputEvent.IsOpen())
+// 	{
+// 		bClose=TRUE;
+// 		CloseWinDebugEvent.Create();
+// 		OutputEvent.SetEvent();
+// 		CloseWinDebugEvent.WaitForEvent();
+// 	}
+	Outputthread.Release();
 	if(hwinicon)  DestroyIcon(hwinicon);
-	hwinicon=NULL;
+		hwinicon=NULL;
 	if(_listbox) DestroyWindow(_listbox);
 	_listbox=NULL;
 	// 	if(_window) DestroyWindow(_window);
@@ -141,42 +237,32 @@ void CTraceWinDebug::OutputThread()
 //---------------------------------------------------------------
 void CTraceWinDebug::OutputString()
 {
-	while(OutputEvent.WaitForEvent())
+	if(OutputEvent.WaitForEvent())
 	{
-		if(bClose)
-		{
-			break;
-		}
 		if(_window&&_listbox)
 		{
 			while (!qData.empty())
 			{
 				DWORD dwresult;
-				BOOL b=FALSE;
 				TCHAR* pdt = qData.front().GetBuffer(0);
 				// 리스트 박스에 문자열을 추가한다.
 				if(SUCCEEDED(SendMessageTimeout( _listbox, LB_ADDSTRING, 0, (LPARAM) pdt,SMTO_ABORTIFHUNG,500,&dwresult)))
 				{
-					qData.pop();
 					// 리스트 박스의 컨텐츠 개수를 구한다.
 					if(SUCCEEDED(SendMessageTimeout( _listbox, LB_GETCOUNT, 0, 0L ,SMTO_ABORTIFHUNG,500,&dwresult)))
 					{
 						DWORD n = dwresult-1;
 						// 리스트 박스의 컨텐츠 개수만큼 커서를 아래로 이동시킨다.
-						if(SUCCEEDED(SendMessageTimeout( _listbox, LB_SETCURSEL, (WPARAM)n, 0L,SMTO_ABORTIFHUNG,500,&dwresult )))
+						if(bListClick==FALSE)
 						{
-							b=TRUE;
+							SendMessageTimeout( _listbox, LB_SETCURSEL, (WPARAM)n, 0L,SMTO_ABORTIFHUNG,500,&dwresult );
 						}
 					}
 				}
-				if(b==FALSE)
-					break;
+				qData.pop();
 			}
 		}
-		else
-			break;
 	}
-	CloseWinDebugEvent.SetEvent();
 }
 //--------------------------------------------------------------
 //|
@@ -186,8 +272,13 @@ void CTraceWinDebug::OutputString()
 DWORD WINAPI CTraceWinDebug::OutputProcess(LPVOID lpArg)
 {
 	CTraceWinDebug *debug = (CTraceWinDebug *)lpArg;
-	if(debug)
-		debug->OutputString();
+	while (debug->Outputthread.IsRunning() && debug->Outputthread.WaitForThread(DEBUGTHREAD_LOOPTIME)==FALSE)
+	{
+		if(debug)
+		{
+			debug->OutputString();
+		}
+	}
 	return 0;
 }
 //--------------------------------------------------------------

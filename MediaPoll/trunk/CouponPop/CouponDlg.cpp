@@ -199,7 +199,7 @@ void CCouponDlg::buttonAnimation()
 DWORD WINAPI CCouponDlg::ThreadProcess(LPVOID lpArg)
 {
 	CCouponDlg *CouponDlg = (CCouponDlg *)lpArg;
-	while (CouponDlg->NfcThread.m_hThread  && CouponDlg->NfcThread.WaitForThread(COUPONDLGTHREAD_LOOPTIME)==FALSE)
+	while (CouponDlg->NfcThread.IsRunning()  && CouponDlg->NfcThread.WaitForThread(COUPONDLGTHREAD_LOOPTIME)==FALSE)
 	{
 		CouponDlg->buttonAnimation();
 	}
