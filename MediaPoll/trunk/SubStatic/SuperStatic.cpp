@@ -148,7 +148,98 @@ void CSuperStatic::initSuperStatic(CBitmapHandle bit, BOOL bOwnerDraw)
 			ModifyStyle (0x0FL, SS_OWNERDRAW , SWP_FRAMECHANGED);
 		}
 	}
-	//CBitmapHandle bit = (HBITMAP)CopyImage((HANDLE)bit, IMAGE_BITMAP, 0,0, LR_COPYRETURNORG);
+	//CBitmapHandle h32BitBmp = (HBITMAP)CopyImage((HANDLE)bit, IMAGE_BITMAP, 0,0, LR_COPYRETURNORG);
+	//staticimage.push_back(h32BitBmp);
+}
+//--------------------------------------------------------------
+//|
+//|초기화 함수
+//|
+//---------------------------------------------------------------
+void CSuperStatic::initRgnSuperStatic(UINT ImageId, UINT MaskId, BOOL bOwnerDraw)
+{
+	fontinfo.lfHeight   = 12;
+	fontinfo.lfWeight   = 0;
+	fontinfo.lfEscapement  = 0;
+	fontinfo.lfOrientation  = 0;
+	fontinfo.lfWeight   = FW_BOLD;
+	fontinfo.lfItalic   = FALSE;
+	fontinfo.lfUnderline  = FALSE;
+	fontinfo.lfStrikeOut  = FALSE;
+	fontinfo.lfCharSet   = DEFAULT_CHARSET;
+	fontinfo.lfClipPrecision = CLIP_CHARACTER_PRECIS;
+	fontinfo.lfQuality   = DEFAULT_QUALITY;
+	fontinfo.lfPitchAndFamily = DEFAULT_PITCH | FF_DONTCARE;
+	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("굴림체"));
+	fontcolor=0;
+
+	//Rgn
+	CRgnHandle hRgn;
+	_GARgn::ImageLoadRgn(_Module.GetResourceInstance(),MaskId ,"PNG",hRgn);
+	SetWindowRgn(hRgn, true);
+	CGdiPlusBitmapResource pBitmap;
+	pBitmap.Load(ImageId,"PNG");
+	CBitmap bit = pBitmap.GetWinBitmap();
+	if(bit && RgnDivideHbitmap(HBITMAP(bit)))
+	{
+		SIZE bmSize;
+		staticimage[0].GetSize(bmSize);
+		SetWindowPos(NULL, 0,0, bmSize.cx,bmSize.cy,SWP_NOMOVE|SWP_NOOWNERZORDER);
+		if(bOwnerDraw)
+		{
+			ModifyStyle (0x0FL, SS_OWNERDRAW , SWP_FRAMECHANGED);
+		}
+	}
+}
+//--------------------------------------------------------------
+//|
+//|이미지 추가 함수
+//|
+//---------------------------------------------------------------
+void CSuperStatic::AddImagedata(CBitmapHandle bit)
+{
+	if(DivideHbitmap(bit))
+	{
+	}
+	//CBitmapHandle h32BitBmp = (HBITMAP)CopyImage((HANDLE)bit, IMAGE_BITMAP, 0,0, LR_COPYRETURNORG);
+	//staticimage.push_back(h32BitBmp);
+}
+//--------------------------------------------------------------
+//|
+//|이미지 추가 함수
+//|
+//---------------------------------------------------------------
+void CSuperStatic::AddImagedata(UINT ImageId)
+{
+	CGdiPlusBitmapResource pBitmap;
+	pBitmap.Load(ImageId,"PNG");
+	CBitmap bit = pBitmap.GetWinBitmap();
+	if(DivideHbitmap(HBITMAP(bit)))
+	{
+	}
+	//CBitmapHandle h32BitBmp = (HBITMAP)CopyImage((HANDLE)bit, IMAGE_BITMAP, 0,0, LR_COPYRETURNORG);
+	//staticimage.push_back(h32BitBmp);
+}
+//--------------------------------------------------------------
+//|
+//|rgn + 이미지 추가 함수
+//|
+//---------------------------------------------------------------
+void CSuperStatic::AddImagedataRgn(UINT ImageId, UINT MaskId)
+{
+	//Rgn
+	CRgnHandle hRgn;
+	_GARgn::ImageLoadRgn(_Module.GetResourceInstance(),MaskId ,"PNG",hRgn);
+	SetWindowRgn(hRgn, true);
+
+	CGdiPlusBitmapResource pBitmap;
+	pBitmap.Load(ImageId,"PNG");
+	CBitmap bit = pBitmap.GetWinBitmap();
+	if(RgnDivideHbitmap(HBITMAP(bit)))
+	{
+	}
+	//CBitmapHandle h32BitBmp = (HBITMAP)CopyImage((HANDLE)bit, IMAGE_BITMAP, 0,0, LR_COPYRETURNORG);
+	//staticimage.push_back(h32BitBmp);
 }
 //--------------------------------------------------------------
 //|
@@ -376,6 +467,60 @@ BOOL CSuperStatic::DivideHbitmap(CBitmapHandle hbit)
 				bmpInfo32.bmWidthBytes += (4 - (bmpInfo32.bmWidthBytes % 4));
 			CBitmapHandle hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
 			::StretchBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight,hBmpDC, 0, 0, width,Height, SRCCOPY);
+			::SelectObject(hMemDC, hOldBmp);
+			staticimage.push_back(h32BitBmp);
+		}
+		::SelectObject(hBmpDC, hOldBmp2);
+		::DeleteDC(hBmpDC);
+		::DeleteDC(hMemDC);
+		::DeleteDC(hdc);
+		return TRUE;
+	}
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CSuperStatic::RgnDivideHbitmap(CBitmapHandle hbit)
+{
+	SIZE bmSize;
+	if(hbit.GetSize(bmSize))
+	{
+		LONG width=bmSize.cx;
+		LONG Height=bmSize.cy;
+		BITMAPINFOHEADER Header32Bit;
+		::memset(&Header32Bit, 0, sizeof(Header32Bit));
+		Header32Bit.biSize   = sizeof(BITMAPINFOHEADER);
+		Header32Bit.biWidth   = width;
+		Header32Bit.biHeight  = Height;
+		Header32Bit.biPlanes  = 1;
+		Header32Bit.biBitCount  = 32;
+		Header32Bit.biCompression = BI_RGB;
+
+		HDC hdc = GetDC();
+		HDC hMemDC = ::CreateCompatibleDC(hdc);
+		HDC hBmpDC = ::CreateCompatibleDC(hMemDC);
+		CBitmapHandle hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hbit);
+
+		HRGN hRgn = CreateRectRgn(0, 0, 0, 0);
+		GetWindowRgn(hRgn);
+
+		void *pBmpBits = NULL;
+		CBitmapHandle h32BitBmp;
+		if(h32BitBmp.CreateDIBSection(hMemDC,(BITMAPINFO*)&Header32Bit,DIB_RGB_COLORS,&pBmpBits,NULL,0))
+		{
+			BITMAP bmpInfo32;
+			::GetObject(h32BitBmp, sizeof(bmpInfo32), &bmpInfo32);
+			if(bmpInfo32.bmWidthBytes % 4 > 0)
+				bmpInfo32.bmWidthBytes += (4 - (bmpInfo32.bmWidthBytes % 4));
+			CBitmapHandle hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
+
+			//최종 버튼 이미지 만들기
+			::SelectClipRgn(hMemDC, hRgn);
+			::StretchBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight,hBmpDC, 0, 0, width,Height, SRCCOPY);
+			::SelectClipRgn(hMemDC, NULL);
 			::SelectObject(hMemDC, hOldBmp);
 			staticimage.push_back(h32BitBmp);
 		}

@@ -40,6 +40,11 @@ public:
 	CSuperButton couponbtn10;
 	CSuperButton couponbtn11;
 	CSuperButton couponbtn12;
+
+	vector<CSuperButton*> move1;
+	vector<CSuperButton*> move2;
+	vector<CSuperButton*> move3;
+	int moveindex;
 	//======================================================//
 	//			
 	//======================================================//

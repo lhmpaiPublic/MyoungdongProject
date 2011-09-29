@@ -42,6 +42,8 @@ public:
 	void initSuperStatic(UINT ImageId, LPCWSTR type, BOOL bOwnerDraw=TRUE);
 #endif //WINCE
 	void initSuperStatic(CBitmapHandle bit, BOOL bOwnerDraw=TRUE);
+	//Rgn  초기화 함수
+	void initRgnSuperStatic(UINT ImageId, UINT MaskId, BOOL bOwnerDraw=TRUE);
 	//Owner Draw 호출 함수
 	void DrawItem(LPDRAWITEMSTRUCT lpdis);
 	//버튼 그리기;
@@ -60,6 +62,14 @@ public:
 	void StaticClear();
 	//
 	BOOL DivideHbitmap(CBitmapHandle hbit);
+	//Rgn 
+	BOOL RgnDivideHbitmap(CBitmapHandle hbit);
+	//이미지 추가 함수
+	void AddImagedata(CBitmapHandle bit);
+	//
+	void AddImagedata(UINT ImageId);
+	//Rgn 이미지 추가
+	void AddImagedataRgn(UINT ImageId, UINT MaskId);
 #ifdef WINCE
 	BOOL MakeResource(HMODULE hMod, UINT resId, LPCWSTR type);
 #endif //WINCE

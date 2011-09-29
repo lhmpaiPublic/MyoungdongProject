@@ -7,7 +7,8 @@
 CCouponDlg::CCouponDlg():
 aniFlag(0),
 aniTime(0),
-bDestoryFlag(FALSE)
+bDestoryFlag(FALSE),
+moveindex(0)
 {
 
 }
@@ -77,6 +78,21 @@ LRESULT CCouponDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPar
 	couponbtn12.Create(m_hWnd, CRect(imgX*2, imgY*3, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_12);
 	couponbtn12.initSuperButton(IDB_CPPNG12);
 	//couponbtn12.ShowWindow(SW_HIDE);
+
+	move1.push_back(&couponbtn1);
+	move1.push_back(&couponbtn4);
+	move1.push_back(&couponbtn7);
+	move1.push_back(&couponbtn10);
+
+	move2.push_back(&couponbtn2);
+	move2.push_back(&couponbtn5);
+	move2.push_back(&couponbtn8);
+	move2.push_back(&couponbtn11);
+
+	move3.push_back(&couponbtn3);
+	move3.push_back(&couponbtn6);
+	move3.push_back(&couponbtn9);
+	move3.push_back(&couponbtn12);
 	//투명도 설정
 	//SetWindowLong( GWL_EXSTYLE, GetWindowLong( GWL_EXSTYLE) | WS_EX_LAYERED);
 	SetWindowPos(NULL, CRect(0, 826, imgX*3, 826+(imgY*2)), 0);
@@ -156,20 +172,26 @@ void CCouponDlg::buttonAnimation()
 		static int  yMove = 0;
 		yMove+=18;
 		BOOL anistop;
-		anistop = couponbtn1.MoveAnimation(yMove)&0x01;
-		anistop = couponbtn4.MoveAnimation(yMove)&0x01;
-		anistop = couponbtn7.MoveAnimation(yMove)&0x01;
-		anistop = couponbtn10.MoveAnimation(yMove)&0x01;
-
-		anistop = couponbtn2.MoveAnimation(yMove)&0x01;
-		anistop = couponbtn5.MoveAnimation(yMove)&0x01;
-		anistop = couponbtn8.MoveAnimation(yMove)&0x01;
-		anistop = couponbtn11.MoveAnimation(yMove)&0x01;
-
-		anistop = couponbtn3.MoveAnimation(yMove)&0x01;
-		anistop = couponbtn6.MoveAnimation(yMove)&0x01;
-		anistop = couponbtn9.MoveAnimation(yMove)&0x01;
-		anistop = couponbtn12.MoveAnimation(yMove)&0x01;
+// 		anistop = couponbtn1.MoveAnimation(yMove)&0x01;
+// 		anistop = couponbtn4.MoveAnimation(yMove)&0x01;
+// 		anistop = couponbtn7.MoveAnimation(yMove)&0x01;
+// 		anistop = couponbtn10.MoveAnimation(yMove)&0x01;
+// 
+// 		anistop = couponbtn2.MoveAnimation(yMove)&0x01;
+// 		anistop = couponbtn5.MoveAnimation(yMove)&0x01;
+// 		anistop = couponbtn8.MoveAnimation(yMove)&0x01;
+// 		anistop = couponbtn11.MoveAnimation(yMove)&0x01;
+// 
+// 		anistop = couponbtn3.MoveAnimation(yMove)&0x01;
+// 		anistop = couponbtn6.MoveAnimation(yMove)&0x01;
+// 		anistop = couponbtn9.MoveAnimation(yMove)&0x01;
+// 		anistop = couponbtn12.MoveAnimation(yMove)&0x01;
+		for(int i = 0; i < 4; i++)
+		{
+			anistop =  move1[(i+moveindex)%4]->MoveAnimation(yMove)&0x01;
+			anistop =  move2[(i+moveindex)%4]->MoveAnimation(yMove)&0x01;
+			anistop =  move3[(i+moveindex)%4]->MoveAnimation(yMove)&0x01;
+		}
 		
 		if(anistop)
 		{
@@ -186,6 +208,7 @@ void CCouponDlg::buttonAnimation()
 			couponbtn10.SetChangePos();
 			couponbtn11.SetChangePos();
 			couponbtn12.SetChangePos();
+			++moveindex%=4;
 		}
 
 	}
