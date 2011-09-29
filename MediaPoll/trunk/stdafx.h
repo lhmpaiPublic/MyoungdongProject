@@ -63,6 +63,10 @@ using namespace std;
 #include "SubButton/SubButton.h"
 //static sub 베이스 클래스
 #include "SubStatic/SubStatic.h"
+//combo sub 베이스 클래스
+#include "SubCombo/SubCombo.h"
+//combo sub 베이스 클래스
+#include "SubEdit/SubEdit.h"
 //인터페이스 선언 클래스
 #include "interface/interface.h"
 //로고 디버그 & 텍스트 출력

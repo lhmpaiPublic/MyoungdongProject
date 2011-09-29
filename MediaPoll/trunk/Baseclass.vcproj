@@ -249,6 +249,10 @@
 				RelativePath=".\Baseclass.rc"
 				>
 			</File>
+			<File
+				RelativePath=".\res\cursor\hand.cur"
+				>
+			</File>
 			<Filter
 				Name="ImageFile"
 				>
@@ -414,6 +418,10 @@
 				</File>
 				<File
 					RelativePath=".\BaseClass\Thread.h"
+					>
+				</File>
+				<File
+					RelativePath=".\BaseClass\WindowSubclassImpl.h"
 					>
 				</File>
 			</Filter>
@@ -906,6 +914,62 @@
 				</File>
 				<File
 					RelativePath=".\Storage\AtlmapStorageBitmap.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
+		<Filter
+			Name="SubCombo"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\SubCombo\SubCombo.h"
+					>
+				</File>
+				<File
+					RelativePath=".\SubCombo\SuperCombo.h"
+					>
+				</File>
+				<File
+					RelativePath=".\SubCombo\SuperComboId.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\SubCombo\SuperCombo.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
+		<Filter
+			Name="SubEdit"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\SubEdit\SubEdit.h"
+					>
+				</File>
+				<File
+					RelativePath=".\SubEdit\SuperEdit.h"
+					>
+				</File>
+				<File
+					RelativePath=".\SubEdit\SuperEditId.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\SubEdit\SuperEdit.cpp"
 					>
 				</File>
 			</Filter>
