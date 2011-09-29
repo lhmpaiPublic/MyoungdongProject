@@ -70,7 +70,7 @@ void CSuperButton::initSuperButton(UINT ImageId, BOOL bOwnerDraw)
 	CGdiPlusBitmapResource pBitmap;
 	pBitmap.Load(ImageId,"PNG");
 	CBitmap bit = pBitmap.GetWinBitmap();
-	if(DivideHbitmap(bit))
+	if(DivideHbitmap(HBITMAP(bit)))
 	{
 		bNeedImage=TRUE;
 		SIZE bmSize;
@@ -128,7 +128,7 @@ void CSuperButton::initSuperButton(UINT ImageId, LPCWSTR type, BOOL bOwnerDraw)
 //|초기화 함수
 //|
 //---------------------------------------------------------------
-void CSuperButton::initSuperButton(CBitmap bit, BOOL bOwnerDraw)
+void CSuperButton::initSuperButton(CBitmapHandle bit, BOOL bOwnerDraw)
 {
 	fontinfo.lfHeight   = 12;
 	fontinfo.lfWeight   = 0;
@@ -193,7 +193,7 @@ void CSuperButton::initRgnSuperButton(UINT ImageId, UINT MaskId, BOOL bOwnerDraw
 	CGdiPlusBitmapResource pBitmap;
 	pBitmap.Load(ImageId,"PNG");
 	CBitmap bit = pBitmap.GetWinBitmap();
-	if(bit && RgnDivideHbitmap(bit))
+	if(bit && RgnDivideHbitmap(HBITMAP(bit)))
 	{
 		bNeedImage=TRUE;
 		SIZE bmSize;
@@ -227,7 +227,7 @@ void CSuperButton::DrawItem(LPDRAWITEMSTRUCT lpdis)
 		pMemDC -> CreateCompatibleDC(lpdis->hDC);
 		for(int butset = 0; butset<(int)butimage.size(); butset++)
 		{
-			CBitmap pOldBitmap = pMemDC -> SelectBitmap(butimage[butset]);
+			CBitmapHandle pOldBitmap = pMemDC -> SelectBitmap(butimage[butset]);
 			SIZE bmSize;
 			butimage[butset].GetSize(bmSize);
 			DrawWhiteText(pMemDC,bmSize);
@@ -248,7 +248,7 @@ void CSuperButton::MakeButtonImage(CDC * pDC,const CBitmapHandle butimg)
 	HDC hdc = GetDC();
 	pMemDC -> CreateCompatibleDC(pDC->m_hDC);
 
-	CBitmap pOldBitmap;
+	CBitmapHandle pOldBitmap;
 	SIZE bmSize;
 	butimg.GetSize(bmSize);
 	pOldBitmap = pMemDC -> SelectBitmap(butimg);
@@ -294,7 +294,7 @@ void CSuperButton::DrawButton(CDC * pDC, UINT state)
 	pDC->SetBkColor(RGB(255,0,0));
 	CDC * pMemDC = new CDC;
 	pMemDC -> CreateCompatibleDC(pDC->m_hDC);
-	CBitmap pOldBitmap;
+	CBitmapHandle pOldBitmap;
 
 	SIZE bmSize;
 	butimage[mgnum].GetSize(bmSize);
@@ -412,7 +412,7 @@ BOOL CSuperButton::OnEraseBkgnd(CDCHandle dc)
 	dc.SetBkColor(RGB(255,0,0));
 	CDC * pMemDC = new CDC;
 	pMemDC -> CreateCompatibleDC(dc.m_hDC);
-	CBitmap pOldBitmap;
+	CBitmapHandle pOldBitmap;
 
 	SIZE bmSize;
 	butimage[mgnum].GetSize(bmSize);
@@ -466,7 +466,7 @@ void CSuperButton::butClear()
 //|버튼 이미지 저장(이미지만 4단계의 이미지로 분리한다)
 //|
 //---------------------------------------------------------------
-BOOL CSuperButton::RgnDivideHbitmap(CBitmap hbit)
+BOOL CSuperButton::RgnDivideHbitmap(CBitmapHandle hbit)
 {
 	SIZE bmSize;
 	if(hbit.GetSize(bmSize))
@@ -485,7 +485,7 @@ BOOL CSuperButton::RgnDivideHbitmap(CBitmap hbit)
 		HDC hdc = GetDC();
 		HDC hMemDC = ::CreateCompatibleDC(hdc);
 		HDC hBmpDC = ::CreateCompatibleDC(hMemDC);
-		CBitmap hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hbit);
+		CBitmapHandle hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hbit);
 
 		HRGN hRgn = CreateRectRgn(0, 0, 0, 0);
 		GetWindowRgn(hRgn);
@@ -499,7 +499,7 @@ BOOL CSuperButton::RgnDivideHbitmap(CBitmap hbit)
 				::GetObject(h32BitBmp, sizeof(bmpInfo32), &bmpInfo32);
 				if(bmpInfo32.bmWidthBytes % 4 > 0)
 					bmpInfo32.bmWidthBytes += (4 - (bmpInfo32.bmWidthBytes % 4));
-				CBitmap hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
+				CBitmapHandle hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
 
 				//최종 버튼 이미지 만들기
 				::SelectClipRgn(hMemDC, hRgn);
@@ -523,7 +523,7 @@ BOOL CSuperButton::RgnDivideHbitmap(CBitmap hbit)
 //|버튼 이미지 저장(이미지만 4단계의 이미지로 분리한다)
 //|
 //---------------------------------------------------------------
-BOOL CSuperButton::DivideHbitmap(CBitmap hbit)
+BOOL CSuperButton::DivideHbitmap(CBitmapHandle hbit)
 {
 	SIZE bmSize;
 	if(hbit.GetSize(bmSize))
@@ -542,7 +542,7 @@ BOOL CSuperButton::DivideHbitmap(CBitmap hbit)
 		HDC hdc = GetDC();
 		HDC hMemDC = ::CreateCompatibleDC(hdc);
 		HDC hBmpDC = ::CreateCompatibleDC(hMemDC);
-		CBitmap hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hbit);
+		CBitmapHandle hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hbit);
 
 		for(int bt = 0; bt<BUT_MAXNUM; bt++)
 		{
@@ -554,7 +554,7 @@ BOOL CSuperButton::DivideHbitmap(CBitmap hbit)
 				::GetObject(h32BitBmp, sizeof(bmpInfo32), &bmpInfo32);
 				if(bmpInfo32.bmWidthBytes % 4 > 0)
 					bmpInfo32.bmWidthBytes += (4 - (bmpInfo32.bmWidthBytes % 4));
-				CBitmap hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
+				CBitmapHandle hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
 
 				::StretchBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight,hBmpDC, width*bt, 0, width,Height, SRCCOPY);
 				::SelectObject(hMemDC, hOldBmp);
@@ -678,7 +678,7 @@ BOOL CSuperButton::MakeResource(HMODULE hMod, UINT resId, LPCWSTR type)
 				::GetObject(h32BitBmp, sizeof(bmpInfo32), &bmpInfo32);
 				if(bmpInfo32.bmWidthBytes % 4 > 0)
 					bmpInfo32.bmWidthBytes += (4 - (bmpInfo32.bmWidthBytes % 4));
-				CBitmap hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
+				CBitmapHandle hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
 				RECT dstRect;
 				SetRect(&dstRect,0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight);
 				pImage->Draw(hMemDC, &dstRect, NULL); //화면에 바로 그려주는 부분. 속도 개선을 위해 메모리에 그려주고 그것을

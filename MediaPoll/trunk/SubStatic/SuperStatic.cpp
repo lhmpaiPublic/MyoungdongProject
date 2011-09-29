@@ -63,9 +63,10 @@ void CSuperStatic::initSuperStatic(UINT ImageId, BOOL bOwnerDraw)
 	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("굴림체"));
 	fontcolor=0;
 
-	CBitmap bit;
-	bit.LoadOEMBitmap(ImageId);
-	if(DivideHbitmap(bit))
+	CGdiPlusBitmapResource pBitmap;
+	pBitmap.Load(ImageId,"PNG");
+	CBitmap bit = pBitmap.GetWinBitmap();
+	if(DivideHbitmap(HBITMAP(bit)))
 	{
 		SIZE bmSize;
 		staticimage[0].GetSize(bmSize);
@@ -116,7 +117,7 @@ void CSuperStatic::initSuperStatic(UINT ImageId, LPCWSTR type, BOOL bOwnerDraw)
 //|초기화 함수
 //|
 //---------------------------------------------------------------
-void CSuperStatic::initSuperStatic(CBitmap bit, BOOL bOwnerDraw)
+void CSuperStatic::initSuperStatic(CBitmapHandle bit, BOOL bOwnerDraw)
 {
 	fontinfo.lfHeight   = 12;
 	fontinfo.lfWeight   = 0;
@@ -147,6 +148,7 @@ void CSuperStatic::initSuperStatic(CBitmap bit, BOOL bOwnerDraw)
 			ModifyStyle (0x0FL, SS_OWNERDRAW , SWP_FRAMECHANGED);
 		}
 	}
+	//CBitmapHandle bit = (HBITMAP)CopyImage((HANDLE)bit, IMAGE_BITMAP, 0,0, LR_COPYRETURNORG);
 }
 //--------------------------------------------------------------
 //|
@@ -165,7 +167,7 @@ void CSuperStatic::DrawItem(LPDRAWITEMSTRUCT lpdis)
 		pMemDC -> CreateCompatibleDC(lpdis->hDC);
 		for(int staticset = 0; staticset<(int)staticimage.size(); staticset++)
 		{
-			CBitmap pOldBitmap = pMemDC -> SelectBitmap(staticimage[staticset]);
+			CBitmapHandle pOldBitmap = pMemDC -> SelectBitmap(staticimage[staticset]);
 			SIZE bmSize;
 			staticimage[staticset].GetSize(bmSize);
 			DrawWhiteText(pMemDC,bmSize);
@@ -189,7 +191,7 @@ void CSuperStatic::DrawStatic(CDC * pDC, UINT state)
 	pDC->SetBkColor(RGB(255,0,0));
 	CDC * pMemDC = new CDC;
 	pMemDC -> CreateCompatibleDC(pDC->m_hDC);
-	CBitmap pOldBitmap;
+	CBitmapHandle pOldBitmap;
 	SIZE bmSize;
 	staticimage[mgnum].GetSize(bmSize);
 	pOldBitmap = pMemDC -> SelectBitmap(staticimage[mgnum]);
@@ -301,7 +303,7 @@ BOOL CSuperStatic::OnEraseBkgnd(CDCHandle dc)
 		dc.SetBkColor(RGB(255,0,0));
 		CDC * pMemDC = new CDC;
 		pMemDC -> CreateCompatibleDC(dc.m_hDC);
-		CBitmap pOldBitmap;
+		CBitmapHandle pOldBitmap;
 
 		SIZE bmSize;
 		staticimage[mgnum].GetSize(bmSize);
@@ -344,7 +346,7 @@ void CSuperStatic::StaticClear()
 //|
 //|
 //---------------------------------------------------------------
-BOOL CSuperStatic::DivideHbitmap(CBitmap hbit)
+BOOL CSuperStatic::DivideHbitmap(CBitmapHandle hbit)
 {
 	SIZE bmSize;
 	if(hbit.GetSize(bmSize))
@@ -363,7 +365,7 @@ BOOL CSuperStatic::DivideHbitmap(CBitmap hbit)
 		HDC hdc = GetDC();
 		HDC hMemDC = ::CreateCompatibleDC(hdc);
 		HDC hBmpDC = ::CreateCompatibleDC(hMemDC);
-		CBitmap hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hbit);
+		CBitmapHandle hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hbit);
 		void *pBmpBits = NULL;
 		CBitmapHandle h32BitBmp;
 		if(h32BitBmp.CreateDIBSection(hMemDC,(BITMAPINFO*)&Header32Bit,DIB_RGB_COLORS,&pBmpBits,NULL,0))
@@ -372,7 +374,7 @@ BOOL CSuperStatic::DivideHbitmap(CBitmap hbit)
 			::GetObject(h32BitBmp, sizeof(bmpInfo32), &bmpInfo32);
 			if(bmpInfo32.bmWidthBytes % 4 > 0)
 				bmpInfo32.bmWidthBytes += (4 - (bmpInfo32.bmWidthBytes % 4));
-			CBitmap hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
+			CBitmapHandle hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
 			::StretchBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight,hBmpDC, 0, 0, width,Height, SRCCOPY);
 			::SelectObject(hMemDC, hOldBmp);
 			staticimage.push_back(h32BitBmp);
@@ -440,7 +442,7 @@ BOOL CSuperStatic::MakeResource(HMODULE hMod, UINT resId, LPCWSTR type)
 				::GetObject(h32BitBmp, sizeof(bmpInfo32), &bmpInfo32);
 				if(bmpInfo32.bmWidthBytes % 4 > 0)
 					bmpInfo32.bmWidthBytes += (4 - (bmpInfo32.bmWidthBytes % 4));
-				CBitmap hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
+				CBitmapHandle hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
 				RECT dstRect;
 				SetRect(&dstRect,0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight);
 				pImage->Draw(hMemDC, &dstRect, NULL); //화면에 바로 그려주는 부분. 속도 개선을 위해 메모리에 그려주고 그것을

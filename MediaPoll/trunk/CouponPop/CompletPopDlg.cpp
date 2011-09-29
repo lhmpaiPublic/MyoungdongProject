@@ -19,7 +19,7 @@ LRESULT CCompletPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*
 	int imghalfY = bitmapx.bmHeight/2;
 
 	m_image.Create(m_hWnd, CRect(0, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COMPLET);
-	m_image.initSuperStatic(bitx);
+	m_image.initSuperStatic(HBITMAP(bitx));
 
 	_GARgn::ImageLoadRgn(_Module.GetResourceInstance(),IDB_DLGMASK_1 ,"PNG",m_hRgn);
 	SetWindowRgn(m_hRgn, true);

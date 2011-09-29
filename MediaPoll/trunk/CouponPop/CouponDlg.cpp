@@ -35,7 +35,7 @@ LRESULT CCouponDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPar
 	int imgY = bitmap.bmHeight;
 
 	couponbtn1.Create(m_hWnd, CRect(0, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_1);
-	couponbtn1.initSuperButton(bit1);
+	couponbtn1.initSuperButton(HBITMAP(bit1));
 	//couponbtn1.initRgnSuperButton(IDB_CPPNG01, IDB_BTNMASK_1);
 
 	couponbtn2.Create(m_hWnd, CRect(imgX, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_COUPONBUT_2);

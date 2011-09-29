@@ -58,7 +58,7 @@ public:
 #ifdef WINCE
 	void initSuperButton(UINT ImageId, LPCWSTR type, BOOL bOwnerDraw=TRUE);
 #endif //WINCE
-	void initSuperButton(CBitmap bit, BOOL bOwnerDraw=TRUE);
+	void initSuperButton(CBitmapHandle bit, BOOL bOwnerDraw=TRUE);
 	//Rgn 버튼 초기화 함수
 	void initRgnSuperButton(UINT ImageId, UINT MaskId, BOOL bOwnerDraw=TRUE);
 	//Owner Draw 호출 함수
@@ -78,9 +78,9 @@ public:
 	//이미지 삭제
 	void butClear();
 	//
-	BOOL DivideHbitmap(CBitmap hbit);
+	BOOL DivideHbitmap(CBitmapHandle hbit);
 	//
-	BOOL RgnDivideHbitmap(CBitmap hbit);
+	BOOL RgnDivideHbitmap(CBitmapHandle hbit);
 	//
 	void MakeButtonImage(CDC * pDC,const CBitmapHandle butimg);
 	

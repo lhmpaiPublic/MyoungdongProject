@@ -41,7 +41,7 @@ public:
 #ifdef WINCE
 	void initSuperStatic(UINT ImageId, LPCWSTR type, BOOL bOwnerDraw=TRUE);
 #endif //WINCE
-	void initSuperStatic(CBitmap bit, BOOL bOwnerDraw=TRUE);
+	void initSuperStatic(CBitmapHandle bit, BOOL bOwnerDraw=TRUE);
 	//Owner Draw 호출 함수
 	void DrawItem(LPDRAWITEMSTRUCT lpdis);
 	//버튼 그리기;
@@ -59,7 +59,7 @@ public:
 	//이미지 삭제
 	void StaticClear();
 	//
-	BOOL DivideHbitmap(CBitmap hbit);
+	BOOL DivideHbitmap(CBitmapHandle hbit);
 #ifdef WINCE
 	BOOL MakeResource(HMODULE hMod, UINT resId, LPCWSTR type);
 #endif //WINCE

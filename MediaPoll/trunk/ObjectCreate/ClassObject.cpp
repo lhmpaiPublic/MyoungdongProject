@@ -67,7 +67,7 @@ void CClassObject::Release()
 	//|==================================================
 	if(debug)
 	{
-		debug->Release();
+		//debug->Release();
 #ifdef _DEBUG
 		delete ((CTraceWinDebug*)debug);	debug=NULL;
 #else

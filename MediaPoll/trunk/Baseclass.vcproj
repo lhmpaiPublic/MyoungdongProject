@@ -385,6 +385,14 @@
 					>
 				</File>
 			</Filter>
+			<Filter
+				Name="DlgMask"
+				>
+				<File
+					RelativePath=".\res\DlgMask\1.png"
+					>
+				</File>
+			</Filter>
 		</Filter>
 		<Filter
 			Name="BaseClass"
@@ -902,10 +910,6 @@
 				</File>
 			</Filter>
 		</Filter>
-		<File
-			RelativePath=".\res\DlgMask\1.png"
-			>
-		</File>
 	</Files>
 	<Globals>
 	</Globals>
