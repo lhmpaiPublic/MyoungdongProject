@@ -13,7 +13,7 @@
 //|
 //---------------------------------------------------------------
 HINSTANCE CTraceWinDebug::instance=NULL;
-TCHAR CTraceWinDebug::clipString[MAX_PATH]={0,};
+TCHAR CTraceWinDebug::clipString[BUFFSIZE_4096]={0,};
 BOOL CTraceWinDebug::bListClick=FALSE;
 LRESULT CALLBACK CTraceWinDebug::WndProc(HWND hWnd, DWORD uMsg, WPARAM wParam, LPARAM lparam)
 {

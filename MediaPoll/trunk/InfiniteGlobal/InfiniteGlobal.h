@@ -8,5 +8,10 @@
 
 //AQ Device에서 보내는 메시지를 메인 UI에서 받아 처리할 수 있도록 정의된 상수
 #define AQDCMSG_COMPLET 0x1001
+//buffer size 크기
+
+#define BUFFSIZE_1024 1024
+#define BUFFSIZE_2048 2048
+#define BUFFSIZE_4096 4096
 
 #endif //__INFINITEGLOBAL_B7A15A9D01DC403996FC45F7F92F52D3_H__
