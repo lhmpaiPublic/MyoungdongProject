@@ -79,10 +79,6 @@ class CDeviceCmd
 	CEvent RespEvent;
 	//
 	CThread NfcThread;
-	//
-	BOOL bPolling;
-	//Polling data
-	byte PollingStartData[4];
 
 	//메시지 이벤트 윈도우 핸들
 	HWND hWnd;
@@ -109,7 +105,7 @@ public:
 	// 	data[1]=CAQCmdFormat::P2P_None;
 	// 	data[2]=CAQCmdFormat::Card_None;
 	//Polling Start
-	BOOL PollingStart(BOOL bData=FALSE, byte reader=CAQCmdFormat::Reader_TypeA, byte p2p=CAQCmdFormat::P2P_None, byte card=CAQCmdFormat::Card_None);
+	BOOL PollingStart(byte reader=CAQCmdFormat::Reader_TypeA, byte p2p=CAQCmdFormat::P2P_None, byte card=CAQCmdFormat::Card_None);
 	//Polling Stop
 	BOOL PollingStop();
 	//Session close

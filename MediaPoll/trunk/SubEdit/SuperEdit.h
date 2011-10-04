@@ -6,7 +6,9 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-class CSuperEdit : public CWindowSubclassImpl<CSuperEdit, CEdit>,public CMessageFilter
+class CSuperEdit : public CWindowSubclassImpl<CSuperEdit, CEdit>
+	,public CEditCommands<CSuperEdit>
+	,public CMessageFilter
 {
 	//후버버튼 
 	BOOL m_bTracking;

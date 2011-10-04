@@ -25,6 +25,8 @@ interface IOutput
 	virtual void OutputString()=0;
 	//메모리 해제 
 	virtual void Release()=0;
+	// 
+	virtual BOOL GetbRunning()=0;
 };
 
 #endif //__IOUTPUT_74F736E25AB94b5dA789E4730F58F2A1_H__

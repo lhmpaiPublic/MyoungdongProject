@@ -69,6 +69,8 @@ using namespace std;
 #include "SubEdit/SubEdit.h"
 //인터페이스 선언 클래스
 #include "interface/interface.h"
+//디버그 클래스
+#include "OutputDebug/OutputDebug.h"
 //로고 디버그 & 텍스트 출력
 #include "ObjectCreate/ObjectCreate.h"
 

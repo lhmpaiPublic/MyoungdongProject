@@ -97,6 +97,11 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 //---------------------------------------------------------------
 BOOL CMainDlg::CreateObject() 
 {
+#ifdef _DEBUG
+	debug = new CTraceWinDebug(_T("Baseclass_Debug"));
+#else
+	debug = new CTraceFileDebug(_T("Baseclass_Debug"));
+#endif
 	//======================================
 	// Main Dlg Gdi 클래스
 	//======================================
@@ -157,6 +162,18 @@ LRESULT CMainDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/,
 	{
 		gdi->ControlDestroy();
 		delete ((CMainGdiDlg*)gdi);	gdi=NULL;
+	}
+	//|=============================================
+	//|디버그 출력 창을 제일 나중에 종료한다
+	//|==================================================
+	if(debug)
+	{
+		debug->Release();
+#ifdef _DEBUG
+		delete ((CTraceWinDebug*)debug);	debug=NULL;
+#else
+		delete ((CTraceFileDebug*)debug);	debug=NULL;
+#endif
 	}
 	//=============================================
 	//  종료 버튼 제거

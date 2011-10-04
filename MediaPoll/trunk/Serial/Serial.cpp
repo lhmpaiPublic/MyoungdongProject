@@ -19,16 +19,16 @@ CSerial::~CSerial()
 
 }
 
-BOOL CSerial::Open( int nPort)
+BOOL CSerial::Open(CString nPort)
 {
-
+	
 	if( m_bOpened ) return( TRUE );
 
 	char szPort[15];
 	char szComParams[50];
 	DCB dcb;
 
-	wsprintf( szPort, "COM%d", nPort );
+	wsprintf( szPort, "%s", nPort );
 	m_hIDComDev = CreateFile( szPort, GENERIC_READ | GENERIC_WRITE, 0, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OVERLAPPED, NULL );
 	if( m_hIDComDev == NULL ) return( FALSE );
 
@@ -43,7 +43,7 @@ BOOL CSerial::Open( int nPort)
 	CommTimeOuts.WriteTotalTimeoutConstant = 5000;
 	SetCommTimeouts( m_hIDComDev, &CommTimeOuts );
 
-	wsprintf( szComParams, "COM%d:%d,n,8,1", nPort, 115200 );
+	wsprintf( szComParams, "%s:%d,n,8,1", nPort, 115200 );
 
 	m_OverlappedRead.hEvent = CreateEvent( NULL, TRUE, FALSE, NULL );
 	m_OverlappedWrite.hEvent = CreateEvent( NULL, TRUE, FALSE, NULL );

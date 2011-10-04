@@ -3,10 +3,20 @@
 #include "TraceWinDebug.h"
 #include <strsafe.h>
 
-#define  DEBUGWINDOW_MAXLEN 76
+#define  DEBUGWINDOW_MAXLEN 68
 #define  ID_MENUCOPY 301
 #define  LIST_1 333
 #define  DEBUGTHREAD_LOOPTIME 200
+IOutput* CTraceWinDebug::debug=NULL;
+//--------------------------------------------------------------
+//|
+//|싱글톤 디버그
+//|
+//---------------------------------------------------------------
+IOutput* CTraceWinDebug::GetDebug()
+{
+	return debug;
+}
 //--------------------------------------------------------------
 //|
 //|Window CALLBACK Func
@@ -115,6 +125,7 @@ LRESULT CALLBACK CTraceWinDebug::WndProc(HWND hWnd, DWORD uMsg, WPARAM wParam, L
 //---------------------------------------------------------------
 CTraceWinDebug::CTraceWinDebug(TCHAR* name, DWORD width, DWORD height)
 {
+	debug=this;
 	// 스래드 생성
 	OutputThread();
 	bClose=FALSE;
@@ -172,6 +183,7 @@ CTraceWinDebug::CTraceWinDebug(TCHAR* name, DWORD width, DWORD height)
 	//ShowWindow( _window, SW_SHOW );
 	// 리스트박스를 화면에 보이게한다.
 	ShowWindow( _listbox, SW_SHOW );
+	bDebugRunning=TRUE;
 }
 //--------------------------------------------------------------
 //|
@@ -180,19 +192,6 @@ CTraceWinDebug::CTraceWinDebug(TCHAR* name, DWORD width, DWORD height)
 //---------------------------------------------------------------
 CTraceWinDebug::~CTraceWinDebug()
 {
-// 	while(qData.empty()==false)
-// 		qData.pop();
-// 	if(OutputEvent.IsOpen())
-// 	{
-// 		OutputEvent.SetEvent();
-// 		Sleep(1);
-// 	}
-	Outputthread.Release();
-	//Outputthread.WaitForThread();
-	if(hwinicon)  DestroyIcon(hwinicon);
-	hwinicon=NULL;
-	if(_listbox) DestroyWindow(_listbox);
-	_listbox=NULL;
 }
 //--------------------------------------------------------------
 //|
@@ -201,22 +200,14 @@ CTraceWinDebug::~CTraceWinDebug()
 //---------------------------------------------------------------
 void CTraceWinDebug::Release()
 {
-// 	while(qData.empty()==false)
-// 		qData.pop();
-// 	if(OutputEvent.IsOpen())
-// 	{
-// 		bClose=TRUE;
-// 		CloseWinDebugEvent.Create();
-// 		OutputEvent.SetEvent();
-// 		CloseWinDebugEvent.WaitForEvent();
-// 	}
-	Outputthread.Release();
+	bDebugRunning=FALSE;
+	OutputEvent.SetEvent();
+	Outputthread.WaitForThread();
+	//Outputthread.Release();
 	if(hwinicon)  DestroyIcon(hwinicon);
-		hwinicon=NULL;
+	hwinicon=NULL;
 	if(_listbox) DestroyWindow(_listbox);
 	_listbox=NULL;
-	// 	if(_window) DestroyWindow(_window);
-	// 	_window=NULL;
 }
 //--------------------------------------------------------------
 //|
@@ -246,23 +237,28 @@ void CTraceWinDebug::OutputString()
 				DWORD dwresult;
 				TCHAR* pdt = qData.front().GetBuffer(0);
 				// 리스트 박스에 문자열을 추가한다.
-				if(SUCCEEDED(SendMessageTimeout( _listbox, LB_ADDSTRING, 0, (LPARAM) pdt,SMTO_ABORTIFHUNG,500,&dwresult)))
-				{
-					// 리스트 박스의 컨텐츠 개수를 구한다.
-					if(SUCCEEDED(SendMessageTimeout( _listbox, LB_GETCOUNT, 0, 0L ,SMTO_ABORTIFHUNG,500,&dwresult)))
+				int pdtlen = ::SendMessage(_listbox, LB_ADDSTRING, 0, (LPARAM)pdt);
+				//if(SUCCEEDED(SendMessageTimeout( _listbox, LB_ADDSTRING, 0, (LPARAM) pdt,SMTO_ABORTIFHUNG,500,&dwresult)))
+				//{
+					// 리스트 박스의 컨텐츠 개수만큼 커서를 아래로 이동시킨다.
+					if(bListClick==FALSE)
 					{
-						DWORD n = dwresult-1;
-						// 리스트 박스의 컨텐츠 개수만큼 커서를 아래로 이동시킨다.
-						if(bListClick==FALSE)
+						// 리스트 박스의 컨텐츠 개수를 구한다.
+						if(SUCCEEDED(SendMessageTimeout( _listbox, LB_GETCOUNT, 0, 0L ,SMTO_ABORTIFHUNG,500,&dwresult)))
 						{
+							DWORD n = dwresult-1;
 							SendMessageTimeout( _listbox, LB_SETCURSEL, (WPARAM)n, 0L,SMTO_ABORTIFHUNG,500,&dwresult );
 						}
 					}
-				}
-				qData.pop();
+					qData.pop();
+				//}
 			}
 		}
 	}
+}
+BOOL CTraceWinDebug::GetbRunning()
+{
+	return bDebugRunning;
 }
 //--------------------------------------------------------------
 //|
@@ -272,7 +268,7 @@ void CTraceWinDebug::OutputString()
 DWORD WINAPI CTraceWinDebug::OutputProcess(LPVOID lpArg)
 {
 	CTraceWinDebug *debug = (CTraceWinDebug *)lpArg;
-	while (debug->Outputthread.IsRunning() && debug->Outputthread.WaitForThread(DEBUGTHREAD_LOOPTIME)==FALSE)
+	while (debug->GetbRunning() && debug->Outputthread.WaitForThread(DEBUGTHREAD_LOOPTIME)==FALSE)
 	{
 		if(debug)
 		{
@@ -288,7 +284,7 @@ DWORD WINAPI CTraceWinDebug::OutputProcess(LPVOID lpArg)
 //---------------------------------------------------------------
 void CTraceWinDebug::Write(TCHAR* format,...)
 {
-	if(GetVisible())
+	if(GetVisible()&&GetbRunning())
 	{
 		CStaticDataInitCriticalSectionLock  m_cs;
 		m_cs.Lock();
@@ -306,12 +302,13 @@ void CTraceWinDebug::Write(TCHAR* format,...)
 		//============================================
 		// 날짜 시간 얻기
 		//=============================================
-		COleDateTime oletime;
-		oletime = COleDateTime::GetCurrentTime();
-		CString strtime;
-		strtime.Format(_T("%04d%02d%02d_%02d:%02d:%02d"),oletime.GetYear(),oletime.GetMonth(), oletime.GetDay()
-			,oletime.GetHour(), oletime.GetMinute(), oletime.GetSecond());
-		_stprintf_s(fullText, _T("%s> %s"), strtime, buffer);
+		//COleDateTime oletime;
+		//oletime = COleDateTime::GetCurrentTime();
+		//CString strtime;
+		//strtime.Format(_T("%04d%02d%02d_%02d:%02d:%02d"),oletime.GetYear(),oletime.GetMonth(), oletime.GetDay()
+		//	,oletime.GetHour(), oletime.GetMinute(), oletime.GetSecond());
+		//_stprintf_s(fullText, _T("%s> %s"), strtime, buffer);
+		_stprintf_s(fullText, _T(">> %s"), buffer);
 		//============================================
 		// 출력
 		//=============================================

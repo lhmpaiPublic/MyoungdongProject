@@ -4,6 +4,17 @@
 
 #define  DEBUGFILE_MAXLEN 100
 #define  DEBUGTHREAD_LOOPTIME 200
+
+IOutput* CTraceFileDebug::debug=NULL;
+//--------------------------------------------------------------
+//|
+//|싱글톤 디버그
+//|
+//---------------------------------------------------------------
+IOutput* CTraceFileDebug::GetDebug()
+{
+	return debug;
+}
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -11,11 +22,13 @@
 //---------------------------------------------------------------
 CTraceFileDebug::CTraceFileDebug(TCHAR* name)
 {
+	debug=this;
 	bClose=FALSE;
 	//파일 출력 생성
 	CreateFile(name);
 	// 스래드 생성
 	OutputThread();
+	bDebugRunning=TRUE;
 }
 //--------------------------------------------------------------
 //|
@@ -54,6 +67,7 @@ CTraceFileDebug::~CTraceFileDebug()
 //---------------------------------------------------------------
 void CTraceFileDebug::Release()
 {
+	bDebugRunning=FALSE;
 	if(OutputEvent.IsOpen())
 	{
 		bClose=TRUE;
@@ -97,6 +111,11 @@ void CTraceFileDebug::OutputString()
 			}
 		}
 	}
+}
+// 
+BOOL CTraceFileDebug::GetbRunning()
+{
+	return bDebugRunning;
 }
 //--------------------------------------------------------------
 //|

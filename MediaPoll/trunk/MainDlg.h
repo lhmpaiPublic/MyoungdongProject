@@ -7,6 +7,7 @@
 class CMainDlg : public CDialogImpl<CMainDlg>, public CUpdateUI<CMainDlg>,
 		public CMessageFilter, public CIdleHandler
 {
+	IOutput* debug;
 	CSuperButton CloseBut;
 public:
 	enum { IDD = IDD_MAINDLG };

@@ -90,7 +90,7 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 	//========================================
 	// 디버그 출력 클래스
 	//========================================
-	debug=obj->GetOutputObject();
+	debug=MYDEBUG;
 
 	//동영상 플레이
 	TCHAR CurrentName[MAX_PATH];
@@ -155,6 +155,9 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	fontinfo.lfPitchAndFamily = DEFAULT_PITCH | FF_DONTCARE;
 	_tcscpy_s(fontinfo.lfFaceName,sizeof(fontinfo.lfFaceName),_T("굴림체"));
 	fontcolor=RGB(255,0,0);
+
+	vector<CString> valueString;
+	CRegistHelp::GetFindRegKeyEnumValue(HKEY_LOCAL_MACHINE, _T("HARDWARE\\DEVICEMAP\\SERIALCOMM"), valueString);
 
 // 	byte apdu[MAX_PATH];
 // 	int apdulen = MAX_PATH;

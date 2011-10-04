@@ -1,6 +1,5 @@
 
 #include "stdAfx.h"
-#include "../OutputDebug/OutputDebug.h"
 #include "../GdiDlg/GdiDlg.h"
 
 //--------------------------------------------------------------
@@ -9,7 +8,6 @@
 //|
 //---------------------------------------------------------------
 CClassObject::CClassObject():
-debug(NULL),
 maingdi(NULL),
 mKillthread(NULL),
 mhKillEvent(NULL)
@@ -62,18 +60,7 @@ DWORD WINAPI CClassObject::KillProcess(LPVOID lpArg)
 //---------------------------------------------------------------
 void CClassObject::Release()
 {
-	//|=============================================
-	//|디버그 출력 창을 제일 나중에 종료한다
-	//|==================================================
-	if(debug)
-	{
-		//debug->Release();
-#ifdef _DEBUG
-		delete ((CTraceWinDebug*)debug);	debug=NULL;
-#else
-		delete ((CTraceFileDebug*)debug);	debug=NULL;
-#endif
-	}
+
 	//|=============================================
 	//|사용중인 객체의 메모리를 모두 해제 했으면
 	//|==================================================
@@ -86,12 +73,6 @@ void CClassObject::Release()
 //---------------------------------------------------------------
 BOOL CClassObject::CreateObject()
 {
-#ifdef _DEBUG
-	debug = new CTraceWinDebug(_T("Baseclass_Debug"));
-#else
-	debug = new CTraceFileDebug(_T("Baseclass_Debug"));
-#endif
-
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -118,15 +99,6 @@ BOOL CClassObject::initObject()
 //|생성된 클래스 인터페이스 객체 포인터 넘기는 함수
 //|
 //---------------------------------------------------------------
-//--------------------------------------------------------------
-//|
-//|디버그 출력 클래스
-//|
-//---------------------------------------------------------------
-IOutput* CClassObject::GetOutputObject()
-{
-	return debug;
-}
 //--------------------------------------------------------------
 //|
 //| MainDlg 클래스

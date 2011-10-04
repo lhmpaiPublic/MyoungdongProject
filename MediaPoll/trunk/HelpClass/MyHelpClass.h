@@ -7,4 +7,5 @@
 #endif // _MSC_VER > 1000
 
 #include "TypeChangeHelp.h"
+#include "RegistHelp.h"
 #endif //__MYHELPCLASS_H__

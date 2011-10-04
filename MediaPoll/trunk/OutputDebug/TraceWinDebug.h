@@ -15,6 +15,8 @@
 //=======================================================//
 class CTraceWinDebug : public IOutput
 {
+	static IOutput* debug;
+	BOOL bDebugRunning;
 	static HINSTANCE instance;
 	static TCHAR  clipString[BUFFSIZE_4096];
 	static BOOL bListClick;
@@ -33,6 +35,10 @@ public:
 //=======================================================//
 //			변수 선언
 //======================================================//
+//======================================================//
+//			싱글톤 함수
+//======================================================//
+	static IOutput* GetDebug();
 public:
 	CThread  Outputthread;
 	CEvent  OutputEvent;
@@ -59,6 +65,8 @@ public:
 	virtual void OutputString();
 	//메모리 해제 
 	virtual void Release();
+	// 
+	virtual BOOL GetbRunning();
 //=======================================================//
 //			객체 선언
 //======================================================//

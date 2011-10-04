@@ -785,6 +785,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\HelpClass\RegistHelp.h"
+					>
+				</File>
+				<File
 					RelativePath=".\HelpClass\TypeChangeHelp.h"
 					>
 				</File>
@@ -792,6 +796,10 @@
 			<Filter
 				Name="Source Files"
 				>
+				<File
+					RelativePath=".\HelpClass\RegistHelp.cpp"
+					>
+				</File>
 				<File
 					RelativePath=".\HelpClass\TypeChangeHelp.cpp"
 					>

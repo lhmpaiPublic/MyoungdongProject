@@ -20,7 +20,7 @@ public:
 	CSerial();
 	~CSerial();
 
-	BOOL Open( int nPort = 2 );
+	BOOL Open(CString nPort=_T("COM2"));
 	BOOL Close( void );
 
 	int ReadData( void *, int );
