@@ -80,11 +80,6 @@ void CDeviceCmd::initDevice(HWND _hWnd, IMyObject* _obj)
 			}
 		}
 	}
-
-	if(SettingType!=NfcEventReaderType)
-	{
-		MessageBox(NULL, _T("NFC 작동 실패"), _T("ok"),MB_OK);
-	}
 }
 //--------------------------------------------------------------
 //|
@@ -826,19 +821,14 @@ void CDeviceCmd::CardEventMessage(byte* data, int len)
 		debug->Write(_T("FieldOff"));
 		if(PollingStop())
 		{
-			if(NFCClose())
+			//Polling Start
+			//Reader Mode TypeA
+			if(PollingStart(CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
 			{
-				if(NFCOpen())
-				{
-					//Polling Start
-					//Reader Mode TypeA
-					if(PollingStart(CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None, CAQCmdFormat::Card_None))
-					{
-						SettingType=NfcEventReaderType;
-						debug->Write(_T("Reader Mode Start Ok"));
-					}
-				}
+				SettingType=NfcEventReaderType;
+				debug->Write(_T("Reader Mode Start Ok"));
 			}
+
 		}
 	}
 }
