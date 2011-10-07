@@ -174,9 +174,8 @@ void CSuperStatic::initRgnSuperStatic(UINT ImageId, UINT MaskId, BOOL bOwnerDraw
 	fontcolor=0;
 
 	//Rgn
-	CRgnHandle hRgn;
-	_GARgn::ImageLoadRgn(_Module.GetResourceInstance(),MaskId ,"PNG",hRgn);
-	SetWindowRgn(hRgn, true);
+	_GARgn::ImageLoadRgn(_Module.GetResourceInstance(),MaskId ,"PNG",m_hRgn);
+	SetWindowRgn(m_hRgn, true);
 	CGdiPlusBitmapResource pBitmap;
 	pBitmap.Load(ImageId,"PNG");
 	CBitmap bit = pBitmap.GetWinBitmap();
@@ -283,10 +282,31 @@ void CSuperStatic::DrawStatic(CDC * pDC, UINT state)
 	CDC * pMemDC = new CDC;
 	pMemDC -> CreateCompatibleDC(pDC->m_hDC);
 	CBitmapHandle pOldBitmap;
+
+	HRGN hRgn;
+	if(m_hRgn)
+	{
+		// get region
+		hRgn = CreateRectRgn(0, 0, 0, 0);
+		GetWindowRgn(hRgn);
+	}
+
+
 	SIZE bmSize;
 	staticimage[mgnum].GetSize(bmSize);
 	pOldBitmap = pMemDC -> SelectBitmap(staticimage[mgnum]);
+	if(m_hRgn)
+	{
+		// paint using region for clipping
+		::SelectClipRgn(pDC ->m_hDC, hRgn);
+	}
 	pDC -> BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+	if(m_hRgn)
+	{
+		::SelectClipRgn(pDC -> m_hDC, NULL);
+		// clean up
+		DeleteObject(hRgn);
+	}
 	pMemDC -> SelectBitmap(pOldBitmap);
 	delete pMemDC;
 }
@@ -431,6 +451,10 @@ void CSuperStatic::StaticClear()
 		DeleteObject(staticimage[staticImg]);
 	}
 	staticimage.clear();
+	if(m_hRgn)
+	{
+		m_hRgn.DeleteObject();
+	}
 }
 //--------------------------------------------------------------
 //|
@@ -521,6 +545,8 @@ BOOL CSuperStatic::RgnDivideHbitmap(CBitmapHandle hbit)
 			::SelectClipRgn(hMemDC, hRgn);
 			::StretchBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight,hBmpDC, 0, 0, width,Height, SRCCOPY);
 			::SelectClipRgn(hMemDC, NULL);
+			// clean up
+			DeleteObject(hRgn);
 			::SelectObject(hMemDC, hOldBmp);
 			staticimage.push_back(h32BitBmp);
 		}

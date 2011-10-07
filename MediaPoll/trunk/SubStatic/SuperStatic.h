@@ -20,6 +20,7 @@ class CSuperStatic : public CWindowImpl<CSuperStatic, CStatic>, public COwnerDra
 	int mgnum;
 	//비트맵 버튼 이미지 저장
 	VECBITHANDLE staticimage;
+	CRgnHandle m_hRgn;
 public:
 	DECLARE_WND_SUPERCLASS(_T("SuperStatic"), _T("STATIC"))
 	BEGIN_MSG_MAP_EX(CSuperStatic)

@@ -296,16 +296,27 @@ void CSuperButton::DrawButton(CDC * pDC, UINT state)
 	pMemDC -> CreateCompatibleDC(pDC->m_hDC);
 	CBitmapHandle pOldBitmap;
 
+	HRGN hRgn;
+	if(m_hRgn)
+	{
+		// get region
+		hRgn = CreateRectRgn(0, 0, 0, 0);
+		GetWindowRgn(hRgn);
+	}
+
 	SIZE bmSize;
 	butimage[mgnum].GetSize(bmSize);
 	pOldBitmap = pMemDC -> SelectBitmap(butimage[mgnum]);
-// 	BLENDFUNCTION bf;
-// 	bf.BlendOp=AC_SRC_OVER;
-// 	bf.BlendFlags=0;
-// 	bf.SourceConstantAlpha=120;
-// 	bf.AlphaFormat=0;
-// 	pDC->AlphaBlend(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,bmSize.cx, bmSize.cy,bf);
+	if(m_hRgn)
+	{
+		::SelectClipRgn(pDC ->m_hDC, hRgn);
+	}
 	pDC -> BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+	if(m_hRgn)
+	{
+		::SelectClipRgn(pDC -> m_hDC, NULL);
+		DeleteObject(hRgn);
+	}
 	pMemDC -> SelectBitmap(pOldBitmap);
 	delete pMemDC;
 }
@@ -408,25 +419,25 @@ int CSuperButton::OnCreate(LPCREATESTRUCT lpCreateStruct)
 //---------------------------------------------------------------
 BOOL CSuperButton::OnEraseBkgnd(CDCHandle dc)
 {
-	// create memory DC
-	dc.SetBkColor(RGB(255,0,0));
-	CDC * pMemDC = new CDC;
-	pMemDC -> CreateCompatibleDC(dc.m_hDC);
-	CBitmapHandle pOldBitmap;
-
-	SIZE bmSize;
-	butimage[mgnum].GetSize(bmSize);
-	pOldBitmap = pMemDC -> SelectBitmap(butimage[mgnum]);
-	dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
-// 	BLENDFUNCTION bf;
-// 	bf.BlendOp=AC_SRC_OVER;
-// 	bf.BlendFlags=0;
-// 	bf.SourceConstantAlpha=120;
-// 	bf.AlphaFormat=0;
-// 	dc.AlphaBlend(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,bmSize.cx, bmSize.cy,bf);
-	pMemDC -> SelectBitmap(pOldBitmap);
-	delete pMemDC;
-	//dc.SetBkMode(TRANSPARENT);
+// 	// create memory DC
+// 	dc.SetBkColor(RGB(255,0,0));
+// 	CDC * pMemDC = new CDC;
+// 	pMemDC -> CreateCompatibleDC(dc.m_hDC);
+// 	CBitmapHandle pOldBitmap;
+// 
+// 	SIZE bmSize;
+// 	butimage[mgnum].GetSize(bmSize);
+// 	pOldBitmap = pMemDC -> SelectBitmap(butimage[mgnum]);
+// 	dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+// // 	BLENDFUNCTION bf;
+// // 	bf.BlendOp=AC_SRC_OVER;
+// // 	bf.BlendFlags=0;
+// // 	bf.SourceConstantAlpha=120;
+// // 	bf.AlphaFormat=0;
+// // 	dc.AlphaBlend(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,bmSize.cx, bmSize.cy,bf);
+// 	pMemDC -> SelectBitmap(pOldBitmap);
+// 	delete pMemDC;
+// 	dc.SetBkMode(TRANSPARENT);
 
 	return TRUE;
 }
@@ -505,6 +516,7 @@ BOOL CSuperButton::RgnDivideHbitmap(CBitmapHandle hbit)
 				::SelectClipRgn(hMemDC, hRgn);
 				::StretchBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight,hBmpDC, width*bt, 0, width,Height, SRCCOPY);
 				::SelectClipRgn(hMemDC, NULL);
+				DeleteObject(hRgn);
 				::SelectObject(hMemDC, hOldBmp);
 				butimage.push_back(h32BitBmp);
 			}
