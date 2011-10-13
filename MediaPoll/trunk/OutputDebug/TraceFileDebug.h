@@ -39,15 +39,13 @@ public:
 public:
 	CThread  Outputthread;
 	CEvent  OutputEvent;
-	CEvent  CloseFileDebugEvent;
-	BOOL bClose;
 //======================================================//
 //			일반함수
 //======================================================//
 	//출력 스래드 함수
 	void OutputThread();
 	// 파일 출력을 위해 만들기 함수
-	void CreateFile(TCHAR* name, BOOL is_truc=FALSE);
+	void SetFileName(TCHAR* name);
 //======================================================//
 //			인터페이스 재 정의 함수
 //======================================================//
@@ -56,12 +54,12 @@ public:
 	virtual void Write(TCHAR* format,...);
 	//종료
 	virtual void Clear();
-	//디버그 파일 출력 세팅
-	virtual void SetVisible(BOOL visible);
-	//디버그 파일 출력 실행 상태
-	virtual BOOL GetVisible();
 	//스래드 출력함수
 	virtual void OutputString();
+	//디버그창 보이고 안보이고 설정
+	virtual void SetVisible(BOOL visible);
+	//디버그 창이 보이는가?
+	virtual BOOL GetVisible();
 	//메모리 해제 
 	virtual void Release();
 	// 
@@ -70,9 +68,9 @@ public:
 //			객체 선언
 //======================================================//
 private:
-	BOOL _visible;
-	//파일로 출력
-	_tofstream _filestream;
+	TCHAR filename[MAX_PATH];
+	static CString crlf;
+	HANDLE hFile;
 //=======================================================//
 
 };

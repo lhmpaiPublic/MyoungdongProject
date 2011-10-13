@@ -47,7 +47,6 @@ void CDeviceCmd::initDevice(HWND _hWnd, IMyObject* _obj)
 	// 디버그 출력 클래스
 	//========================================
 	debug=MYDEBUG;
-
 	LoadCommandData();
 	hWnd = _hWnd;
 
@@ -57,12 +56,13 @@ void CDeviceCmd::initDevice(HWND _hWnd, IMyObject* _obj)
 
 	for (int i = 0; i <(int) valueString.size(); i++)
 	{
-		debug->Write(valueString[i].GetBuffer(0));
-		if(valueString[i].CompareNoCase(_T("COM1"))!=0&&valueString[i].CompareNoCase(_T("COM2"))!=0)
+		if(valueString[i].Compare(_T("COM1"))!=0&&valueString[i].Compare(_T("COM2"))!=0)
 		{
+			debug->Write(valueString[i].GetBuffer(0));
 			//시리얼 통신
 			if(nfcserial.Open(valueString[i]))
 			{
+				debug->Write(_T("Serial Open ok"));
 				//스래드 작동
 				NfcThread.Create(ThreadProcess, (LPVOID)this);
 				RespEvent.Create();
@@ -172,6 +172,7 @@ BOOL CDeviceCmd::NFCOpen()
 		{
 			// 오픈 fd 값 저장
 			nfcopenfd = RespData[0];
+			debug->Write(_T("NFCOpen Ok"));
 			return TRUE;
 		}
 	}
@@ -204,6 +205,7 @@ BOOL CDeviceCmd::NFCClose()
 	{
 		if(RespFlag==NfcClose)
 		{
+			debug->Write(_T("NFCClose Ok"));
 			return TRUE;
 		}
 	}
@@ -294,9 +296,11 @@ BOOL CDeviceCmd::SESSIONClose()
 	{
 		if(RespFlag==SessionClose)
 		{
+			debug->Write(_T("SESSIONClose Ok"));
 			return TRUE;
 		}
 	}
+	debug->Write(_T("SESSIONClose Faile"));
 	return FALSE;
 }
 //--------------------------------------------------------------
@@ -320,15 +324,15 @@ BOOL CDeviceCmd::NfcApduCommand(byte* data, int len)
 		if(RespFlag==NfcApduCmdResp)
 		{
 			CString respstring = CTypeChangHelp::byteToHexbyteValue(RespData, Resplen);
-			//debug->Write(dt.GetBuffer(0));
 			CString ComFind = respstring.Right(4);
-			//debug->Write(ComFind.GetBuffer(0));
 			if(dt.GetLength()>=4 && ComFind.Compare("9000")==0)
 			{
+				debug->Write(_T("NfcApduCommand Ok"));
 				return TRUE;
 			}
 		}
 	}
+	debug->Write(_T("NfcApduCommand Faile"));
 	return FALSE;
 }
 //--------------------------------------------------------------
@@ -351,10 +355,11 @@ BOOL CDeviceCmd::NDEFDataWrite(byte* data, int len)
 	{
 		if(RespFlag==NdefDataWrite)
 		{
-			NDEFDataRead();
+			debug->Write(_T("NDEFDataWrite Ok"));
 			return TRUE;
 		}
 	}
+	debug->Write(_T("NDEFDataWrite Faile"));
 	return FALSE;
 }
 //--------------------------------------------------------------
@@ -379,9 +384,11 @@ BOOL CDeviceCmd::NDEFDataRead()
 	{
 		if(RespFlag==NdefDataRead)
 		{
+			debug->Write(_T("NDEFDataRead Ok"));
 			return TRUE;
 		}
 	}
+	debug->Write(_T("NDEFDataRead Faile"));
 	return FALSE;
 }
 //--------------------------------------------------------------
