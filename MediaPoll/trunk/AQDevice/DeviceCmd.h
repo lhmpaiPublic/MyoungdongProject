@@ -8,6 +8,7 @@
 
 #define MAX_COMMANDDATA 512
 #define THREAD_LOOPTIME 200
+#define POLLINGSTARTLEN 3
 class CDeviceCmd
 {
 	//======================================================//
@@ -59,8 +60,6 @@ class CDeviceCmd
 			NfcEventP2pType = 0x02,
 			NfcEventCardType = 0x03
 		};
-	//event Type Setting
-	EventType SettingType;
 	//NFC Open fd
 	byte nfcopenfd;
 	//시리얼 통신 클래스
@@ -86,6 +85,10 @@ class CDeviceCmd
 	int NFCCommandNum;
 	//Command data 저장소
 	CAtlmapNfcData commanddata;
+	//시리얼 컴포트 저장
+	CString ActiveComPort;
+	//
+	byte PollingStartCommand[POLLINGSTARTLEN+1];
 public:
 	//생성자
 	CDeviceCmd(void);
@@ -97,6 +100,8 @@ public:
 	BOOL NfcLoop();
 	//디바이스 초기화
 	void initDevice(HWND _hWnd, IMyObject* _obj);
+	//디바이스 다시 초기화(시리얼 포트까지 초기화)
+	BOOL ModeReset_init();
 	//NFC Open
 	BOOL NFCOpen();
 	//NFC Close
@@ -105,7 +110,11 @@ public:
 	// 	data[1]=CAQCmdFormat::P2P_None;
 	// 	data[2]=CAQCmdFormat::Card_None;
 	//Polling Start
-	BOOL PollingStart(byte reader=CAQCmdFormat::Reader_TypeA, byte p2p=CAQCmdFormat::P2P_None, byte card=CAQCmdFormat::Card_None);
+	BOOL PollingSettingStart(byte reader, byte p2p, byte card);
+	//Polling Start
+	BOOL PollingStart(byte reader, byte p2p, byte card);
+	//Polling ReStart
+	BOOL PollingReStart();
 	//Polling Stop
 	BOOL PollingStop();
 	//Session close
