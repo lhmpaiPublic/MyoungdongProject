@@ -45,7 +45,7 @@ public:
 	int filenum;
 
 	//
-	CCouponPopDlg* coupondlg;
+	CCouponPopDlg* couponpopdlg;
 	//aq 디바이스
 	CDeviceCmd AqDevice;
 	//|=============================================

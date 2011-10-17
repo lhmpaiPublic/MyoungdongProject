@@ -53,7 +53,7 @@ pBrowser(NULL),
 filenum(0),
 NFCCommandNum(ADVERT_COMMANDNUM1),
 bCouponClick(FALSE),
-coupondlg(NULL)
+couponpopdlg(NULL)
 {}
 //--------------------------------------------------------------
 //|
@@ -115,7 +115,7 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 	//
 
 	//ÄíÆù ÆË¾÷ Ã¢(GIF)
-	coupondlg = new CCouponPopDlg();
+	couponpopdlg = new CCouponPopDlg();
 	//ÄíÆù ¸®½ºÆ® Ã¢
 	CouponDlg = new CCouponDlg();
 	CouponDlg->init(hWnd);
@@ -271,8 +271,8 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			NFCCommandNum = COUPON_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF01);
-			coupondlg->DoModal(hWnd);
+			couponpopdlg->init(IDR_GIF01);
+			couponpopdlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -284,8 +284,8 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			NFCCommandNum = COUPON_COMMANDNUM2;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF02);
-			coupondlg->DoModal(hWnd);
+			couponpopdlg->init(IDR_GIF02);
+			couponpopdlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -298,8 +298,8 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			NFCCommandNum = COUPON_COMMANDNUM3;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF03);
-			coupondlg->DoModal(hWnd);
+			couponpopdlg->init(IDR_GIF03);
+			couponpopdlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -312,8 +312,8 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			NFCCommandNum = COUPON_COMMANDNUM4;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF04);
-			coupondlg->DoModal(hWnd);
+			couponpopdlg->init(IDR_GIF04);
+			couponpopdlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -326,8 +326,8 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			NFCCommandNum = COUPON_COMMANDNUM5;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF05);
-			coupondlg->DoModal(hWnd);
+			couponpopdlg->init(IDR_GIF05);
+			couponpopdlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -340,8 +340,8 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			NFCCommandNum = COUPON_COMMANDNUM6;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF06);
-			coupondlg->DoModal(hWnd);
+			couponpopdlg->init(IDR_GIF06);
+			couponpopdlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -353,8 +353,8 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			NFCCommandNum = COUPON_COMMANDNUM7;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF07);
-			coupondlg->DoModal(hWnd);
+			couponpopdlg->init(IDR_GIF07);
+			couponpopdlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -367,8 +367,8 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			NFCCommandNum = COUPON_COMMANDNUM8;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF08);
-			coupondlg->DoModal(hWnd);
+			couponpopdlg->init(IDR_GIF08);
+			couponpopdlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -381,8 +381,8 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			NFCCommandNum = COUPON_COMMANDNUM9;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF09);
-			coupondlg->DoModal(hWnd);
+			couponpopdlg->init(IDR_GIF09);
+			couponpopdlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -395,8 +395,8 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			NFCCommandNum = COUPON_COMMANDNUM10;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF10);
-			coupondlg->DoModal(hWnd);
+			couponpopdlg->init(IDR_GIF10);
+			couponpopdlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -408,8 +408,8 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			NFCCommandNum = COUPON_COMMANDNUM11;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF11);
-			coupondlg->DoModal(hWnd);
+			couponpopdlg->init(IDR_GIF11);
+			couponpopdlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -422,8 +422,8 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			NFCCommandNum = COUPON_COMMANDNUM12;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
-			coupondlg->init(IDR_GIF12);
-			coupondlg->DoModal(hWnd);
+			couponpopdlg->init(IDR_GIF12);
+			couponpopdlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -447,7 +447,7 @@ BOOL CMainGdiDlg::NfcAqDeviceMessage(WPARAM wParam)
 		{
 			if(bCouponClick=TRUE)
 			{
-				coupondlg->DlgClose(); bCouponClick=FALSE;
+				couponpopdlg->DlgClose(); bCouponClick=FALSE;
 			}
 			CCompletPopDlg comdlg;
 			comdlg.init(IDB_COMPLET);
