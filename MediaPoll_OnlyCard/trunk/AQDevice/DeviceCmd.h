@@ -60,6 +60,11 @@ class CDeviceCmd
 			NfcEventP2pType = 0x02,
 			NfcEventCardType = 0x03
 		};
+		//NFC 상태 플래그
+		enum MyCmdCall{
+			NdefDataChange = 0x01,
+			FiledOffMsg = 0x02
+		};
 	//NFC Open fd
 	byte nfcopenfd;
 	//시리얼 통신 클래스
@@ -83,12 +88,18 @@ class CDeviceCmd
 	HWND hWnd;
 	// Nfc data num
 	int NFCCommandNum;
+	//세팅 
+	int NFCCommandSettingNum;
 	//Command data 저장소
 	CAtlmapNfcData commanddata;
 	//시리얼 컴포트 저장
 	CString ActiveComPort;
 	//
 	byte PollingStartCommand[POLLINGSTARTLEN+1];
+	//
+	BOOL bCardFieldOn;
+	//
+	BOOL bNFCOpen;
 public:
 	//생성자
 	CDeviceCmd(void);
@@ -99,7 +110,7 @@ public:
 	//이벤트 루프
 	BOOL NfcLoop();
 	//디바이스 초기화
-	void initDevice(HWND _hWnd, IMyObject* _obj);
+	BOOL initDevice(HWND _hWnd, IMyObject* _obj);
 	//디바이스 다시 초기화(시리얼 포트까지 초기화)
 	BOOL ModeReset_init();
 	//NFC Open
@@ -130,6 +141,9 @@ public:
 	BOOL NDEFDataRead();
 	//Event Call
 	BOOL NfcEventCall(WPARAM wParam);
+	//
+	//NDEFData Change Message
+	BOOL DeviceCmdCallMessage(WPARAM wParam);
 	//thread 함수
 	static DWORD WINAPI ThreadProcess(LPVOID lpArg);
 
@@ -142,6 +156,12 @@ public:
 	// set NFCCommandNum
 	void SetNFCCommandNum(int num);
 	//
+	void SetFirstNFCCommandNum(int num);
+	//
 	void LoadCommandData();
+	//카드 데이터 Change Loop
+	BOOL NDEFWriteChangeLoop();
+	//
+	void NDEFWrite_init();
 };
 #endif// __DEVICECMD_74F736E25AB94b5dA789E4730F58F2A1_H__

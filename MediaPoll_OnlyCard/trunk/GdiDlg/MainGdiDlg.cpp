@@ -122,7 +122,10 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 	CouponDlg->Create(hWnd);
 	CouponDlg->ShowWindow(SW_SHOW);
 
-	AqDevice.initDevice(hWnd, obj);
+	if(AqDevice.initDevice(hWnd, obj))
+	{
+		AqDevice.SetFirstNFCCommandNum(NFCCommandNum);
+	}
 }
 //--------------------------------------------------------------
 //|
@@ -254,6 +257,16 @@ BOOL CMainGdiDlg::MediaPlayTimer(UINT_PTR nIDEvent)
 BOOL CMainGdiDlg::NfcEventCall(WPARAM wParam)
 {
 	return AqDevice.NfcEventCall(wParam);;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+
+BOOL CMainGdiDlg::DeviceCmdCallMessage(WPARAM wParam)
+{
+	return AqDevice.DeviceCmdCallMessage(wParam);;
 }
 //--------------------------------------------------------------
 //|

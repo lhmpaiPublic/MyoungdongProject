@@ -303,6 +303,19 @@ LRESULT CMainDlg::OnNfcEventCall(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BO
 //|
 //|
 //---------------------------------------------------------------
+LRESULT CMainDlg::OnDeviceCmdCallMessage(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	if(gdi)
+	{
+		gdi->DeviceCmdCallMessage(wParam);
+	}
+	return S_OK;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
 LRESULT CMainDlg::OnNfcAqDeviceMessage(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
 	if(gdi)
