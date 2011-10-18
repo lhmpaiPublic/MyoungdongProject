@@ -40,8 +40,6 @@ BOOL CMainDlg::OnIdle()
 LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
 	// center the dialog on the screen
-	CenterWindow();
-
 	// set icons
 	HICON hIcon = AtlLoadIconImage(IDR_MAINFRAME, LR_DEFAULTCOLOR, ::GetSystemMetrics(SM_CXICON), ::GetSystemMetrics(SM_CYICON));
 	SetIcon(hIcon, TRUE);
@@ -60,21 +58,25 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 	//=============================================
 	CGdiPlusBitmap::GdiStart();
 	//=============================================
+	//화면 전체 크기를 얻는다
+	int iX  = GetSystemMetrics(SM_CXSCREEN);
+	int iY  = GetSystemMetrics(SM_CYSCREEN);
+	SetWindowPos(NULL,0,0,iX-800, iY-600,SWP_SHOWWINDOW|SWP_NOMOVE);
+	CenterWindow();
+	//=============================================
 	// 오브젝트 생성
 	//=============================================
 	CreateObject();
 	//=============================================
-	//화면 전체 크기를 얻는다
-	int iX  = GetSystemMetrics(SM_CXSCREEN);
-	int iY  = GetSystemMetrics(SM_CYSCREEN);
-	SetWindowPos(NULL,0,0,iX-800, iY-600,SWP_SHOWWINDOW);
-	//=============================================
 	// 종료버튼
-	//=============================================
+	//=============================================]
+
 // 	CGdiPlusBitmapResource pBitmap;
 // 	pBitmap.Load(IDB_PNG2,"PNG");
 // 	CBitmap bit = pBitmap.GetWinBitmap();
-	CloseBut.Create(m_hWnd, CRect(iX-950, 20, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDOK);
+	CRect parentRect;
+	GetClientRect(&parentRect);
+	CloseBut.Create(m_hWnd, CRect(parentRect.right-60, 5, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDOK);
 	//이미지(비트맵) 인자로 넘긴다
 	CloseBut.initRgnSuperButton(IDB_BTNIMAGE_X, IDB_BTNMASK_X);
 	return TRUE;
@@ -218,4 +220,17 @@ void CMainDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndCtl)
 		if(gdi->ButtonClickedMessage(uNotifyCode,nID)==FALSE)
 			SetMsgHandled(FALSE);
 	}
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+LRESULT CMainDlg::OnMainGdiCall(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/)
+{
+	if(gdi)
+	{
+		gdi->UserMessage(uMsg, wParam, lParam);
+	}
+	return S_OK;
 }

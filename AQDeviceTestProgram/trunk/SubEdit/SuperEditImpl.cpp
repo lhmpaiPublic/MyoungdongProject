@@ -107,7 +107,7 @@ BOOL CSuperEditImpl::PreTranslateMessage(MSG* pMsg)
 }
 //--------------------------------------------------------------
 //|
-//|Create 했으면 Desroy 아니면 이상 발생(종료시)
+//|
 //|
 //---------------------------------------------------------------
 LRESULT CSuperEditImpl::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
@@ -116,4 +116,19 @@ LRESULT CSuperEditImpl::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPa
 	ATLASSERT(pLoop != NULL);
 	pLoop->RemoveMessageFilter(this);
 	return 0;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CSuperEditImpl::MultiAddText(CString str)
+{
+	int nLen = GetWindowTextLength(); 
+	if(nLen>0)
+	{
+		SetSel(nLen, nLen);
+		ReplaceSel("\r\n");
+	}
+	ReplaceSel(str);
 }

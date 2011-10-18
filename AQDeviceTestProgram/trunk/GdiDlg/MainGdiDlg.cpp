@@ -26,8 +26,9 @@ CMainGdiDlg::~CMainGdiDlg()
 //---------------------------------------------------------------
 void CMainGdiDlg::ControlDestroy()
 {
-	TestStatic.DestroyWindow();
-	TestEdit.DestroyWindow();
+	//TestStatic.DestroyWindow();
+	CommandListViewEditText.DestroyWindow();
+	CommandListViewEdit.DestroyWindow();
 	TestCombo.DestroyWindow();
 	TestListBox.DestroyWindow();
 }
@@ -74,32 +75,36 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	_tcscpy_s(fontinfo.lfFaceName,sizeof(fontinfo.lfFaceName),_T("±¼¸²Ã¼"));
 	fontcolor=RGB(255,0,0);
 
-	CGdiPlusBitmapResource pBitmap1;
-	pBitmap1.Load(IDB_JPG1,"JPG");
-	CBitmap bit1 = pBitmap1.GetWinBitmap();
-	TestStatic.Create(hWnd, CRect(10, 50, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
-	//TestStatic.initSuperStatic(HBITMAP(bit1));
-	TestStatic.initRgnSuperStatic(IDB_BTNIMAGE_X, IDB_BTNMASK_X);
+	CRect parentRect;
+	::GetClientRect(_hWnd, &parentRect);
+
+// 	CGdiPlusBitmapResource pBitmap1;
+// 	pBitmap1.Load(IDB_JPG1,"JPG");
+// 	CBitmap bit1 = pBitmap1.GetWinBitmap();
+// 	TestStatic.Create(hWnd, CRect(10, 50, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+// 	//TestStatic.initSuperStatic(HBITMAP(bit1));
+// 	TestStatic.initRgnSuperStatic(IDB_BTNIMAGE_X, IDB_BTNMASK_X);
+
+	CommandListViewEditText.Create(hWnd, CRect(parentRect.left, parentRect.bottom-230, parentRect.right, parentRect.bottom-210),_T("COMMAND VIEW"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 
 	DWORD dwEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_HSCROLL|WS_VSCROLL|ES_MULTILINE;
-	TestEdit.Create(hWnd, CRect(0, 50, 100, 170), _T("55555"), dwEditStyle, WS_EX_CLIENTEDGE, 111);
-
+	CommandListViewEdit.Create(hWnd, CRect(parentRect.left, parentRect.bottom-200, parentRect.right, parentRect.bottom), _T(""), dwEditStyle, WS_EX_CLIENTEDGE, 111);
 	
 	DWORD dwStyle = WS_VISIBLE|WS_CHILD | WS_CLIPCHILDREN | CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED;
-	HWND Comhwnd = TestCombo.Create(hWnd, CRect(30, 40, 90, 60), _T("1111"), dwStyle,NULL, 113 );
+	HWND Comhwnd = TestCombo.Create(hWnd, CRect(parentRect.left, parentRect.bottom-270, parentRect.left+150, parentRect.bottom-250), _T("1111"), dwStyle,NULL, 113 );
 	TestCombo.SetItemHeight(-1,20);
 	TestCombo.AddString("111111111111111111111");
 	TestCombo.AddString("222");
 	TestCombo.AddString("333");
 	TestCombo.SetCurSel(0);
 
-	DWORD dwLStyle = WS_VISIBLE|WS_CHILD | WS_CLIPCHILDREN | LBS_OWNERDRAWFIXED;
-	HWND Listhwnd = TestListBox.Create(hWnd, CRect(90, 40, 200, 200), _T("1111"), dwLStyle,NULL, 114 );
-	TestListBox.SetItemHeight(-1,20);
-	TestListBox.AddString("111111111111111111111");
-	TestListBox.AddString("222");
-	TestListBox.AddString("333");
-	TestListBox.SetCurSel(0);
+// 	DWORD dwLStyle = WS_VISIBLE|WS_CHILD | WS_CLIPCHILDREN | LBS_OWNERDRAWFIXED;
+// 	HWND Listhwnd = TestListBox.Create(hWnd, CRect(90, 40, 200, 200), _T("1111"), dwLStyle,NULL, 114 );
+// 	TestListBox.SetItemHeight(-1,20);
+// 	TestListBox.AddString("111111111111111111111");
+// 	TestListBox.AddString("222");
+// 	TestListBox.AddString("333");
+// 	TestListBox.SetCurSel(0);
 }
 //--------------------------------------------------------------
 //|
@@ -120,7 +125,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	BOOL b=FALSE;
 	switch(nID)
 	{
-	case IDC_SUPERBUTTONTEST:
+	case IDC_SUPERBUTTON:
 		{
 		}break;
 	}

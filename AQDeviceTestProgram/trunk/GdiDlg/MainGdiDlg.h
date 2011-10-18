@@ -29,9 +29,10 @@ public:
 	//			버튼 객체
 	//======================================================//
 	//모드 변경 버튼
-	CSuperStatic TestStatic;
-	//
-	CSuperEditImpl TestEdit;
+	//CSuperStatic TestStatic;
+	CSuperStatic CommandListViewEditText;
+	//Data Command 출력 에디터
+	CSuperEditImpl CommandListViewEdit;
 
 	CSuperCombo TestCombo;
 
@@ -45,7 +46,6 @@ public:
 	//======================================================//
 	//			변수
 	//======================================================//
-	CListBox List;
 	//폰트 설정
 	LOGFONT fontinfo;
 	//폰트 칼라
