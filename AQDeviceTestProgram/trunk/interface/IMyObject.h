@@ -13,6 +13,8 @@
 //---------------------------------------------------------------
 interface IMyObject
 {
+	//인터페이스 소멸자 
+	virtual ~IMyObject()=0;
 	//오브젝트 객체를 메모리 해제한다
 	virtual void KillObject()=0;
 	//메모리 해제 

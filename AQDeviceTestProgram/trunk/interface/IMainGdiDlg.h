@@ -13,6 +13,8 @@
 //---------------------------------------------------------------
 interface IMainGdiDlg
 {
+	//인터페이스 소멸자 
+	virtual ~IMainGdiDlg()=0;
 	//초기 생성 
 	virtual void initInterfaceObject(IMyObject* _obj)=0;
 	//클래스에 있는 객체 메모리 해제
