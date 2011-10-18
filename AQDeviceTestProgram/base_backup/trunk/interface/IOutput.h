@@ -13,6 +13,8 @@
 //---------------------------------------------------------------
 interface IOutput
 {
+	//인터페이스 소멸자 
+	virtual ~IOutput()=0;
 	//출력 호출 함수
 	virtual void Write(TCHAR* format,...)=0;
 	//종료
