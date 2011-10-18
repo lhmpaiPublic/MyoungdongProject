@@ -32,7 +32,7 @@ public:
 		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
 		CHAIN_MSG_MAP_ALT(COwnerDraw<CSuperListBox>, 1)
 		DEFAULT_REFLECTION_HANDLER()
-		END_MSG_MAP()
+	END_MSG_MAP()
 
 	enum  
 	{ 

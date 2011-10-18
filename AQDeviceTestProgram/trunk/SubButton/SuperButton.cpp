@@ -388,7 +388,8 @@ void CSuperButton::DrawWhiteText(CDC* pDC, SIZE bmSize)
 //---------------------------------------------------------------
 BOOL CSuperButton::PreTranslateMessage(MSG* pMsg)
 {
-	return CWindow::IsDialogMessage(pMsg);
+	return FALSE;
+	return CButton::IsDialogMessage(pMsg);
 }
 //--------------------------------------------------------------
 //|

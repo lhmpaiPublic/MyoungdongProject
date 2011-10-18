@@ -81,7 +81,10 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//TestStatic.initSuperStatic(HBITMAP(bit1));
 	TestStatic.initRgnSuperStatic(IDB_BTNIMAGE_X, IDB_BTNMASK_X);
 
-	TestEdit.Create(hWnd, CRect(0, 50, 100, 70), _T("55555"), WS_VISIBLE|WS_CHILD|WS_BORDER, WS_EX_CLIENTEDGE, 111);
+	DWORD dwEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_HSCROLL|WS_VSCROLL|ES_MULTILINE;
+	TestEdit.Create(hWnd, CRect(0, 50, 100, 170), _T("55555"), dwEditStyle, WS_EX_CLIENTEDGE, 111);
+
+	
 	DWORD dwStyle = WS_VISIBLE|WS_CHILD | WS_CLIPCHILDREN | CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED;
 	HWND Comhwnd = TestCombo.Create(hWnd, CRect(30, 40, 90, 60), _T("1111"), dwStyle,NULL, 113 );
 	TestCombo.SetItemHeight(-1,20);
@@ -91,7 +94,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	TestCombo.SetCurSel(0);
 
 	DWORD dwLStyle = WS_VISIBLE|WS_CHILD | WS_CLIPCHILDREN | LBS_OWNERDRAWFIXED;
-	HWND Listhwnd = TestListBox.Create(hWnd, CRect(70, 40, 140, 200), _T("1111"), dwLStyle,NULL, 114 );
+	HWND Listhwnd = TestListBox.Create(hWnd, CRect(90, 40, 200, 200), _T("1111"), dwLStyle,NULL, 114 );
 	TestListBox.SetItemHeight(-1,20);
 	TestListBox.AddString("111111111111111111111");
 	TestListBox.AddString("222");
@@ -133,4 +136,22 @@ void CMainGdiDlg::MainGdiinvalidateRect(CRect* Rc, BOOL bErase)
 	InvalidateRect(hWnd, Rc, bErase);
 	//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 	UpdateWindow(hWnd);
+}
+//--------------------------------------------------------------
+//|
+//|//User Message
+//|
+//---------------------------------------------------------------
+BOOL CMainGdiDlg::UserMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
+{
+	switch(uMsg)
+	{
+	case WM_MAINGDICALL:
+		{
+		}break;
+	default:
+		{
+		}break;
+	}
+	return TRUE;
 }
