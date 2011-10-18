@@ -50,6 +50,8 @@ using namespace std;
 #include "GlobalApi/GlobalApi.h"
 //리소스 해더파일
 #include "resource.h"
+//저장소
+#include "Storage/Storage.h"
 //윈도우 베이스 클래스
 #include "BaseClass/BaseClass.h"
 //버튼 Sub 베이스 클래스
