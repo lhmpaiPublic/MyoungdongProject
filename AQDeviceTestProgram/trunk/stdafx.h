@@ -69,6 +69,13 @@ using namespace std;
 //로고 디버그 & 텍스트 출력
 #include "ObjectCreate/ObjectCreate.h"
 
+//데이터 파서 클래스
+#include "NfcDataParser/NfcDataParser.h"
+//시리얼 통신
+#include "Serial/Serial.h"
+//AQ 디바이스 Command Class
+#include "AQDevice/AQDevice.h"
+
 //Gif파일 클래스
 #include "GifWnd/GifWnd.h"
 

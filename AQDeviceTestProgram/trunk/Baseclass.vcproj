@@ -721,6 +721,90 @@
 				</File>
 			</Filter>
 		</Filter>
+		<Filter
+			Name="AQDevice"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\AQDevice\AQCmdformat.h"
+					>
+				</File>
+				<File
+					RelativePath=".\AQDevice\AQDevice.h"
+					>
+				</File>
+				<File
+					RelativePath=".\AQDevice\DeviceCmd.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\AQDevice\AQCmdformat.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\AQDevice\DeviceCmd.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
+		<Filter
+			Name="Serial"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\Serial\Serial.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\Serial\Serial.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
+		<Filter
+			Name="NfcDataParser"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\NfcDataParser\AdvertRecord.h"
+					>
+				</File>
+				<File
+					RelativePath=".\NfcDataParser\CouponRecord.h"
+					>
+				</File>
+				<File
+					RelativePath=".\NfcDataParser\NfcDataParser.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\NfcDataParser\AdvertRecord.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\NfcDataParser\CouponRecord.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
 	</Files>
 	<Globals>
 	</Globals>
