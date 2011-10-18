@@ -26,6 +26,10 @@ void CSuperEditImpl::PreSubclassWindow(HWND hWnd)
 HWND CSuperEditImpl::Create(HWND hWndParent, RECT& rcPos, LPCTSTR szWindowName /*= NULL*/,
 							DWORD dwStyle/* = 0*/, DWORD dwExStyle /*= 0*/,	UINT nID /*= 0*/, LPVOID lpCreateParam /*= NULL*/)
 {
+	//프리트랜스 메시지
+	CMessageLoop* pLoop = _Module.GetMessageLoop();
+	ATLASSERT(pLoop != NULL);
+	pLoop->AddMessageFilter(this);
 	// to set up CBT hook for subclassing (in order to be able to receive WM_NCCREATE and WM_CREATE messages)
 	pThis = this;
 	m_hHook = ::SetWindowsHookEx(WH_CBT, &CBTHookProc, NULL, ::GetCurrentThreadId());
@@ -79,4 +83,37 @@ LRESULT CALLBACK CSuperEditImpl::CBTHookProc(int nCode, WPARAM wParam, LPARAM lP
 		}
 	}
 	return ::CallNextHookEx(CSuperEditImpl::pThis->m_hHook, nCode, wParam, lParam);
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CSuperEditImpl::PreTranslateMessage(MSG* pMsg)
+{
+	if (pMsg->message == WM_KEYDOWN)  // 키보드가 눌렸을 때...
+	{
+		if (pMsg->wParam == VK_RETURN)  // 엔터키 처리...
+		{
+			int nLen = GetWindowTextLength(); 
+			SetSel(nLen, nLen);
+			// 실제, 눈에 보이는 개행처리 부분...
+			ReplaceSel("\r\n");
+			return TRUE;
+		}
+	}
+	return FALSE;
+	return CEdit::IsDialogMessage(pMsg);
+}
+//--------------------------------------------------------------
+//|
+//|Create 했으면 Desroy 아니면 이상 발생(종료시)
+//|
+//---------------------------------------------------------------
+LRESULT CSuperEditImpl::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	CMessageLoop* pLoop = _Module.GetMessageLoop();
+	ATLASSERT(pLoop != NULL);
+	pLoop->RemoveMessageFilter(this);
+	return 0;
 }

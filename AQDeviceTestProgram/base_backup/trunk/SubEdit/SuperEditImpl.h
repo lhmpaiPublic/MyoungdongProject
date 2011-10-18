@@ -7,10 +7,12 @@
 #endif // _MSC_VER > 1000
 
 class CSuperEditImpl : public CWindowImpl<CSuperEditImpl, CEdit>
+	,public CMessageFilter
 {
 	typedef CWindowImpl<CSuperEditImpl, CEdit> baseClass;
 	BEGIN_MSG_MAP(CSuperEditImpl)
-	DEFAULT_REFLECTION_HANDLER()
+		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
+		DEFAULT_REFLECTION_HANDLER()
 	END_MSG_MAP()
 	// data member
 private:
@@ -21,6 +23,8 @@ public:
 	CSuperEditImpl();
 	// overrides
 public:
+	virtual BOOL PreTranslateMessage(MSG* pMsg);
+	LRESULT OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 	virtual void PreSubclassWindow(HWND hWnd);
 	HWND Create(HWND hWndParent, RECT& rcPos, LPCTSTR szWindowName = NULL,
 		DWORD dwStyle = 0, DWORD dwExStyle = 0,	UINT nID = 0, LPVOID lpCreateParam = NULL);

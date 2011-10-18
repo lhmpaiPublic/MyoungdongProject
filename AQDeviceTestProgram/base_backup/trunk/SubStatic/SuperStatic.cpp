@@ -377,7 +377,8 @@ void CSuperStatic::DrawWhiteText(CDC* pDC, SIZE bmSize)
 //---------------------------------------------------------------
 BOOL CSuperStatic::PreTranslateMessage(MSG* pMsg)
 {
-	return CWindow::IsDialogMessage(pMsg);
+	return FALSE;
+	return CStatic::IsDialogMessage(pMsg);
 }
 //--------------------------------------------------------------
 //|

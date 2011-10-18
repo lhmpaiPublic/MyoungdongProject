@@ -37,7 +37,8 @@ BOOL CSuperCombo::SubclassWindow(HWND hWnd)
 //---------------------------------------------------------------
 BOOL CSuperCombo::PreTranslateMessage(MSG* pMsg)
 {
-	return CWindow::IsDialogMessage(pMsg);
+	return FALSE;
+	return CComboBox::IsDialogMessage(pMsg);
 }
 //--------------------------------------------------------------
 //|

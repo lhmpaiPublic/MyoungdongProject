@@ -37,7 +37,8 @@ BOOL CSuperListBox::SubclassWindow(HWND hWnd)
 //---------------------------------------------------------------
 BOOL CSuperListBox::PreTranslateMessage(MSG* pMsg)
 {
-	return CWindow::IsDialogMessage(pMsg);
+	return FALSE;
+	return CListBox::IsDialogMessage(pMsg);
 }
 //--------------------------------------------------------------
 //|
