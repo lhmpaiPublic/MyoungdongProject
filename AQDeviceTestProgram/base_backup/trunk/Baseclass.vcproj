@@ -392,6 +392,14 @@
 					>
 				</File>
 			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\interface\interface.cpp"
+					>
+				</File>
+			</Filter>
 		</Filter>
 		<Filter
 			Name="ObjectCreate"
