@@ -812,15 +812,15 @@
 				Name="Header Files"
 				>
 				<File
-					RelativePath=".\Stroage\AtlmapNfcData.h"
+					RelativePath=".\Storage\AtlmapNfcData.h"
 					>
 				</File>
 				<File
-					RelativePath=".\Stroage\AtlmapStorageBitmap.h"
+					RelativePath=".\Storage\AtlmapStorageBitmap.h"
 					>
 				</File>
 				<File
-					RelativePath=".\Stroage\Storage.h"
+					RelativePath=".\Storage\Storage.h"
 					>
 				</File>
 			</Filter>
@@ -828,11 +828,11 @@
 				Name="Source Files"
 				>
 				<File
-					RelativePath=".\Stroage\AtlmapNfcData.cpp"
+					RelativePath=".\Storage\AtlmapNfcData.cpp"
 					>
 				</File>
 				<File
-					RelativePath=".\Stroage\AtlmapStorageBitmap.cpp"
+					RelativePath=".\Storage\AtlmapStorageBitmap.cpp"
 					>
 				</File>
 			</Filter>

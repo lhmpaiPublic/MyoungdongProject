@@ -621,94 +621,94 @@ int CDeviceCmd::GetNfcLoddingData(byte* data, int& datalen)
 //---------------------------------------------------------------
 BOOL CDeviceCmd::NfcLoop()
 {
-	if(bCardFieldOn==FALSE && NFCCommandSettingNum != NFCCommandNum)
-	{
-		NFCCommandSettingNum = NFCCommandNum;
-		PostMessage(hWnd, WM_DEVICECMDCALLMESSAGE, NdefDataChange, NULL);
-	}
-	if(NfcReceivelen==0)
-	{
-		if(nfcserial.IsOpened())
-		{
-			memset(&NfcReceiveData[0], NULL, MAX_COMMANDDATA);
-			NfcReceivelen = nfcserial.ReadData(NfcReceiveData, MAX_COMMANDDATA);
-		}
-	}
-	// 받은 데이터 길이
-	int datalen=MAX_COMMANDDATA;
-	byte data[MAX_COMMANDDATA];
-	Resplen = GetNfcLoddingData(&data[0], datalen);
-	if(Resplen>0)
-	{
-		byte RespError;
-		switch(RespError = NfcResponseLoop(data, Resplen))
-		{
-		case EventData:
-			{
-				PostMessage(hWnd, WM_NFCEVENTCALL, EventData, NULL);
-			}break;
-		case NfcOpen:
-			{
-				RespFlag=NfcOpen;
-				RespEvent.SetEvent();
-			}break;
-		case NfcClose:
-			{
-				RespFlag=NfcClose;
-				RespEvent.SetEvent();
-			}break;
-		case PollingLoopStart:
-			{
-				RespFlag=PollingLoopStart;
-				RespEvent.SetEvent();
-			}break;
-		case PollingLoopStop:
-			{
-				RespFlag=PollingLoopStop;
-				RespEvent.SetEvent();
-			}break;
-		case NfcApduCmdResp:
-			{
-				RespFlag=NfcApduCmdResp;
-				RespEvent.SetEvent();
-			}break;
-		case SessionClose:
-			{
-				RespFlag=SessionClose;
-				RespEvent.SetEvent();
-			}break;
-		case NdefDataWrite:
-			{
-				RespFlag=NdefDataWrite;
-				RespEvent.SetEvent();
-			}break;
-		case NdefDataRead:
-			{
-				RespFlag=NdefDataRead;
-				RespEvent.SetEvent();
-			}break;
-		case CrcError:
-			{
-				RespFlag=CrcError;
-				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
-			}break;
-		case UnKnownCommand:
-			{
-				RespFlag=UnKnownCommand;
-				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
-			}break;
-		case Timeout:
-			{
-				RespFlag=Timeout;
-				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
-			}break;
-		default:
-			{
-				RespFlag=None;
-				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
-			}break;
-		}
-	}
+// 	if(bCardFieldOn==FALSE && NFCCommandSettingNum != NFCCommandNum)
+// 	{
+// 		NFCCommandSettingNum = NFCCommandNum;
+// 		PostMessage(hWnd, WM_DEVICECMDCALLMESSAGE, NdefDataChange, NULL);
+// 	}
+// 	if(NfcReceivelen==0)
+// 	{
+// 		if(nfcserial.IsOpened())
+// 		{
+// 			memset(&NfcReceiveData[0], NULL, MAX_COMMANDDATA);
+// 			NfcReceivelen = nfcserial.ReadData(NfcReceiveData, MAX_COMMANDDATA);
+// 		}
+// 	}
+// 	// 받은 데이터 길이
+// 	int datalen=MAX_COMMANDDATA;
+// 	byte data[MAX_COMMANDDATA];
+// 	Resplen = GetNfcLoddingData(&data[0], datalen);
+// 	if(Resplen>0)
+// 	{
+// 		byte RespError;
+// 		switch(RespError = NfcResponseLoop(data, Resplen))
+// 		{
+// 		case EventData:
+// 			{
+// 				PostMessage(hWnd, WM_NFCEVENTCALL, EventData, NULL);
+// 			}break;
+// 		case NfcOpen:
+// 			{
+// 				RespFlag=NfcOpen;
+// 				RespEvent.SetEvent();
+// 			}break;
+// 		case NfcClose:
+// 			{
+// 				RespFlag=NfcClose;
+// 				RespEvent.SetEvent();
+// 			}break;
+// 		case PollingLoopStart:
+// 			{
+// 				RespFlag=PollingLoopStart;
+// 				RespEvent.SetEvent();
+// 			}break;
+// 		case PollingLoopStop:
+// 			{
+// 				RespFlag=PollingLoopStop;
+// 				RespEvent.SetEvent();
+// 			}break;
+// 		case NfcApduCmdResp:
+// 			{
+// 				RespFlag=NfcApduCmdResp;
+// 				RespEvent.SetEvent();
+// 			}break;
+// 		case SessionClose:
+// 			{
+// 				RespFlag=SessionClose;
+// 				RespEvent.SetEvent();
+// 			}break;
+// 		case NdefDataWrite:
+// 			{
+// 				RespFlag=NdefDataWrite;
+// 				RespEvent.SetEvent();
+// 			}break;
+// 		case NdefDataRead:
+// 			{
+// 				RespFlag=NdefDataRead;
+// 				RespEvent.SetEvent();
+// 			}break;
+// 		case CrcError:
+// 			{
+// 				RespFlag=CrcError;
+// 				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
+// 			}break;
+// 		case UnKnownCommand:
+// 			{
+// 				RespFlag=UnKnownCommand;
+// 				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
+// 			}break;
+// 		case Timeout:
+// 			{
+// 				RespFlag=Timeout;
+// 				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
+// 			}break;
+// 		default:
+// 			{
+// 				RespFlag=None;
+// 				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
+// 			}break;
+// 		}
+// 	}
 	return FALSE;
 }
 //Serial Polling Loop
@@ -867,24 +867,24 @@ void CDeviceCmd::P2pEventMessage(byte* data, int len)
 //---------------------------------------------------------------
 void CDeviceCmd::CardEventMessage(byte* data, int len)
 {
-	debug->Write(_T("Card Mode Event"));
-	if(data[0]==CAQCmdFormat::CardEvent_FieldOn)
-	{
-		debug->Write(_T("FieldOn"));
-		bCardFieldOn=TRUE;
-		PostMessage(hWnd, WM_NFCAQDEVICEMESSAGE, AQDCMSG_COMPLET, NULL);
-	}
-	else if(data[0]==CAQCmdFormat::CardEvent_CardDeactivated)
-	{
-		debug->Write(_T("CardDeactivated"));
-	}
-	else if(data[0]==CAQCmdFormat::CardEvent_CardActivated)
-	{
-		debug->Write(_T("CardActivated"));
-	}
-	else if(data[0]==CAQCmdFormat::CardEvent_FieldOff)
-	{
-		debug->Write(_T("FieldOff"));
-		PostMessage(hWnd, WM_DEVICECMDCALLMESSAGE, FiledOffMsg, NULL);
-	}
+// 	debug->Write(_T("Card Mode Event"));
+// 	if(data[0]==CAQCmdFormat::CardEvent_FieldOn)
+// 	{
+// 		debug->Write(_T("FieldOn"));
+// 		bCardFieldOn=TRUE;
+// 		PostMessage(hWnd, WM_NFCAQDEVICEMESSAGE, AQDCMSG_COMPLET, NULL);
+// 	}
+// 	else if(data[0]==CAQCmdFormat::CardEvent_CardDeactivated)
+// 	{
+// 		debug->Write(_T("CardDeactivated"));
+// 	}
+// 	else if(data[0]==CAQCmdFormat::CardEvent_CardActivated)
+// 	{
+// 		debug->Write(_T("CardActivated"));
+// 	}
+// 	else if(data[0]==CAQCmdFormat::CardEvent_FieldOff)
+// 	{
+// 		debug->Write(_T("FieldOff"));
+// 		PostMessage(hWnd, WM_DEVICECMDCALLMESSAGE, FiledOffMsg, NULL);
+// 	}
 }
