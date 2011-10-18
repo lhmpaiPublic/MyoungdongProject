@@ -63,6 +63,9 @@ public:
 	virtual void DrawPaint();
 	//버튼 클릭 메시지(버튼 클릭 전체)
 	virtual BOOL ButtonClickedMessage(UINT uNotifyCode, int nID);
+
+	//User Message
+	virtual BOOL UserMessage(UINT uMsg, WPARAM wParam = 0, LPARAM lParam = 0L);
 	//=======================================================//
 };
 #endif// __MAINGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

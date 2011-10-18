@@ -148,7 +148,7 @@ LRESULT CMainDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/,
 	if(gdi)
 	{
 		gdi->ControlDestroy();
-		delete ((CMainGdiDlg*)gdi);	gdi=NULL;
+		delete gdi;	gdi=NULL;
 	}
 	//=============================================
 	//  종료 버튼 제거
@@ -164,11 +164,7 @@ LRESULT CMainDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/,
 	if(debug)
 	{
 		debug->Release();
-#ifdef _DEBUG
-		delete ((CTraceWinDebug*)debug);	debug=NULL;
-#else
-		delete ((CTraceFileDebug*)debug);	debug=NULL;
-#endif
+		delete debug;	debug=NULL;
 	}
 	return 0;
 }
