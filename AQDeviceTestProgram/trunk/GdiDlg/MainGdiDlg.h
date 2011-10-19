@@ -33,8 +33,10 @@ public:
 	CSuperStatic CommandListViewEditText;
 	//Data Command 출력 에디터
 	CSuperEditImpl CommandListViewEdit;
-
-	CSuperCombo TestCombo;
+	//NFC Mode List
+	CSuperCombo NfcModeList;
+	//NFC Type List
+	CSuperCombo NfcTypeList;
 
 	CSuperListBox TestListBox;
 	//======================================================//

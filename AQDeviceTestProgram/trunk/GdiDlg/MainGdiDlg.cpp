@@ -29,8 +29,9 @@ void CMainGdiDlg::ControlDestroy()
 	//TestStatic.DestroyWindow();
 	CommandListViewEditText.DestroyWindow();
 	CommandListViewEdit.DestroyWindow();
-	TestCombo.DestroyWindow();
-	TestListBox.DestroyWindow();
+	NfcModeList.DestroyWindow();
+	NfcTypeList.DestroyWindow();
+	//TestListBox.DestroyWindow();
 }
 //--------------------------------------------------------------
 //|
@@ -91,12 +92,21 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	CommandListViewEdit.Create(hWnd, CRect(parentRect.left, parentRect.bottom-200, parentRect.right, parentRect.bottom), _T(""), dwEditStyle, WS_EX_CLIENTEDGE, 111);
 	
 	DWORD dwStyle = WS_VISIBLE|WS_CHILD | WS_CLIPCHILDREN | CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED;
-	HWND Comhwnd = TestCombo.Create(hWnd, CRect(parentRect.left, parentRect.bottom-270, parentRect.left+150, parentRect.bottom-250), _T("1111"), dwStyle,NULL, 113 );
-	TestCombo.SetItemHeight(-1,20);
-	TestCombo.AddString("111111111111111111111");
-	TestCombo.AddString("222");
-	TestCombo.AddString("333");
-	TestCombo.SetCurSel(0);
+	NfcModeList.Create(hWnd, CRect(parentRect.left, parentRect.bottom-270, parentRect.left+150, parentRect.bottom-250), _T(""), dwStyle,NULL, 113 );
+	NfcModeList.SetItemHeight(-1,20);
+	NfcModeList.AddString("Reader Mode");
+	NfcModeList.AddString("Card Emulation Mode");
+	NfcModeList.AddString("P2P Mode");
+	NfcModeList.SetCurSel(0);
+
+	NfcTypeList.Create(hWnd, CRect(parentRect.left+150, parentRect.bottom-270, parentRect.left+300, parentRect.bottom-250), _T(""), dwStyle,NULL, 113 );
+	NfcTypeList.SetItemHeight(-1,20);
+	NfcTypeList.AddString("Type A");
+	NfcTypeList.AddString("Type B");
+	NfcTypeList.AddString("Felica212");
+	NfcTypeList.AddString("Felica424");
+	NfcTypeList.AddString("ISO15693");
+	NfcTypeList.SetCurSel(0);
 
 // 	DWORD dwLStyle = WS_VISIBLE|WS_CHILD | WS_CLIPCHILDREN | LBS_OWNERDRAWFIXED;
 // 	HWND Listhwnd = TestListBox.Create(hWnd, CRect(90, 40, 200, 200), _T("1111"), dwLStyle,NULL, 114 );
