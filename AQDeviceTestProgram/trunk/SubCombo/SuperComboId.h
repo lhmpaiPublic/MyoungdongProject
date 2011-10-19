@@ -10,5 +10,7 @@
 //			Combobox ID ¸ñ·Ï
 //======================================================//
 #define IDC_SUPERCOMBO	801
+#define IDC_SUPERCOMBO_NFCPOLLINGMODE	802
+#define IDC_SUPERCOMBO_NFCPOLLINGTYPE	803
 
 #endif //__SUPERCOMBOID_B7A15A9D01DC403996FC45F7F92F52D3_H__

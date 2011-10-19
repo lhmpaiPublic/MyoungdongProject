@@ -93,13 +93,16 @@ BOOL CSuperEditImpl::PreTranslateMessage(MSG* pMsg)
 {
 	if (pMsg->message == WM_KEYDOWN)  // 키보드가 눌렸을 때...
 	{
-		if (pMsg->wParam == VK_RETURN)  // 엔터키 처리...
+		if ( GetFocus() ==  CWindow(m_hWnd))
 		{
-			int nLen = GetWindowTextLength(); 
-			SetSel(nLen, nLen);
-			// 실제, 눈에 보이는 개행처리 부분...
-			ReplaceSel("\r\n");
-			return TRUE;
+			if (pMsg->wParam == VK_RETURN)  // 엔터키 처리...
+			{
+				int nLen = GetWindowTextLength(); 
+				SetSel(nLen, nLen);
+				// 실제, 눈에 보이는 개행처리 부분...
+				ReplaceSel("\r\n");
+				return TRUE;
+			}
 		}
 	}
 	return FALSE;

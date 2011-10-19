@@ -28,8 +28,22 @@ public:
 	//======================================================//
 	//			버튼 객체
 	//======================================================//
-	//모드 변경 버튼
-	//CSuperStatic TestStatic;
+
+	//NFCOpen button
+	CSuperButton NfcOpenbut;
+	//NFCOpen button
+	CSuperButton NfcClosebut;
+
+	//NFCOpen button
+	CSuperButton PollingLoopStartbut;
+	//NFCOpen button
+	CSuperButton PollingLoopStopbut;
+
+	//Command Text
+	CSuperStatic CommandEditText;
+	//전송 Data Command
+	CSuperEditImpl CommandEdit;
+	//Data Command View Text
 	CSuperStatic CommandListViewEditText;
 	//Data Command 출력 에디터
 	CSuperEditImpl CommandListViewEdit;
@@ -37,6 +51,8 @@ public:
 	CSuperCombo NfcModeList;
 	//NFC Type List
 	CSuperCombo NfcTypeList;
+	//NFC Command Func
+	CSuperCombo NfcCommandFuncList;
 
 	CSuperListBox TestListBox;
 	//======================================================//

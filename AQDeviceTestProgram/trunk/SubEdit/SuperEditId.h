@@ -10,5 +10,7 @@
 //		Edit ID ¸ñ·Ï	
 //======================================================//
 #define IDC_SUPEREDIT	701
+#define IDC_SUPEREDIT_COMMANDVIEW	702
+#define IDC_SUPEREDIT_COMMAND	703
 
 #endif //__SUPEREDITID_B7A15A9D01DC403996FC45F7F92F52D3_H__

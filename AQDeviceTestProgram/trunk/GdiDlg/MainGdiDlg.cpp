@@ -26,12 +26,17 @@ CMainGdiDlg::~CMainGdiDlg()
 //---------------------------------------------------------------
 void CMainGdiDlg::ControlDestroy()
 {
-	//TestStatic.DestroyWindow();
 	CommandListViewEditText.DestroyWindow();
 	CommandListViewEdit.DestroyWindow();
+	CommandEditText.DestroyWindow();
+	CommandEdit.DestroyWindow();
 	NfcModeList.DestroyWindow();
 	NfcTypeList.DestroyWindow();
-	//TestListBox.DestroyWindow();
+	NfcOpenbut.DestroyWindow();
+	NfcClosebut.DestroyWindow();
+	PollingLoopStartbut.DestroyWindow();
+	PollingLoopStopbut.DestroyWindow();
+	NfcCommandFuncList.DestroyWindow();
 }
 //--------------------------------------------------------------
 //|
@@ -79,27 +84,40 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	CRect parentRect;
 	::GetClientRect(_hWnd, &parentRect);
 
-// 	CGdiPlusBitmapResource pBitmap1;
-// 	pBitmap1.Load(IDB_JPG1,"JPG");
-// 	CBitmap bit1 = pBitmap1.GetWinBitmap();
-// 	TestStatic.Create(hWnd, CRect(10, 50, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
-// 	//TestStatic.initSuperStatic(HBITMAP(bit1));
-// 	TestStatic.initRgnSuperStatic(IDB_BTNIMAGE_X, IDB_BTNMASK_X);
+	//NFC Open
+	NfcOpenbut.Create(hWnd, CRect(parentRect.left,parentRect.top+ 5, parentRect.left+120, parentRect.top+40),_T("NFCOpen"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTON_NFCOPEN);
+	//NFC Close
+	NfcClosebut.Create(hWnd, CRect(parentRect.left+120,parentRect.top+ 5, parentRect.left+240, parentRect.top+40),_T("NFCClose"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTON_NFCCLOSE);
 
+	//Polling Start
+	PollingLoopStartbut.Create(hWnd, CRect(parentRect.left+610, parentRect.bottom-270, parentRect.left+710, parentRect.bottom-240),_T("PollingStart"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTON_POLLINGLOOPSTART);
+	//Polling Stop
+	PollingLoopStopbut.Create(hWnd, CRect(parentRect.left+720, parentRect.bottom-270, parentRect.left+820, parentRect.bottom-240),_T("PollingStop"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTON_POLLINGLOOPSTOP);
+
+	//COMMAND Text
+	CommandEditText.Create(hWnd, CRect(parentRect.left, parentRect.top+50, parentRect.right, parentRect.top+80),_T("COMMAND"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	//COMMAND View Text
 	CommandListViewEditText.Create(hWnd, CRect(parentRect.left, parentRect.bottom-230, parentRect.right, parentRect.bottom-210),_T("COMMAND VIEW"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 
-	DWORD dwEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_HSCROLL|WS_VSCROLL|ES_MULTILINE;
-	CommandListViewEdit.Create(hWnd, CRect(parentRect.left, parentRect.bottom-200, parentRect.right, parentRect.bottom), _T(""), dwEditStyle, WS_EX_CLIENTEDGE, 111);
+	//Edit Style
+	DWORD dwEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_HSCROLL|ES_MULTILINE;;
+	//COMMAND
+	CommandEdit.Create(hWnd, CRect(parentRect.left, parentRect.top+80, parentRect.right, parentRect.top+125), _T(""), dwEditStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_COMMAND);
+	//Edit Style
+	DWORD dwEditMultilineStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_HSCROLL|WS_VSCROLL|ES_MULTILINE;
+	//COMMAND View
+	CommandListViewEdit.Create(hWnd, CRect(parentRect.left, parentRect.bottom-200, parentRect.right, parentRect.bottom), _T(""), dwEditMultilineStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_COMMANDVIEW);
 	
+	//Combo Style
 	DWORD dwStyle = WS_VISIBLE|WS_CHILD | WS_CLIPCHILDREN | CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED;
-	NfcModeList.Create(hWnd, CRect(parentRect.left, parentRect.bottom-270, parentRect.left+150, parentRect.bottom-250), _T(""), dwStyle,NULL, 113 );
+	NfcModeList.Create(hWnd, CRect(parentRect.left, parentRect.bottom-270, parentRect.left+150, parentRect.bottom-250), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGMODE );
 	NfcModeList.SetItemHeight(-1,20);
 	NfcModeList.AddString("Reader Mode");
 	NfcModeList.AddString("Card Emulation Mode");
 	NfcModeList.AddString("P2P Mode");
 	NfcModeList.SetCurSel(0);
 
-	NfcTypeList.Create(hWnd, CRect(parentRect.left+150, parentRect.bottom-270, parentRect.left+300, parentRect.bottom-250), _T(""), dwStyle,NULL, 113 );
+	NfcTypeList.Create(hWnd, CRect(parentRect.left+150, parentRect.bottom-270, parentRect.left+300, parentRect.bottom-250), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGTYPE );
 	NfcTypeList.SetItemHeight(-1,20);
 	NfcTypeList.AddString("Type A");
 	NfcTypeList.AddString("Type B");
@@ -107,6 +125,23 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	NfcTypeList.AddString("Felica424");
 	NfcTypeList.AddString("ISO15693");
 	NfcTypeList.SetCurSel(0);
+
+	NfcCommandFuncList.Create(hWnd, CRect(parentRect.left+300, parentRect.bottom-270, parentRect.left+500, parentRect.bottom-250), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGTYPE );
+	NfcCommandFuncList.SetItemHeight(-1,20);
+	NfcCommandFuncList.AddString("NdefDataWrite");
+	NfcCommandFuncList.AddString("NdefDataRead");
+	NfcCommandFuncList.AddString("NfcApduCmdResp");
+	NfcCommandFuncList.AddString("SessionClose");
+	NfcCommandFuncList.AddString("MifareAuth");
+	NfcCommandFuncList.AddString("MifareRead");
+	NfcCommandFuncList.AddString("MifareWrite");
+	NfcCommandFuncList.AddString("MifareInc");
+	NfcCommandFuncList.AddString("MifareDec");
+	NfcCommandFuncList.AddString("MifareTranser");
+	NfcCommandFuncList.AddString("MifareRestore");
+	NfcCommandFuncList.AddString("NppServer");
+	NfcCommandFuncList.AddString("NppClient");
+	NfcCommandFuncList.SetCurSel(0);
 
 // 	DWORD dwLStyle = WS_VISIBLE|WS_CHILD | WS_CLIPCHILDREN | LBS_OWNERDRAWFIXED;
 // 	HWND Listhwnd = TestListBox.Create(hWnd, CRect(90, 40, 200, 200), _T("1111"), dwLStyle,NULL, 114 );
@@ -135,8 +170,11 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	BOOL b=FALSE;
 	switch(nID)
 	{
-	case IDC_SUPERBUTTON:
+	case IDC_SUPERBUTTON_NFCOPEN:
 		{
+			CString str="ddddddddddddddd";
+			ATOM atom = GlobalAddAtom(str); 
+			PostMessage(hWnd, WM_MAINGDICALL,0,(LPARAM)atom);
 		}break;
 	}
 	return b;
@@ -163,6 +201,11 @@ BOOL CMainGdiDlg::UserMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
 	{
 	case WM_MAINGDICALL:
 		{
+			char vc_b[256]; 
+			ATOM atom = (ATOM)lParam; 
+			GlobalGetAtomName(atom, vc_b, 256); 
+			CommandListViewEdit.MultiAddText(vc_b);
+
 		}break;
 	default:
 		{
