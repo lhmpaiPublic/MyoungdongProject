@@ -14,7 +14,8 @@ NFCCommandNum(0),
 NFCCommandSettingNum(0),
 NfcReceivelen(0),
 bCardFieldOn(FALSE),
-bNFCOpen(FALSE)
+bNFCOpen(FALSE),
+FieldOnTime(0)
 {
 }
 //--------------------------------------------------------------
@@ -167,6 +168,7 @@ BOOL CDeviceCmd::ModeReset_init()
 	//
 	NfcReceivelen=0;
 	RespFlag=None;
+	bCardFieldOn=FALSE;
 	memset(&NfcReceiveData[0], NULL, MAX_COMMANDDATA);
 	memset(&RespData[0], NULL, MAX_COMMANDDATA);
 	//시리얼 통신
@@ -626,6 +628,14 @@ BOOL CDeviceCmd::NfcLoop()
 		NFCCommandSettingNum = NFCCommandNum;
 		PostMessage(hWnd, WM_DEVICECMDCALLMESSAGE, NdefDataChange, NULL);
 	}
+	else if(bCardFieldOn==TRUE)
+	{
+		if(FieldOnTime<=GetTickCount())
+		{
+			bCardFieldOn=FALSE;
+			PostMessage(hWnd, WM_DEVICECMDCALLMESSAGE, FiledOnTimeOut, NULL);
+		}
+	}
 	if(NfcReceivelen==0)
 	{
 		if(nfcserial.IsOpened())
@@ -831,6 +841,10 @@ BOOL CDeviceCmd::DeviceCmdCallMessage(WPARAM wParam)
 		{
 			bCardFieldOn=FALSE;	
 		}break;
+	case FiledOnTimeOut:
+		{
+			ModeReset_init(); 
+		}break;
 	}
 	return TRUE;
 }
@@ -865,6 +879,7 @@ void CDeviceCmd::P2pEventMessage(byte* data, int len)
 //| //Event Call
 //|
 //---------------------------------------------------------------
+#define CARD_FILEDTIMEOUT 5000
 void CDeviceCmd::CardEventMessage(byte* data, int len)
 {
 	debug->Write(_T("Card Mode Event"));
@@ -872,11 +887,13 @@ void CDeviceCmd::CardEventMessage(byte* data, int len)
 	{
 		debug->Write(_T("FieldOn"));
 		bCardFieldOn=TRUE;
+		FieldOnTime=GetTickCount()+CARD_FILEDTIMEOUT;
 		PostMessage(hWnd, WM_NFCAQDEVICEMESSAGE, AQDCMSG_COMPLET, NULL);
 	}
 	else if(data[0]==CAQCmdFormat::CardEvent_CardDeactivated)
 	{
 		debug->Write(_T("CardDeactivated"));
+		FieldOnTime=GetTickCount()+CARD_FILEDTIMEOUT;
 	}
 	else if(data[0]==CAQCmdFormat::CardEvent_CardActivated)
 	{

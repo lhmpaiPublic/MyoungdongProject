@@ -63,7 +63,8 @@ class CDeviceCmd
 		//NFC 상태 플래그
 		enum MyCmdCall{
 			NdefDataChange = 0x01,
-			FiledOffMsg = 0x02
+			FiledOffMsg = 0x02,
+			FiledOnTimeOut=0x03
 		};
 	//NFC Open fd
 	byte nfcopenfd;
@@ -98,6 +99,8 @@ class CDeviceCmd
 	byte PollingStartCommand[POLLINGSTARTLEN+1];
 	//
 	BOOL bCardFieldOn;
+	//CardFieldOnTime Delary
+	DWORD FieldOnTime;
 	//
 	BOOL bNFCOpen;
 public:

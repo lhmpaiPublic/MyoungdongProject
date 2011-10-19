@@ -19,7 +19,7 @@ public:
 	//Payload Length
 	static const byte NfcCoupon_PayloadLength;
 	//Payload Type aqcoupon
-	static const byte NfcCoupon_PayloadType[8];
+	static const byte NfcCoupon_PayloadType[13];
 	//Apud header
 	static const byte NfcCoupon_Apdu[4];
 	//

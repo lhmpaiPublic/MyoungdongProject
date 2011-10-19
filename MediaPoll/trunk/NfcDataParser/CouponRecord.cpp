@@ -28,11 +28,11 @@ CouponRecord::~CouponRecord(void)
 //Header D2
 const byte CouponRecord::NfcCoupon_Header=0xD2;
 //Type Length
-const byte CouponRecord::NfcCoupon_TypeLength=0x08;
+const byte CouponRecord::NfcCoupon_TypeLength=0x0D;
 //Payload Length
 const byte CouponRecord::NfcCoupon_PayloadLength=0x04;
 //Payload Type aqcoupon
-const byte CouponRecord::NfcCoupon_PayloadType[8]={0x61, 0x71, 0x63, 0x6F, 0x75, 0x70, 0x6F, 0x6E};
+const byte CouponRecord::NfcCoupon_PayloadType[13]={0x74, 0x65, 0x78, 0x74, 0x2F, 0x61, 0x71, 0x63, 0x6F, 0x75, 0x70, 0x6F, 0x6E};
 //Apud header
 const byte CouponRecord::NfcCoupon_Apdu[4]={0x00, 0xDC, 0x04, 0x00};
 
