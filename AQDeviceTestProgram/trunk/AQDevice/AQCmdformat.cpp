@@ -53,9 +53,16 @@ const byte CAQCmdFormat::Timeout = 0x03;
 
 //폴링 스타트 Data
 //Tyep Value
+const byte CAQCmdFormat::PollingEventType_Composite = 0x00;
 const byte CAQCmdFormat::PollingEventType_Reader = 0x01;
 const byte CAQCmdFormat::PollingEventType_P2p = 0x02;
 const byte CAQCmdFormat::PollingEventType_Card = 0x03;
+
+//Composite Mode Setting
+const byte CAQCmdFormat::Composite_None = 0x00;
+const byte CAQCmdFormat::Composite_AutoModeChange = 0x01;
+const byte CAQCmdFormat::Composite_CardModeDataChange = 0x02;
+
 //Reader Mode Setting
 const byte CAQCmdFormat::Reader_None = 0x00;
 const byte CAQCmdFormat::Reader_TypeA = 0x01;

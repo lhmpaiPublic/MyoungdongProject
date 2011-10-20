@@ -20,7 +20,13 @@
 // 
 // }
 
-
+// 	DWORD dwLStyle = WS_VISIBLE|WS_CHILD | WS_CLIPCHILDREN | LBS_OWNERDRAWFIXED;
+// 	HWND Listhwnd = TestListBox.Create(hWnd, CRect(90, 40, 200, 200), _T("1111"), dwLStyle,NULL, 114 );
+// 	TestListBox.SetItemHeight(-1,20);
+// 	TestListBox.AddString("111111111111111111111");
+// 	TestListBox.AddString("222");
+// 	TestListBox.AddString("333");
+// 	TestListBox.SetCurSel(0);
 class CSuperListBox : public CWindowImpl<CSuperListBox, CListBox>
 	,public COwnerDraw<CSuperListBox>
 	,public CMessageFilter

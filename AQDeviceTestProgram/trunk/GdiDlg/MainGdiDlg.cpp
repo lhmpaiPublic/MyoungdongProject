@@ -81,6 +81,30 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	_tcscpy_s(fontinfo.lfFaceName,sizeof(fontinfo.lfFaceName),_T("±¼¸²Ã¼"));
 	fontcolor=RGB(255,0,0);
 
+	//Composite Mode Setting
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_Composite, CAQCmdFormat::Composite_CardModeDataChange, "CardModeDataChange");
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_Composite, CAQCmdFormat::Composite_AutoModeChange, "AutoModeChange");	
+
+	//Reader Mode Setting
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_Reader, CAQCmdFormat::Reader_Iso15693, "Reader_Iso15693");
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_Reader, CAQCmdFormat::Reader_Felica424, "Reader_Felica424");
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_Reader, CAQCmdFormat::Reader_Felica212, "Reader_Felica212");
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_Reader, CAQCmdFormat::Reader_TypeB, "Reader_TypeB");
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_Reader, CAQCmdFormat::Reader_TypeA, "Reader_TypeA");
+
+	//P2P Mode Setting
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_P2p, CAQCmdFormat::P2P_424Kactive, "P2P_424Kactive");
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_P2p, CAQCmdFormat::P2P_212Kactive, "P2P_212Kactive");
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_P2p, CAQCmdFormat::P2P_106Kactive, "P2P_106Kactive");
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_P2p, CAQCmdFormat::P2P_424Kpassive, "P2P_424Kpassive");
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_P2p, CAQCmdFormat::P2P_212Kpassive, "P2P_212Kpassive");
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_P2p, CAQCmdFormat::P2P_106Kpassive, "P2P_106Kpassive");
+	
+	//Card Emulation Mode Setting
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_Card, CAQCmdFormat::Card_Wicard, "Card_Wicard");
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_Card, CAQCmdFormat::Card_Swpcard, "Card_Swpcard");
+	cmdlist.AddData(CAQCmdFormat::PollingEventType_Card, CAQCmdFormat::Card_Hostcard, "Card_Hostcard");
+
 	CRect parentRect;
 	::GetClientRect(_hWnd, &parentRect);
 
@@ -95,9 +119,9 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	PollingLoopStopbut.Create(hWnd, CRect(parentRect.left+720, parentRect.bottom-270, parentRect.left+820, parentRect.bottom-240),_T("PollingStop"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTON_POLLINGLOOPSTOP);
 
 	//COMMAND Text
-	CommandEditText.Create(hWnd, CRect(parentRect.left, parentRect.top+50, parentRect.right, parentRect.top+80),_T("COMMAND"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	CommandEditText.Create(hWnd, CRect(parentRect.left, parentRect.top+50, parentRect.left+200, parentRect.top+80),_T("COMMAND"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//COMMAND View Text
-	CommandListViewEditText.Create(hWnd, CRect(parentRect.left, parentRect.bottom-230, parentRect.right, parentRect.bottom-210),_T("COMMAND VIEW"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	CommandListViewEditText.Create(hWnd, CRect(parentRect.left, parentRect.bottom-230, parentRect.left+200, parentRect.bottom-210),_T("COMMAND VIEW"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 
 	//Edit Style
 	DWORD dwEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_HSCROLL|ES_MULTILINE;;
@@ -110,24 +134,21 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	
 	//Combo Style
 	DWORD dwStyle = WS_VISIBLE|WS_CHILD | WS_CLIPCHILDREN | CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED;
-	NfcModeList.Create(hWnd, CRect(parentRect.left, parentRect.bottom-270, parentRect.left+150, parentRect.bottom-250), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGMODE );
-	NfcModeList.SetItemHeight(-1,20);
+	NfcModeList.Create(hWnd, CRect(parentRect.left, parentRect.bottom-270, parentRect.left+200, parentRect.bottom-245), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGMODE );
+	NfcModeList.SetItemHeight(-1,25);
+	NfcModeList.AddString("Composite Mode");
 	NfcModeList.AddString("Reader Mode");
-	NfcModeList.AddString("Card Emulation Mode");
 	NfcModeList.AddString("P2P Mode");
-	NfcModeList.SetCurSel(0);
+	NfcModeList.AddString("Card Emulation Mode");
+	NfcModeList.SetCurSel(1);
 
-	NfcTypeList.Create(hWnd, CRect(parentRect.left+150, parentRect.bottom-270, parentRect.left+300, parentRect.bottom-250), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGTYPE );
-	NfcTypeList.SetItemHeight(-1,20);
-	NfcTypeList.AddString("Type A");
-	NfcTypeList.AddString("Type B");
-	NfcTypeList.AddString("Felica212");
-	NfcTypeList.AddString("Felica424");
-	NfcTypeList.AddString("ISO15693");
+	NfcTypeList.Create(hWnd, CRect(parentRect.left+200, parentRect.bottom-270, parentRect.left+400, parentRect.bottom-245), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGTYPE );
+	NfcTypeList.SetItemHeight(-1,25);
+	cmdlist.GetCmdNameCombo(CAQCmdFormat::PollingEventType_Reader, &NfcTypeList);
 	NfcTypeList.SetCurSel(0);
 
-	NfcCommandFuncList.Create(hWnd, CRect(parentRect.left+300, parentRect.bottom-270, parentRect.left+500, parentRect.bottom-250), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGTYPE );
-	NfcCommandFuncList.SetItemHeight(-1,20);
+	NfcCommandFuncList.Create(hWnd, CRect(parentRect.left+400, parentRect.bottom-270, parentRect.left+600, parentRect.bottom-245), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGTYPE );
+	NfcCommandFuncList.SetItemHeight(-1,25);
 	NfcCommandFuncList.AddString("NdefDataWrite");
 	NfcCommandFuncList.AddString("NdefDataRead");
 	NfcCommandFuncList.AddString("NfcApduCmdResp");
@@ -142,14 +163,6 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	NfcCommandFuncList.AddString("NppServer");
 	NfcCommandFuncList.AddString("NppClient");
 	NfcCommandFuncList.SetCurSel(0);
-
-// 	DWORD dwLStyle = WS_VISIBLE|WS_CHILD | WS_CLIPCHILDREN | LBS_OWNERDRAWFIXED;
-// 	HWND Listhwnd = TestListBox.Create(hWnd, CRect(90, 40, 200, 200), _T("1111"), dwLStyle,NULL, 114 );
-// 	TestListBox.SetItemHeight(-1,20);
-// 	TestListBox.AddString("111111111111111111111");
-// 	TestListBox.AddString("222");
-// 	TestListBox.AddString("333");
-// 	TestListBox.SetCurSel(0);
 }
 //--------------------------------------------------------------
 //|
@@ -172,9 +185,7 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	{
 	case IDC_SUPERBUTTON_NFCOPEN:
 		{
-			CString str="ddddddddddddddd";
-			ATOM atom = GlobalAddAtom(str); 
-			PostMessage(hWnd, WM_MAINGDICALL,0,(LPARAM)atom);
+			
 		}break;
 	}
 	return b;
@@ -201,10 +212,13 @@ BOOL CMainGdiDlg::UserMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
 	{
 	case WM_MAINGDICALL:
 		{
-			char vc_b[256]; 
-			ATOM atom = (ATOM)lParam; 
-			GlobalGetAtomName(atom, vc_b, 256); 
-			CommandListViewEdit.MultiAddText(vc_b);
+// 			CString str="ddddddddddddddd";
+// 			ATOM atom = GlobalAddAtom(str); 
+// 			PostMessage(hWnd, WM_MAINGDICALL,0,(LPARAM)atom);
+// 			char vc_b[256]; 
+// 			ATOM atom = (ATOM)lParam; 
+// 			GlobalGetAtomName(atom, vc_b, 256); 
+// 			CommandListViewEdit.MultiAddText(vc_b);
 
 		}break;
 	default:
@@ -212,4 +226,42 @@ BOOL CMainGdiDlg::UserMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
 		}break;
 	}
 	return TRUE;
+}
+//--------------------------------------------------------------
+//|
+//|//User Message
+//|
+//---------------------------------------------------------------
+BOOL CMainGdiDlg::ControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl)
+{
+	switch(uNotifyCode)
+	{
+	case CBN_SELCHANGE:
+		{
+			switch(nID)
+			{
+			case IDC_SUPERCOMBO_NFCPOLLINGMODE:
+				{
+					int cursel = NfcModeList.GetCurSel();
+					NfcTypeList.ResetContent();
+					cmdlist.GetCmdNameCombo(cursel, &NfcTypeList);
+					NfcTypeList.SetCurSel(0);
+				}
+			}
+
+		}break;
+	default:
+		{
+		}break;
+	}
+	return TRUE;
+}
+//--------------------------------------------------------------
+//|
+//|//Data Setting
+//|
+//---------------------------------------------------------------
+void CMainGdiDlg::DataSetting()
+{
+
 }

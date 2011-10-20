@@ -8,6 +8,7 @@
 
 class CMainGdiDlg : public IMainGdiDlg
 {
+	CAtlListAqCmd cmdlist;
 public:
 	//생성자
 	CMainGdiDlg();
@@ -60,6 +61,8 @@ public:
 	//======================================================//
 	//그림을 다시 그리기 위해서 호출
 	virtual void MainGdiinvalidateRect(CRect* Rc, BOOL bErase);
+	//Data Setting
+	void DataSetting();
 	//=======================================================//
 	//======================================================//
 	//			변수
@@ -84,6 +87,8 @@ public:
 
 	//User Message
 	virtual BOOL UserMessage(UINT uMsg, WPARAM wParam = 0, LPARAM lParam = 0L);
+	//컨트롤 Notify
+	virtual BOOL ControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl);
 	//=======================================================//
 };
 #endif// __MAINGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

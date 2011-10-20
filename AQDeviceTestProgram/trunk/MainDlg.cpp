@@ -234,3 +234,15 @@ LRESULT CMainDlg::OnMainGdiCall(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /
 	}
 	return S_OK;
 }
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CMainDlg::OnControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl)
+{
+	if(gdi)
+	{
+		gdi->ControlNotifyMessage(uNotifyCode, nID, wndCtl);
+	}
+}

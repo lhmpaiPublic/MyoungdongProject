@@ -22,6 +22,7 @@ public:
 		MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
 		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
 		MESSAGE_HANDLER(WM_MAINGDICALL, OnMainGdiCall)
+		COMMAND_HANDLER_EX(IDC_SUPERCOMBO_NFCPOLLINGMODE, CBN_SELCHANGE, OnControlNotifyMessage)
 		COMMAND_ID_HANDLER(IDOK, OnOK)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
 		MESSAGE_HANDLER(WM_PAINT, OnPaint) // 메시지맵은 정의하되, 실제 함수는 선언하지 않아야한다.
@@ -81,4 +82,8 @@ public:
 	//			메인 윈도우 콜 메시지 함수
 	//======================================================//
 	LRESULT OnMainGdiCall(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/);
+	//======================================================//
+	//			통지
+	//======================================================//
+	void OnControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl);
 };
