@@ -30,10 +30,12 @@ void CMainGdiDlg::ControlDestroy()
 	CommandListViewEdit.DestroyWindow();
 	CommandEditText.DestroyWindow();
 	CommandEdit.DestroyWindow();
+	CommandValueStringEdit.DestroyWindow();
 	NfcModeList.DestroyWindow();
 	NfcTypeList.DestroyWindow();
 	NfcOpenbut.DestroyWindow();
 	NfcClosebut.DestroyWindow();
+	CmdMakebut.DestroyWindow();
 	PollingLoopStartbut.DestroyWindow();
 	PollingLoopStopbut.DestroyWindow();
 	NfcCommandFuncList.DestroyWindow();
@@ -112,6 +114,8 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	NfcOpenbut.Create(hWnd, CRect(parentRect.left,parentRect.top+ 5, parentRect.left+120, parentRect.top+40),_T("NFCOpen"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTON_NFCOPEN);
 	//NFC Close
 	NfcClosebut.Create(hWnd, CRect(parentRect.left+120,parentRect.top+ 5, parentRect.left+240, parentRect.top+40),_T("NFCClose"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTON_NFCCLOSE);
+	//Command Data Make
+	CmdMakebut.Create(hWnd, CRect(parentRect.right-90,parentRect.top+ 40, parentRect.right-10, parentRect.top+80),_T("CmdMake"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTON_CMDMAKE);
 
 	//Polling Start
 	PollingLoopStartbut.Create(hWnd, CRect(parentRect.left+610, parentRect.bottom-270, parentRect.left+710, parentRect.bottom-240),_T("PollingStart"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTON_POLLINGLOOPSTART);
@@ -119,12 +123,15 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	PollingLoopStopbut.Create(hWnd, CRect(parentRect.left+720, parentRect.bottom-270, parentRect.left+820, parentRect.bottom-240),_T("PollingStop"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTON_POLLINGLOOPSTOP);
 
 	//COMMAND Text
-	CommandEditText.Create(hWnd, CRect(parentRect.left, parentRect.top+50, parentRect.left+200, parentRect.top+80),_T("COMMAND"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	CommandEditText.Create(hWnd, CRect(parentRect.left, parentRect.top+50, parentRect.left+80, parentRect.top+80),_T("COMMAND"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//COMMAND View Text
 	CommandListViewEditText.Create(hWnd, CRect(parentRect.left, parentRect.bottom-230, parentRect.left+200, parentRect.bottom-210),_T("COMMAND VIEW"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 
-	//Edit Style
 	DWORD dwEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_HSCROLL|ES_MULTILINE;;
+	//COMMAND
+	CommandValueStringEdit.Create(hWnd, CRect(parentRect.left+80, parentRect.top+40, parentRect.right-100, parentRect.top+80), _T(""), dwEditStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_COMMANDAPDUSTRING);
+	//Edit Style
+	//DWORD dwEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_HSCROLL|ES_MULTILINE;;
 	//COMMAND
 	CommandEdit.Create(hWnd, CRect(parentRect.left, parentRect.top+80, parentRect.right, parentRect.top+125), _T(""), dwEditStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_COMMAND);
 	//Edit Style
@@ -132,8 +139,9 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//COMMAND View
 	CommandListViewEdit.Create(hWnd, CRect(parentRect.left, parentRect.bottom-200, parentRect.right, parentRect.bottom), _T(""), dwEditMultilineStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_COMMANDVIEW);
 	
+
 	//Combo Style
-	DWORD dwStyle = WS_VISIBLE|WS_CHILD | WS_CLIPCHILDREN | CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED;
+	DWORD dwStyle = WS_VISIBLE|WS_CHILD|WS_BORDER | WS_CLIPCHILDREN | CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED;
 	NfcModeList.Create(hWnd, CRect(parentRect.left, parentRect.bottom-270, parentRect.left+200, parentRect.bottom-245), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGMODE );
 	NfcModeList.SetItemHeight(-1,25);
 	NfcModeList.AddString("Composite Mode");
@@ -150,19 +158,35 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	NfcCommandFuncList.Create(hWnd, CRect(parentRect.left+400, parentRect.bottom-270, parentRect.left+600, parentRect.bottom-245), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGTYPE );
 	NfcCommandFuncList.SetItemHeight(-1,25);
 	NfcCommandFuncList.AddString("NdefDataWrite");
+	comFunc.AddHead(CAQCmdFormat::NdefDataWrite);
 	NfcCommandFuncList.AddString("NdefDataRead");
+	comFunc.AddHead(CAQCmdFormat::NdefDataRead);
 	NfcCommandFuncList.AddString("NfcApduCmdResp");
+	comFunc.AddHead(CAQCmdFormat::NfcApduCmdResp);
 	NfcCommandFuncList.AddString("SessionClose");
+	comFunc.AddHead(CAQCmdFormat::SessionClose);
 	NfcCommandFuncList.AddString("MifareAuth");
+	comFunc.AddHead(CAQCmdFormat::MifareAuth);
 	NfcCommandFuncList.AddString("MifareRead");
+	comFunc.AddHead(CAQCmdFormat::MifareRead);
 	NfcCommandFuncList.AddString("MifareWrite");
+	comFunc.AddHead(CAQCmdFormat::MifareWrite);
 	NfcCommandFuncList.AddString("MifareInc");
+	comFunc.AddHead(CAQCmdFormat::MifareInc);
 	NfcCommandFuncList.AddString("MifareDec");
+	comFunc.AddHead(CAQCmdFormat::MifareDec);
 	NfcCommandFuncList.AddString("MifareTranser");
+	comFunc.AddHead(CAQCmdFormat::MifareTranser);
 	NfcCommandFuncList.AddString("MifareRestore");
+	comFunc.AddHead(CAQCmdFormat::MifareRestore);
 	NfcCommandFuncList.AddString("NppServer");
+	comFunc.AddHead(CAQCmdFormat::NppServer);
 	NfcCommandFuncList.AddString("NppClient");
+	comFunc.AddHead(CAQCmdFormat::NppClient);
 	NfcCommandFuncList.SetCurSel(0);
+	if(AqDevice.initDevice(hWnd, obj))
+	{
+	}
 }
 //--------------------------------------------------------------
 //|
@@ -185,7 +209,26 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 	{
 	case IDC_SUPERBUTTON_NFCOPEN:
 		{
-			
+			AqDevice.NFCOpen();
+		}break;
+	case IDC_SUPERBUTTON_NFCCLOSE:
+		{
+			AqDevice.NFCClose();
+		}break;
+	case IDC_SUPERBUTTON_POLLINGLOOPSTART:
+		{
+			int cursel =  NfcTypeList.GetCurSel();
+			CString str;
+			NfcTypeList.GetLBText(cursel,str);
+			AqDevice.NFCClose();
+
+		}break;
+	case IDC_SUPERBUTTON_POLLINGLOOPSTOP:
+		{
+			AqDevice.PollingStop();
+		}break;
+	case IDC_SUPERBUTTON_CMDMAKE:
+		{
 		}break;
 	}
 	return b;
@@ -221,6 +264,14 @@ BOOL CMainGdiDlg::UserMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
 // 			CommandListViewEdit.MultiAddText(vc_b);
 
 		}break;
+	case WM_COMMANDDEBUGSTRING:
+		{
+			char vc_b[256]; 
+			ATOM atom = (ATOM)lParam; 
+			GlobalGetAtomName(atom, vc_b, 256); 
+			CommandListViewEdit.MultiAddText(vc_b);
+
+		}break;
 	default:
 		{
 		}break;
@@ -246,7 +297,7 @@ BOOL CMainGdiDlg::ControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl
 					NfcTypeList.ResetContent();
 					cmdlist.GetCmdNameCombo(cursel, &NfcTypeList);
 					NfcTypeList.SetCurSel(0);
-				}
+				}break;
 			}
 
 		}break;
@@ -264,4 +315,14 @@ BOOL CMainGdiDlg::ControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl
 void CMainGdiDlg::DataSetting()
 {
 
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+
+BOOL CMainGdiDlg::NfcEventCall(WPARAM wParam)
+{
+	return AqDevice.NfcEventCall(wParam);;
 }

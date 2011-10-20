@@ -23,8 +23,6 @@ GAFileStream::~GAFileStream(void)
 //---------------------------------------------------------------
 BOOL GAFileStream::CreateLineReadFile(CString filename, vecFileStreamString& vecfile)
 {
-	TCHAR fullpath[MAX_PATH];
-	_stprintf_s(fullpath,MAX_PATH ,_T("%s\\%s"),_T("\\NandFlash\\PhoneP2p"), filename);
 	TCHAR buf[MAX_PATH];
 	int len;
 	FILE* fp;
@@ -63,8 +61,6 @@ BOOL GAFileStream::CreateLineReadFile(CString filename, vecFileStreamString& vec
 //---------------------------------------------------------------
 BOOL GAFileStream::CreateLineWriteFile(CString filename, vecFileStreamString& vecfile)
 {
-	TCHAR fullpath[MAX_PATH];
-	_stprintf_s(fullpath,MAX_PATH ,_T("%s\\%s"),_T("\\NandFlash\\PhoneP2p"), filename);
 	FILE* fp;
 	_tfopen_s(&fp, filename, _T("wt"));
 	if(fp)

@@ -22,6 +22,8 @@ public:
 		MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
 		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
 		MESSAGE_HANDLER(WM_MAINGDICALL, OnMainGdiCall)
+		MESSAGE_HANDLER(WM_COMMANDDEBUGSTRING, OnMainGdiCall)
+		MESSAGE_HANDLER(WM_NFCEVENTCALL, OnNfcEventCall)
 		COMMAND_HANDLER_EX(IDC_SUPERCOMBO_NFCPOLLINGMODE, CBN_SELCHANGE, OnControlNotifyMessage)
 		COMMAND_ID_HANDLER(IDOK, OnOK)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
@@ -86,4 +88,8 @@ public:
 	//			≈Î¡ˆ
 	//======================================================//
 	void OnControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl);
+	//======================================================//
+	//			
+	//======================================================//
+	LRESULT OnNfcEventCall(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 };

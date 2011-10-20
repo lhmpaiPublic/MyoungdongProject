@@ -163,5 +163,9 @@ public:
 	BOOL NDEFWriteChangeLoop();
 	//
 	void NDEFWrite_init();
+	//
+	void DebugEditCall(CString str);
+	//
+	BOOL PollingStartting(byte Nfcmode, byte Nfctype, byte functype, CString commanddata);
 };
 #endif// __DEVICECMD_74F736E25AB94b5dA789E4730F58F2A1_H__

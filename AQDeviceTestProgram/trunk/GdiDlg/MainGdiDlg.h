@@ -9,6 +9,10 @@
 class CMainGdiDlg : public IMainGdiDlg
 {
 	CAtlListAqCmd cmdlist;
+	//aq 디바이스
+	CDeviceCmd AqDevice;
+
+	CAtlList<int> comFunc;
 public:
 	//생성자
 	CMainGdiDlg();
@@ -34,6 +38,8 @@ public:
 	CSuperButton NfcOpenbut;
 	//NFCOpen button
 	CSuperButton NfcClosebut;
+	//NFCOpen button
+	CSuperButton CmdMakebut;
 
 	//NFCOpen button
 	CSuperButton PollingLoopStartbut;
@@ -42,6 +48,8 @@ public:
 
 	//Command Text
 	CSuperStatic CommandEditText;
+	//전송 Data Command Value String
+	CSuperEditImpl CommandValueStringEdit;
 	//전송 Data Command
 	CSuperEditImpl CommandEdit;
 	//Data Command View Text
@@ -84,7 +92,8 @@ public:
 	virtual void DrawPaint();
 	//버튼 클릭 메시지(버튼 클릭 전체)
 	virtual BOOL ButtonClickedMessage(UINT uNotifyCode, int nID);
-
+	//NFC Call
+	virtual BOOL NfcEventCall(WPARAM wParam);
 	//User Message
 	virtual BOOL UserMessage(UINT uMsg, WPARAM wParam = 0, LPARAM lParam = 0L);
 	//컨트롤 Notify

@@ -204,7 +204,7 @@ void CSuperCombo::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 		//TCHAR szCustom[32] = _T("테스트스트링"); 
 		dc.SetBkMode(TRANSPARENT); 
 		dc.SetTextColor(RGB(255,255,255)); 
-		dc.DrawText(lpszText, -1, &rc, DT_SINGLELINE | DT_CENTER | DT_VCENTER); 
+		dc.DrawText(lpszText, (int)_tcslen(lpszText), &rc, DT_SINGLELINE | DT_CENTER | DT_VCENTER | DT_INTERNAL); 
 	//} 
 #endif //
 } 
