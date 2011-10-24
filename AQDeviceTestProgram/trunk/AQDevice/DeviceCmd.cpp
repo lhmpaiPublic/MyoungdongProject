@@ -835,6 +835,9 @@ CDeviceCmd::ComKind CDeviceCmd::NfcResponseLoop(byte* data, int readlen)
 	{
 		return (CDeviceCmd::ComKind)RespCommand;
 	}
+	//에러 코드가 발생할 때 데이터를 모두 출력하게 한다
+	memcpy(&RespData[0], &data[0], readlen);
+	Resplen=readlen;
 	return (CDeviceCmd::ComKind)RespError;
 }
 
@@ -905,7 +908,7 @@ BOOL CDeviceCmd::NfcEventCall(WPARAM wParam)
 		}break;
 	default:
 		{
-			DebugEditCall(_T("Unknown data"));
+			DebugEditCall(_T("Error Data Full View"));
 			CString dt = CTypeChangHelp::byteToHexbyteValue(RespData, Resplen);
 			DebugEditCall(dt.GetBuffer(0));
 			CString errdata;
