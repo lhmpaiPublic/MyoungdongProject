@@ -19,14 +19,9 @@ public:
 
 	//Payload Type 
 	static const byte NfcAdvert_PayloadType[16];
-
-	//Apud header
-	static const byte NfcAdvert_Apdu[4];
 	//
 	static byte* makePayloadData(CString adorg, CString link, CString delivery, byte* NfcParserData, int& NfcParserDatalen);
 	//
-	static byte* makeApduData(CString adorg, CString link, CString delivery, byte* ApduData, int& ApudDatalen);
-
 	static int PayloadString(CString adorg, CString link, CString delivery, byte* payload, int len);
 };
 #endif //__ADVERTRECORD_74F736E25AB94b5dA789E4730F58F2A1_H__

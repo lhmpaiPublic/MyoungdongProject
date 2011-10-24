@@ -191,52 +191,113 @@ BOOL CDeviceCmd::ModeReset_init()
 //---------------------------------------------------------------
 void CDeviceCmd::LoadCommandData()
 {
+// 	byte apdutemp[]={0x92, 0x17, 0x0A, 0x61, 0x70, 0x70, 0x6C, 0x69, 0x63, 0x61, 0x74, 0x69,
+// 		0x6F, 0x6E, 0x2F, 0x76, 0x6E, 0x64,0x2E, 0x61, 0x71, 0x2E, 0x64, 0x61, 0x74, 0x61, 0x31, 0x32,
+// 		0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x30, 0x51, 0x01, 0x29, 0x55, 0x00, 0x68, 0x74, 0x74,
+// 		0x70, 0x3A, 0x2F, 0x2F, 0x31, 0x39, 0x32, 0x2E, 0x31, 0x36, 0x38, 0x2E, 0x31, 0x30, 0x2E, 0x32,
+// 		0x30, 0x33, 0x2F, 0x41, 0x6E, 0x64, 0x72, 0x6F, 0x69, 0x64, 0x4E, 0x66, 0x63, 0x54, 0x65, 0x73,
+// 		0x74, 0x2E, 0x61, 0x70, 0x6B};
+//  	commanddata.AddData(2, apdutemp, 81);
+// 	commanddata.AddData(5, apdutemp, 81);
+// 	commanddata.AddData(8, apdutemp, 81);
+// 	commanddata.AddData(11, apdutemp, 81);
+// 	commanddata.AddData(4, apdutemp, 81);
+// 	commanddata.AddData(5, apdutemp, 81);
+// 	commanddata.AddData(6, apdutemp, 81);
+
 	byte apdu[MAX_COMMANDDATA];
 	int apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("E52P", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000032", apdu, apdulen);
+	int urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(0, apdu, apdulen);
+
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("E51B", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000033", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(1, apdu, apdulen);
+
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("E53D", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000035", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(2, apdu, apdulen);
+
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("E52A", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000041", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(3, apdu, apdulen);
+
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("E52L", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000042", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(4, apdu, apdulen);
+
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("E53K", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000044", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(5, apdu, apdulen);
+
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("E51F", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000052", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(6, apdu, apdulen);
+
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("E53G", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000055", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(7, apdu, apdulen);
+
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("E53B", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000010001", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(8, apdu, apdulen);
+
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("E53C", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000010002", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(9, apdu, apdulen);
+
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("E51G", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000010003", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(10, apdu, apdulen);
+
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makeApduData("E51K", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000010004", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(11, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	AdvertRecord::makeApduData("Galaxy Note", "samasung", "Product Ad", apdu, apdulen);
+	AdvertRecord::makePayloadData("Galaxy Note", "samasung", "Product Ad", apdu, apdulen);
 	commanddata.AddData(12, apdu, apdulen);
 	apdulen = MAX_COMMANDDATA;
-	AdvertRecord::makeApduData("Mercedes Benz CLS", "Benz", "Brand Ad", apdu, apdulen);
+	AdvertRecord::makePayloadData("Mercedes Benz CLS", "Benz", "Brand Ad", apdu, apdulen);
 	commanddata.AddData(13, apdu, apdulen);
 	apdulen = MAX_COMMANDDATA;
-	AdvertRecord::makeApduData("Blue Salt", "AQ Cinema", "Movie Ad", apdu, apdulen);
+	AdvertRecord::makePayloadData("Blue Salt", "AQ Cinema", "Movie Ad", apdu, apdulen);
 	commanddata.AddData(14, apdu, apdulen);
 }
 //--------------------------------------------------------------

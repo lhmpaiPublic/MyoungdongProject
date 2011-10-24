@@ -880,6 +880,10 @@
 					RelativePath=".\NfcDataParser\NfcDataParser.h"
 					>
 				</File>
+				<File
+					RelativePath=".\NfcDataParser\NfcUriRecord.h"
+					>
+				</File>
 			</Filter>
 			<Filter
 				Name="Source Files"
@@ -890,6 +894,10 @@
 				</File>
 				<File
 					RelativePath=".\NfcDataParser\CouponRecord.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\NfcDataParser\NfcUriRecord.cpp"
 					>
 				</File>
 			</Filter>

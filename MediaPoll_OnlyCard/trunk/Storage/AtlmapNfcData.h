@@ -8,6 +8,8 @@
 
 class CAtlmapNfcData
 {
+	//Apud header
+	static const byte NfcApduCmdHeader[4];
 	struct Data 
 	{
 		int datalen;
@@ -30,7 +32,7 @@ public:
 	//아이템 모두 삭제
 	BOOL DeleteDataAll();
 	//(Key 이름으로)
-	int GetData(int name, byte* data, int datalen);
+	int GetApduCmdData(int name, byte* data, int datalen);
 	//
 	int GetNdefData(int name, byte* data, int datalen);
 };

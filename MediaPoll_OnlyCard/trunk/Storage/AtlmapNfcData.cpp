@@ -6,7 +6,8 @@
 //|버튼 멤버 함수
 //|
 //---------------------------------------------------------------
-
+//Apud header(Apdu command 함수 호출 시 연결
+const byte CAtlmapNfcData::NfcApduCmdHeader[4]={0x00, 0xDC, 0x04, 0x00};
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -87,7 +88,7 @@ BOOL CAtlmapNfcData::DeleteDataAll()
 //|
 //|
 //---------------------------------------------------------------
-int CAtlmapNfcData::GetData(int name, byte* data, int datalen)
+int CAtlmapNfcData::GetNdefData(int name, byte* data, int datalen)
 {
 	if(storage.IsEmpty()) return NULL;
 	Data dt;
@@ -104,14 +105,18 @@ int CAtlmapNfcData::GetData(int name, byte* data, int datalen)
 //|
 //|
 //---------------------------------------------------------------
-int CAtlmapNfcData::GetNdefData(int name, byte* data, int datalen)
+int CAtlmapNfcData::GetApduCmdData(int name, byte* data, int datalen)
 {
 	if(storage.IsEmpty()) return NULL;
 	Data dt;
 	if(storage.Lookup(name, dt))
 	{
-		datalen = dt.datalen-5;
-		memcpy(data, &dt.data[5], datalen);
+		datalen=0;
+		memcpy(&data[datalen], &NfcApduCmdHeader[0], 4);
+		datalen+=4;
+		data[datalen++]=dt.datalen&0xFF;
+		memcpy(&data[datalen], &dt.data[0], dt.datalen);
+		datalen += dt.datalen;
 		return datalen;
 	}
 	return 0;
