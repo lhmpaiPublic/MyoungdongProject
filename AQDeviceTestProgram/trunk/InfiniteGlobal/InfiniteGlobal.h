@@ -17,4 +17,17 @@
 //NFCEVENT CALL 메시지(스래드에서 호출)
 #define WM_NFCEVENTCALL WM_USER + 122
 
+//Call wParam
+
+enum MyCmdCall{
+	//NFC 상태 플래그
+	//data change
+	NdefDataChange = 0x01,
+	//file off msg
+	FiledOffMsg = 0x02,
+	//Main Gdi Message Call
+	//tag 전송 완료
+	tagcomplet = 0x10
+};
+
 #endif //__INFINITEGLOBAL_B7A15A9D01DC403996FC45F7F92F52D3_H__

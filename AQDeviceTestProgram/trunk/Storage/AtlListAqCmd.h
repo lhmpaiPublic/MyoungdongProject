@@ -12,7 +12,7 @@ class CAtlListAqCmd
 {
 	struct mItem
 	{
-		int cmd;
+		byte cmd;
 		CString cmdName;
 	};
 	class MyTraits : public CElementTraits<mItem>
@@ -42,7 +42,7 @@ public:
 	//아이템 모두 삭제
 	BOOL DeleteDataAll();
 	//
-	BOOL GetCmd(int storagekey, CString _cmdName, int& _cmd);
+	BOOL GetCmd(int storagekey, CString _cmdName, byte& _cmd);
 	//
 	BOOL GetCmdName(int storagekey, CAtlList<CString>& listitem);
 	//

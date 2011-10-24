@@ -13,6 +13,9 @@ class CMainGdiDlg : public IMainGdiDlg
 	CDeviceCmd AqDevice;
 
 	CAtlList<int> comFunc;
+
+	//Command data 저장소
+	CAtlmapNfcData commanddata;
 public:
 	//생성자
 	CMainGdiDlg();
@@ -71,6 +74,8 @@ public:
 	virtual void MainGdiinvalidateRect(CRect* Rc, BOOL bErase);
 	//Data Setting
 	void DataSetting();
+	// Command Data 만들기
+	void LoadCommandData();
 	//=======================================================//
 	//======================================================//
 	//			변수

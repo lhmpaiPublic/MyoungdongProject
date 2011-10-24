@@ -1,0 +1,51 @@
+//{{NO_DEPENDENCIES}}
+// Microsoft Visual C++ generated include file.
+// Used by Baseclass.rc
+//
+#define IDR_MAINFRAME                   128
+#define IDD_MAINDLG                     129
+#define IDD_COUPONPOP                   130
+#define IDD_COMPLETDLG                  131
+#define IDR_GIF10                       210
+#define IDR_GIF11                       211
+#define IDR_GIF12                       212
+#define IDB_SUNSET                      213
+#define IDB_JPG1                        222
+#define IDB_CPPNG01                     223
+#define IDB_CPPNG02                     224
+#define IDB_CPPNG03                     225
+#define IDB_CPPNG04                     226
+#define IDB_CPPNG05                     227
+#define IDB_CPPNG06                     228
+#define IDB_CPPNG07                     230
+#define IDB_CPPNG08                     231
+#define IDB_CPPNG09                     232
+#define IDB_CPPNG10                     233
+#define IDB_CPPNG11                     234
+#define IDB_CPPNG12                     235
+#define IDB_CPPNGX                      236
+#define IDB_COMPLET                     248
+#define IDB_BTNMASK_1                   249
+#define IDR_GIF01                       261
+#define IDR_GIF02                       262
+#define IDR_GIF03                       263
+#define IDR_GIF04                       264
+#define IDR_GIF05                       265
+#define IDR_GIF06                       266
+#define IDR_GIF07                       267
+#define IDR_GIF08                       268
+#define IDR_GIF09                       269
+#define IDB_PNG1                        269
+#define IDB_DLGMASK_1                   269
+#define IDC_CURSOR1                     270
+
+// Next default values for new objects
+// 
+#ifdef APSTUDIO_INVOKED
+#ifndef APSTUDIO_READONLY_SYMBOLS
+#define _APS_NEXT_RESOURCE_VALUE        271
+#define _APS_NEXT_COMMAND_VALUE         32775
+#define _APS_NEXT_CONTROL_VALUE         1000
+#define _APS_NEXT_SYMED_VALUE           101
+#endif
+#endif

@@ -181,7 +181,8 @@ void CSuperListBox::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 
 	CDCHandle dc = lpDrawItemStruct->hDC; 
 	RECT rc = lpDrawItemStruct->rcItem; 
-	LPCTSTR lpszText = (LPCTSTR) lpDrawItemStruct->itemData; 
+	//LPCTSTR lpszText = (LPCTSTR) lpDrawItemStruct->itemData;
+	LPCTSTR lpszText = (char*)GetItemData(lpDrawItemStruct->itemID);
 	bool bSelected = lpDrawItemStruct->itemState & ODS_SELECTED; 
 
 	// Never paint selected color for combobox itself (edit part) 
@@ -192,8 +193,8 @@ void CSuperListBox::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 	dc.FillRect(&rc, brBack); 
 	::InflateRect(&rc, -s_cxIndent, -s_cyIndent); 
 	dc.FillSolidRect(&rc, RGB(0,0,0)); // Hmm, should have been a call to ::Rectangle() 
-	::InflateRect(&rc, -1, -1); 
-	dc.FillSolidRect(&rc, RGB(0,0,255)); 
+	//::InflateRect(&rc, -1, -1); 
+	//dc.FillSolidRect(&rc, RGB(0,0,255)); 
 
 #if /*defined(IDS_CUSTOM) && */(_ATL_VER >= 0x0700) 
 	// NOTE: A little hack to display the "Custom" text on 
@@ -202,9 +203,10 @@ void CSuperListBox::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 	//       before this file... 
 	//if( (clr & 0xFF000000) == 0xFF000000 ) { 
 		//TCHAR szCustom[32] = _T("테스트스트링"); 
-		dc.SetBkMode(TRANSPARENT); 
-		dc.SetTextColor(RGB(255,255,255)); 
-		dc.DrawText(lpszText, -1, &rc, DT_SINGLELINE | DT_CENTER | DT_VCENTER); 
+	int oldmode = dc.SetBkMode(TRANSPARENT); 
+	dc.SetTextColor(RGB(255,255,255)); 
+	dc.DrawText(lpszText, (int)_tcslen(lpszText), &rc, DT_SINGLELINE | DT_CENTER | DT_VCENTER | DT_WORDBREAK); 
+	dc.SetBkMode(oldmode);
 	//} 
 #endif //
 } 

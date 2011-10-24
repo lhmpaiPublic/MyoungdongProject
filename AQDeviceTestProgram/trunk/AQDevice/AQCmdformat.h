@@ -61,9 +61,9 @@ public:
 	static const byte PollingEventType_Card;
 
 	//Composite Mode Setting
-	static const byte CAQCmdFormat::Composite_None;
-	static const byte CAQCmdFormat::Composite_AutoModeChange;
-	static const byte CAQCmdFormat::Composite_CardModeDataChange;
+	static const byte Composite_None;
+	static const byte Composite_AutoModeChange;
+	static const byte Composite_CardModeDataChange;
 
 	//Reader Mode Setting
 	static const byte Reader_None;

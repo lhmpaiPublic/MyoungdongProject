@@ -158,34 +158,35 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	NfcCommandFuncList.Create(hWnd, CRect(parentRect.left+400, parentRect.bottom-270, parentRect.left+600, parentRect.bottom-245), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGTYPE );
 	NfcCommandFuncList.SetItemHeight(-1,25);
 	NfcCommandFuncList.AddString("NdefDataWrite");
-	comFunc.AddHead(CAQCmdFormat::NdefDataWrite);
+	comFunc.AddTail(CAQCmdFormat::NdefDataWrite);
 	NfcCommandFuncList.AddString("NdefDataRead");
-	comFunc.AddHead(CAQCmdFormat::NdefDataRead);
+	comFunc.AddTail(CAQCmdFormat::NdefDataRead);
 	NfcCommandFuncList.AddString("NfcApduCmdResp");
-	comFunc.AddHead(CAQCmdFormat::NfcApduCmdResp);
+	comFunc.AddTail(CAQCmdFormat::NfcApduCmdResp);
 	NfcCommandFuncList.AddString("SessionClose");
-	comFunc.AddHead(CAQCmdFormat::SessionClose);
+	comFunc.AddTail(CAQCmdFormat::SessionClose);
 	NfcCommandFuncList.AddString("MifareAuth");
-	comFunc.AddHead(CAQCmdFormat::MifareAuth);
+	comFunc.AddTail(CAQCmdFormat::MifareAuth);
 	NfcCommandFuncList.AddString("MifareRead");
-	comFunc.AddHead(CAQCmdFormat::MifareRead);
+	comFunc.AddTail(CAQCmdFormat::MifareRead);
 	NfcCommandFuncList.AddString("MifareWrite");
-	comFunc.AddHead(CAQCmdFormat::MifareWrite);
+	comFunc.AddTail(CAQCmdFormat::MifareWrite);
 	NfcCommandFuncList.AddString("MifareInc");
-	comFunc.AddHead(CAQCmdFormat::MifareInc);
+	comFunc.AddTail(CAQCmdFormat::MifareInc);
 	NfcCommandFuncList.AddString("MifareDec");
-	comFunc.AddHead(CAQCmdFormat::MifareDec);
+	comFunc.AddTail(CAQCmdFormat::MifareDec);
 	NfcCommandFuncList.AddString("MifareTranser");
-	comFunc.AddHead(CAQCmdFormat::MifareTranser);
+	comFunc.AddTail(CAQCmdFormat::MifareTranser);
 	NfcCommandFuncList.AddString("MifareRestore");
-	comFunc.AddHead(CAQCmdFormat::MifareRestore);
+	comFunc.AddTail(CAQCmdFormat::MifareRestore);
 	NfcCommandFuncList.AddString("NppServer");
-	comFunc.AddHead(CAQCmdFormat::NppServer);
+	comFunc.AddTail(CAQCmdFormat::NppServer);
 	NfcCommandFuncList.AddString("NppClient");
-	comFunc.AddHead(CAQCmdFormat::NppClient);
+	comFunc.AddTail(CAQCmdFormat::NppClient);
 	NfcCommandFuncList.SetCurSel(0);
 	if(AqDevice.initDevice(hWnd, obj))
 	{
+		LoadCommandData();
 	}
 }
 //--------------------------------------------------------------
@@ -217,10 +218,26 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		}break;
 	case IDC_SUPERBUTTON_POLLINGLOOPSTART:
 		{
-			int cursel =  NfcTypeList.GetCurSel();
-			CString str;
-			NfcTypeList.GetLBText(cursel,str);
-			AqDevice.NFCClose();
+			//polling mode value
+			int pollingmode = NfcModeList.GetCurSel();
+			//polling type value
+			byte pollingtype =  NfcTypeList.GetCurSel();
+			//type string value
+			CString str = (char*)NfcTypeList.GetItemData(pollingtype);
+			//polling type 가져오기
+			byte _cmd=0;
+			cmdlist.GetCmd(pollingmode, str, _cmd);
+			//func type
+			int functype = comFunc.GetAt(comFunc.FindIndex(NfcCommandFuncList.GetCurSel()));
+			AqDevice.PollingStartting(pollingmode, _cmd, functype);
+
+			byte sendbuffer[MAX_COMMANDDATA];
+			int intlen;
+			if(functype==AqDevice.NdefDataWrite)
+				intlen = commanddata.GetNdefData(0, &sendbuffer[0], MAX_COMMANDDATA);
+			else if(functype==AqDevice.NfcApduCmdResp)
+				intlen = commanddata.GetData(0, &sendbuffer[0], MAX_COMMANDDATA);
+			AqDevice.SetNFCCommandData(sendbuffer, intlen);
 
 		}break;
 	case IDC_SUPERBUTTON_POLLINGLOOPSTOP:
@@ -255,20 +272,23 @@ BOOL CMainGdiDlg::UserMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
 	{
 	case WM_MAINGDICALL:
 		{
-// 			CString str="ddddddddddddddd";
-// 			ATOM atom = GlobalAddAtom(str); 
-// 			PostMessage(hWnd, WM_MAINGDICALL,0,(LPARAM)atom);
-// 			char vc_b[256]; 
-// 			ATOM atom = (ATOM)lParam; 
-// 			GlobalGetAtomName(atom, vc_b, 256); 
-// 			CommandListViewEdit.MultiAddText(vc_b);
-
+			switch(wParam)
+			{
+			case tagcomplet:
+				{
+					
+				}break;
+			default:
+				{
+					AqDevice.DeviceCmdCallMessage(wParam);
+				}break;
+			}
 		}break;
 	case WM_COMMANDDEBUGSTRING:
 		{
-			char vc_b[256]; 
+			char vc_b[BUFFSIZE_1024]; 
 			ATOM atom = (ATOM)lParam; 
-			GlobalGetAtomName(atom, vc_b, 256); 
+			GlobalGetAtomName(atom, vc_b, BUFFSIZE_1024); 
 			CommandListViewEdit.MultiAddText(vc_b);
 
 		}break;
@@ -325,4 +345,59 @@ void CMainGdiDlg::DataSetting()
 BOOL CMainGdiDlg::NfcEventCall(WPARAM wParam)
 {
 	return AqDevice.NfcEventCall(wParam);;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CMainGdiDlg::LoadCommandData()
+{
+	byte apdu[MAX_COMMANDDATA];
+	int apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E52P", apdu, apdulen);
+	commanddata.AddData(0, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E51B", apdu, apdulen);
+	commanddata.AddData(1, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E53D", apdu, apdulen);
+	commanddata.AddData(2, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E52A", apdu, apdulen);
+	commanddata.AddData(3, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E52L", apdu, apdulen);
+	commanddata.AddData(4, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E53K", apdu, apdulen);
+	commanddata.AddData(5, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E51F", apdu, apdulen);
+	commanddata.AddData(6, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E53G", apdu, apdulen);
+	commanddata.AddData(7, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E53B", apdu, apdulen);
+	commanddata.AddData(8, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E53C", apdu, apdulen);
+	commanddata.AddData(9, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E51G", apdu, apdulen);
+	commanddata.AddData(10, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	CouponRecord::makeApduData("E51K", apdu, apdulen);
+	commanddata.AddData(11, apdu, apdulen);
+
+	apdulen = MAX_COMMANDDATA;
+	AdvertRecord::makeApduData("Galaxy Note", "samasung", "Product Ad", apdu, apdulen);
+	commanddata.AddData(12, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	AdvertRecord::makeApduData("Mercedes Benz CLS", "Benz", "Brand Ad", apdu, apdulen);
+	commanddata.AddData(13, apdu, apdulen);
+	apdulen = MAX_COMMANDDATA;
+	AdvertRecord::makeApduData("Blue Salt", "AQ Cinema", "Movie Ad", apdu, apdulen);
+	commanddata.AddData(14, apdu, apdulen);
 }

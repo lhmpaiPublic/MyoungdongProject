@@ -17,6 +17,7 @@ class CDeviceCmd
 	IMyObject* obj;
 	IOutput* debug;
 	//NFC 상태 플래그
+public:
 	enum ComKind{
 		Ok =  0x00,
 		CrcError = 0x01,
@@ -51,20 +52,54 @@ class CDeviceCmd
 		NppClient = 0x53,
 		EventData = 0x80,
 		ReadReaderVersion = 0x99,
-		None = 0xFF};
+		None = 0xFF
+	};
+private:
+	//NFC 상태 플래그
+	//폴링 스타트 Data
+	//Tyep Value
+	enum PollingEventMode{
+		PollingEventType_Composite = 0x00,
+		PollingEventType_Reader = 0x01,
+		PollingEventType_P2p = 0x02,
+		PollingEventType_Card = 0x03,
+		PollingEventType_None = 0xFF
+	};
+	//Composite Mode Setting
+	enum CompositeType{
+		Composite_None = 0x00,
+		Composite_AutoModeChange = 0x01,
+		Composite_CardModeDataChange = 0x02
+	};
 
-		//NFC 상태 플래그
-		enum EventType{
-			NfcEventUnKnownType = 0x00,
-			NfcEventReaderType = 0x01,
-			NfcEventP2pType = 0x02,
-			NfcEventCardType = 0x03
-		};
-		//NFC 상태 플래그
-		enum MyCmdCall{
-			NdefDataChange = 0x01,
-			FiledOffMsg = 0x02
-		};
+	//Reader Mode Setting
+	enum ReaderType{
+		Reader_None = 0x00,
+		Reader_TypeA = 0x01,
+		Reader_TypeB = 0x02,
+		Reader_Felica212 = 0x04,
+		Reader_Felica424 = 0x08,
+		Reader_Iso15693 = 0x10
+	};
+
+	//P2P Mode Setting
+	enum P2PType{
+		P2P_None = 0x00,
+		P2P_106Kpassive = 0x01,
+		P2P_212Kpassive = 0x02,
+		P2P_424Kpassive = 0x04,
+		P2P_106Kactive = 0x08,
+		P2P_212Kactive = 0x10,
+		P2P_424Kactive = 0x20
+	};
+
+	//Card Emulation Mode Setting
+	enum CardEmulationType{
+		Card_None = 0x00,
+		Card_Hostcard = 0x01,
+		Card_Swpcard = 0x02,
+		Card_Wicard = 0x04
+	};
 	//NFC Open fd
 	byte nfcopenfd;
 	//시리얼 통신 클래스
@@ -79,6 +114,10 @@ class CDeviceCmd
 	byte RespData[MAX_COMMANDDATA];
 	//받은 데이터 길이
 	int Resplen;
+	//보낼 데이터(Tag data
+	byte sendtagdatabuffer[MAX_COMMANDDATA];
+	//보낼 데이터 길이
+	int sendtagdatabufferlen;
 	//
 	CEvent RespEvent;
 	//
@@ -90,8 +129,6 @@ class CDeviceCmd
 	int NFCCommandNum;
 	//세팅 
 	int NFCCommandSettingNum;
-	//Command data 저장소
-	CAtlmapNfcData commanddata;
 	//시리얼 컴포트 저장
 	CString ActiveComPort;
 	//
@@ -100,6 +137,8 @@ class CDeviceCmd
 	BOOL bCardFieldOn;
 	//
 	BOOL bNFCOpen;
+	//polling setting value
+	PollingEventMode PollingMode;
 public:
 	//생성자
 	CDeviceCmd(void);
@@ -146,19 +185,16 @@ public:
 	BOOL DeviceCmdCallMessage(WPARAM wParam);
 	//thread 함수
 	static DWORD WINAPI ThreadProcess(LPVOID lpArg);
-
+	//Composite Mode Event
+	void CompositeEventMessage(byte* data, int len);
 	//Reader Mode Event
 	void ReaderEventMessage(byte* data, int len);
 	//P2p Mode Event
 	void P2pEventMessage(byte* data, int len);
 	//Card Mode Event
 	void CardEventMessage(byte* data, int len);
-	// set NFCCommandNum
-	void SetNFCCommandNum(int num);
 	//
-	void SetFirstNFCCommandNum(int num);
-	//
-	void LoadCommandData();
+	void SetNFCCommandData(byte* senddata, int len);
 	//카드 데이터 Change Loop
 	BOOL NDEFWriteChangeLoop();
 	//
@@ -166,6 +202,6 @@ public:
 	//
 	void DebugEditCall(CString str);
 	//
-	BOOL PollingStartting(byte Nfcmode, byte Nfctype, byte functype, CString commanddata);
+	BOOL PollingStartting(byte Nfcmode, byte Nfctype, byte functype);
 };
 #endif// __DEVICECMD_74F736E25AB94b5dA789E4730F58F2A1_H__

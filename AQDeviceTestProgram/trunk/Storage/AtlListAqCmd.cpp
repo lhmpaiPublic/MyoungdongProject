@@ -33,7 +33,7 @@ BOOL CAtlListAqCmd::AddData(int storagekey, int _cmd, CString _cmdName)
 {
 	BOOL b=FALSE;
 	mItem add_teim;
-	add_teim.cmd=_cmd;
+	add_teim.cmd=_cmd&0xFF;
 	add_teim.cmdName=_cmdName;
 	storage[storagekey].AddHead(add_teim);
 	return b;
@@ -62,7 +62,7 @@ BOOL CAtlListAqCmd::DeleteDataAll()
 //|
 //|
 //---------------------------------------------------------------
-BOOL CAtlListAqCmd::GetCmd(int storagekey, CString _cmdName, int& _cmd)
+BOOL CAtlListAqCmd::GetCmd(int storagekey, CString _cmdName, byte& _cmd)
 {
 	BOOL b=FALSE;
 	mItem search_item;

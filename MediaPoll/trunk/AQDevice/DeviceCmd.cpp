@@ -2,7 +2,7 @@
 #include "stdAfx.h"
 #include <tchar.h>
 
-#define MODECHANGE_B7A15A9D01DC403996FC45F7F92F52D3
+//#define MODECHANGE_B7A15A9D01DC403996FC45F7F92F52D3
 
 //--------------------------------------------------------------
 //|
@@ -626,6 +626,9 @@ CDeviceCmd::ComKind CDeviceCmd::NfcResponseLoop(byte* data, int readlen)
 	{
 		return (CDeviceCmd::ComKind)RespCommand;
 	}
+	//에러 코드가 발생할 때 데이터를 모두 출력하게 한다
+	memcpy(&RespData[0], &data[0], readlen);
+	Resplen=readlen;
 	return (CDeviceCmd::ComKind)RespError;
 }
 
@@ -696,9 +699,12 @@ BOOL CDeviceCmd::NfcEventCall(WPARAM wParam)
 		}break;
 	default:
 		{
-			debug->Write(_T("Unknown data"));
+			debug->Write(_T("Error Data Full View"));
 			CString dt = CTypeChangHelp::byteToHexbyteValue(RespData, Resplen);
 			debug->Write(dt.GetBuffer(0));
+			CString errdata;
+			errdata.Format(_T("ErrorCode:%02x"), wParam);
+			debug->Write(errdata.GetBuffer(0));
 			if(ModeReset_init()==FALSE)
 			{
 				debug->Write(_T("ReStart Error"));
@@ -800,11 +806,11 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 		}
 		if(SESSIONClose())
 		{
-			debug->Write(_T("Session Ok"));
+			debug->Write(_T("Session Close Ok"));
 		}
 		else
 		{
-			debug->Write(_T("Session Ok"));
+			debug->Write(_T("Session Close Fiale"));
 			if(ModeReset_init()==FALSE)
 			{
 				debug->Write(_T("ReStart Error"));
@@ -814,10 +820,11 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 
 	}else if(data[0]==CAQCmdFormat::ReaderEvent_TargetEventLost)
 	{
-		if(ModeReset_init()==FALSE)
-		{
-			debug->Write(_T("ReStart Error"));
-		}
+		debug->Write(_T("TargetEventLost"));
+// 		if(ModeReset_init()==FALSE)
+// 		{
+// 			debug->Write(_T("ReStart Error"));
+// 		}
 	}
 }
 //--------------------------------------------------------------

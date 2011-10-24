@@ -167,7 +167,7 @@ void CSuperCombo::_Init()
 	ATLASSERT(::IsWindow(m_hWnd)); 
 	// Need to set these in resource editor 
 	// If it's a ListBox, use LBS_OWNERDRAWFIXED. 
-	ATLASSERT(GetStyle() & CBS_OWNERDRAWFIXED); 
+	//ATLASSERT(GetStyle() & CBS_OWNERDRAWFIXED); 
 } 
 //--------------------------------------------------------------
 //|
@@ -178,10 +178,10 @@ void CSuperCombo::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 { 
 	if( lpDrawItemStruct->itemID == -1 ) 
 		return; 
-
 	CDCHandle dc = lpDrawItemStruct->hDC; 
 	RECT rc = lpDrawItemStruct->rcItem; 
-	LPCTSTR lpszText = (LPCTSTR) lpDrawItemStruct->itemData; 
+	//LPCTSTR lpszText = (LPCTSTR) lpDrawItemStruct->itemData;
+	LPCTSTR lpszText = (char*)GetItemData(lpDrawItemStruct->itemID);
 	bool bSelected = lpDrawItemStruct->itemState & ODS_SELECTED; 
 
 	// Never paint selected color for combobox itself (edit part) 
@@ -202,9 +202,10 @@ void CSuperCombo::DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct)
 	//       before this file... 
 	//if( (clr & 0xFF000000) == 0xFF000000 ) { 
 		//TCHAR szCustom[32] = _T("테스트스트링"); 
-		dc.SetBkMode(TRANSPARENT); 
+		int oldmode = dc.SetBkMode(TRANSPARENT); 
 		dc.SetTextColor(RGB(255,255,255)); 
-		dc.DrawText(lpszText, (int)_tcslen(lpszText), &rc, DT_SINGLELINE | DT_CENTER | DT_VCENTER | DT_INTERNAL); 
+		dc.DrawText(lpszText, (int)_tcslen(lpszText), &rc, DT_SINGLELINE | DT_CENTER | DT_VCENTER | DT_WORDBREAK); 
+		dc.SetBkMode(oldmode);
 	//} 
 #endif //
 } 
