@@ -197,13 +197,6 @@ void CDeviceCmd::LoadCommandData()
 // 		0x70, 0x3A, 0x2F, 0x2F, 0x31, 0x39, 0x32, 0x2E, 0x31, 0x36, 0x38, 0x2E, 0x31, 0x30, 0x2E, 0x32,
 // 		0x30, 0x33, 0x2F, 0x41, 0x6E, 0x64, 0x72, 0x6F, 0x69, 0x64, 0x4E, 0x66, 0x63, 0x54, 0x65, 0x73,
 // 		0x74, 0x2E, 0x61, 0x70, 0x6B};
-//  	commanddata.AddData(2, apdutemp, 81);
-// 	commanddata.AddData(5, apdutemp, 81);
-// 	commanddata.AddData(8, apdutemp, 81);
-// 	commanddata.AddData(11, apdutemp, 81);
-// 	commanddata.AddData(4, apdutemp, 81);
-// 	commanddata.AddData(5, apdutemp, 81);
-// 	commanddata.AddData(6, apdutemp, 81);
 
 	byte apdu[MAX_COMMANDDATA];
 	int apdulen = MAX_COMMANDDATA;
@@ -291,14 +284,32 @@ void CDeviceCmd::LoadCommandData()
 	commanddata.AddData(11, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	AdvertRecord::makePayloadData("Galaxy Note", "samasung", "Product Ad", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("mp3:http://www.youtube.com/watch?v=9e5UHSc6u0M", apdu, apdulen);
 	commanddata.AddData(12, apdu, apdulen);
+
 	apdulen = MAX_COMMANDDATA;
-	AdvertRecord::makePayloadData("Mercedes Benz CLS", "Benz", "Brand Ad", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("mp3:http://www.youtube.com/watch?v=xqe9nXEyG0o", apdu, apdulen);
 	commanddata.AddData(13, apdu, apdulen);
+
 	apdulen = MAX_COMMANDDATA;
-	AdvertRecord::makePayloadData("Blue Salt", "AQ Cinema", "Movie Ad", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("music:http://www.youtube.com/watch?v=9e5UHSc6u0M", apdu, apdulen);
 	commanddata.AddData(14, apdu, apdulen);
+
+	apdulen = MAX_COMMANDDATA;
+	ContentsMallRecord::makePayloadData("music:http://www.youtube.com/watch?v=xqe9nXEyG0o", apdu, apdulen);
+	commanddata.AddData(15, apdu, apdulen);
+
+	apdulen = MAX_COMMANDDATA;
+	ContentsMallRecord::makePayloadData("video:롯데리아;http://121.254.234.134/p/lotteria.html", apdu, apdulen);
+	commanddata.AddData(16, apdu, apdulen);
+
+	apdulen = MAX_COMMANDDATA;
+	ContentsMallRecord::makePayloadData("video:카페베네;http://121.254.234.134/p/caffebene.html", apdu, apdulen);
+	commanddata.AddData(17, apdu, apdulen);
+
+	apdulen = MAX_COMMANDDATA;
+	ContentsMallRecord::makePayloadData("video:베스킨라빈스31;http://121.254.234.134/p/BeskinRobbins.html", apdu, apdulen);
+	commanddata.AddData(18, apdu, apdulen);
 }
 //--------------------------------------------------------------
 //|

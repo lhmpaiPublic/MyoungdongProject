@@ -9,6 +9,8 @@
 class CWTLIExplorer;
 class CCouponPopDlg;
 class CCouponDlg;
+class CContentsMallDlg;
+class CContentsMallPopDlg;
 class CMainGdiDlg : public IMainGdiDlg
 {
 public:
@@ -38,7 +40,10 @@ public:
 	CSuperStatic mpw;
 
 	CWTLIExplorer* pBrowser;
+	//쿠폰 dlg
 	CCouponDlg* CouponDlg;
+	//contents dlg
+	CContentsMallDlg* contensmall;
 
 	//경로 저장
 	CString FilePath;
@@ -46,6 +51,8 @@ public:
 
 	//
 	CCouponPopDlg* coupondlg;
+	//
+	CContentsMallPopDlg* mallPop;
 	//aq 디바이스
 	CDeviceCmd AqDevice;
 	//|=============================================
@@ -53,6 +60,7 @@ public:
 	//|==================================================
 	int NFCCommandNum;
 	BOOL bCouponClick;
+	BOOL bContentsMallClick;
 	//======================================================//
 	//			일반 함수
 	//======================================================//

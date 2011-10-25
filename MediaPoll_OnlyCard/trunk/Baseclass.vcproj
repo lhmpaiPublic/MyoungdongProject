@@ -250,6 +250,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\res\gif1.bin"
+				>
+			</File>
+			<File
 				RelativePath=".\res\cursor\hand.cur"
 				>
 			</File>
@@ -394,6 +398,38 @@
 				>
 				<File
 					RelativePath=".\res\DlgMask\1.png"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="ContentsGif"
+				>
+				<File
+					RelativePath=".\res\ContentsGif\101.gif"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsGif\102.gif"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Contentsbtn"
+				>
+				<File
+					RelativePath=".\res\Contentsbtn\1.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Contentsbtn\2.png"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="ContentsBackgrand"
+				>
+				<File
+					RelativePath=".\res\ContentsBackgrand\1.png"
 					>
 				</File>
 			</Filter>
@@ -873,6 +909,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\NfcDataParser\ContentsMallRecord.h"
+					>
+				</File>
+				<File
 					RelativePath=".\NfcDataParser\CouponRecord.h"
 					>
 				</File>
@@ -890,6 +930,10 @@
 				>
 				<File
 					RelativePath=".\NfcDataParser\AdvertRecord.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\NfcDataParser\ContentsMallRecord.cpp"
 					>
 				</File>
 				<File
@@ -986,6 +1030,34 @@
 				>
 				<File
 					RelativePath=".\SubEdit\SuperEdit.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
+		<Filter
+			Name="ContentsMall"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\ContentsMall\ContentsMall.h"
+					>
+				</File>
+				<File
+					RelativePath=".\ContentsMall\ContentsMallPopDlg.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\ContentsMall\ContentsMallDlg.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\ContentsMall\ContentsMallPopDlg.cpp"
 					>
 				</File>
 			</Filter>

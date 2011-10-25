@@ -45,6 +45,12 @@ FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
 END
 
+IDD_CONTENTSMALL DIALOGEX 0, 0, 244, 142
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_SYSMENU
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+END
+
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -77,6 +83,14 @@ BEGIN
         TOPMARGIN, 7
         BOTTOMMARGIN, 173
     END
+
+    IDD_CONTENTSMALL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 237
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 135
+    END
 END
 #endif    // APSTUDIO_INVOKED
 
@@ -102,6 +116,10 @@ IDB_CPPNG12             PNG                     "res\\Couponbtn\\12.png"
 IDB_COMPLET             PNG                     "res\\CompletImg\\1.png"
 IDB_BTNMASK_1           PNG                     "res\\BtnMask\\1.png"
 IDB_DLGMASK_1           PNG                     "res\\DlgMask\\1.png"
+IDB_CONTENTSBTN1        PNG                     "res\\Contentsbtn\\1.png"
+IDB_CONTENTSBTN2        PNG                     "res\\Contentsbtn\\2.png"
+IDB_CONTENTSBACKGROUND  PNG                     "res\\ContentsBackgrand\\1.png"
+IDB_BTNMASK_2           PNG                     "res\\BtnMask\\2.png"
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -127,6 +145,8 @@ IDR_GIF08               GIF                     "res\\CouponGif\\08.gif"
 IDR_GIF09               GIF                     "res\\CouponGif\\09.gif"
 IDR_GIF10               GIF                     "res\\CouponGif\\10.gif"
 IDR_GIF11               GIF                     "res\\CouponGif\\11.gif"
+IDR_GIF101              GIF                     "res\\ContentsGif\\102.gif"
+IDR_GIF102              GIF                     "res\\ContentsGif\\101.gif"
 
 /////////////////////////////////////////////////////////////////////////////
 //

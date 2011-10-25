@@ -3,6 +3,8 @@
 #include "../CouponPop/CouponPopDlg.h"
 #include "../CouponPop/CompletPopDlg.h"
 #include "../CouponPop/CouponDlg.h"
+#include "../ContentsMall/ContentsMall.h"
+#include "../ContentsMall/ContentsMallPopDlg.h"
 #include "MainGdiDlg.h"
 
 //--------------------------------------------------------------
@@ -17,14 +19,7 @@ TCHAR filename[3][10] = {"ad1.avi", "ad2.avi","ad3.avi"};
 CString file;
 #define GET_HINSTANCE(hWnd)    ((HINSTANCE)::GetWindowLong((hWnd), GWL_HINSTANCE)) 
 
-//NDEF 통신 데이터 정의
-static CString sendcommand[] =	   {"00DC04000FD208046171636F75706F6E4435324C","00DC04000FD208046171636F75706F6E44353243",
-									"00DC04000FD208046171636F75706F6E44353241","00DC04000FD208046171636F75706F6E44353350",
-									"00DC04000FD208046171636F75706F6E44353352","00DC04000FD208046171636F75706F6E44353248",
-"00DC04005FD2104C746578742F61712D4163746976654144424547494E3A415141440D0A41444F52473A47616C617879204E6F74650D0A4C494E4B3A736D6173756E670D0A44454C49564552593A50726F647563742041640D0A454E443A415141440D0A",
-"00DC040060D2104D746578742F61712D4163746976654144424547494E3A415141440D0A41444F52473A4D657263656465732042656E7A20434C530D0A4C494E4B3A42656E7A0D0A44454C49564552593A4272616E642041640D0A454E443A415141440D0A",
-"00DC04005DD2104A746578742F61712D4163746976654144424547494E3A415141440D0A41444F52473A426C75652053616C740D0A4C494E4B3A41512043696E656D610D0A44454C49564552593A4D6F7669652041640D0A454E443A415141440D0A"
-};
+//NDEF 통신 데이터 넘버(미디어폴, 쿠폰)
 #define COUPON_COMMANDNUM1	0
 #define COUPON_COMMANDNUM2	1
 #define COUPON_COMMANDNUM3	2
@@ -37,9 +32,13 @@ static CString sendcommand[] =	   {"00DC04000FD208046171636F75706F6E4435324C","0
 #define COUPON_COMMANDNUM10	9
 #define COUPON_COMMANDNUM11	10
 #define COUPON_COMMANDNUM12	11
-#define ADVERT_COMMANDNUM1	12
-#define ADVERT_COMMANDNUM2	13
-#define ADVERT_COMMANDNUM3	14
+#define COUPON_CONTENTSMALL1	12
+#define COUPON_CONTENTSMALL2	13
+#define COUPON_CONTENTSMALL3	14
+#define COUPON_CONTENTSMALL4	15
+#define ADVERT_COMMANDNUM1	16
+#define ADVERT_COMMANDNUM2	17
+#define ADVERT_COMMANDNUM3	18
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -53,7 +52,9 @@ pBrowser(NULL),
 filenum(0),
 NFCCommandNum(ADVERT_COMMANDNUM1),
 bCouponClick(FALSE),
-coupondlg(NULL)
+bContentsMallClick(FALSE),
+coupondlg(NULL),
+mallPop(NULL)
 {}
 //--------------------------------------------------------------
 //|
@@ -74,6 +75,8 @@ void CMainGdiDlg::ControlDestroy()
 	
 	//CouponDlg->DestroyWindow();
 	delete CouponDlg;
+	//
+	delete contensmall;
 }
 //--------------------------------------------------------------
 //|
@@ -116,12 +119,19 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 
 	//쿠폰 팝업 창(GIF)
 	coupondlg = new CCouponPopDlg();
+	//
+	mallPop = new CContentsMallPopDlg();
 	//쿠폰 리스트 창
 	CouponDlg = new CCouponDlg();
 	CouponDlg->init(hWnd);
 	CouponDlg->Create(hWnd);
 	CouponDlg->ShowWindow(SW_SHOW);
 
+	//Contents Mall
+	contensmall = new CContentsMallDlg();
+	contensmall->init(hWnd);
+	contensmall->Create(hWnd);
+	contensmall->ShowWindow(SW_SHOW);
 	if(AqDevice.initDevice(hWnd, obj))
 	{
 		AqDevice.SetFirstNFCCommandNum(NFCCommandNum);
@@ -172,16 +182,16 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	mpw.Create(hWnd, CRect(0, 0, parentRect.right, 826),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 
 
-	pBrowser = new CWTLIExplorer();//(this->m_hWnd);
-	if(pBrowser!=NULL)
-	{
-		if (::IsWindow(pBrowser->Create(_hWnd, CRect(parentRect.left,826+530+10, parentRect.right,parentRect.bottom), _T("about:blank"), WS_CHILD|WS_VISIBLE|WS_BORDER|WS_HSCROLL|WS_VSCROLL)))
-		{
-			CComVariant vNull;
-			CComVariant vUrl(NOTICURL);
-			(*pBrowser)->Navigate2(&vUrl, &vNull, &vNull, &vNull, &vNull);
-		}
-	}
+// 	pBrowser = new CWTLIExplorer();//(this->m_hWnd);
+// 	if(pBrowser!=NULL)
+// 	{
+// 		if (::IsWindow(pBrowser->Create(_hWnd, CRect(parentRect.left,826+530+10, parentRect.right,parentRect.bottom), _T("about:blank"), WS_CHILD|WS_VISIBLE|WS_BORDER|WS_HSCROLL|WS_VSCROLL)))
+// 		{
+// 			CComVariant vNull;
+// 			CComVariant vUrl(NOTICURL);
+// 			(*pBrowser)->Navigate2(&vUrl, &vNull, &vNull, &vNull, &vNull);
+// 		}
+// 	}
 }
 CString   CMainGdiDlg::ChangeExt(CString sPathName, CString sNewExt, char find)
 {
@@ -237,7 +247,7 @@ BOOL CMainGdiDlg::MediaPlayTimer(UINT_PTR nIDEvent)
 			}
 			else if(state==WMPLib::wmppsPlaying)
 			{
-				if(bCouponClick==FALSE)
+				if(bCouponClick==FALSE&&bContentsMallClick==FALSE)
 				{
 					NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
 					AqDevice.SetNFCCommandNum(NFCCommandNum);
@@ -443,6 +453,58 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			b=TRUE;
 
 		}break;
+	case IDC_CONTENTSBUT_1:
+		{
+			bContentsMallClick=TRUE;
+			NFCCommandNum = COUPON_CONTENTSMALL1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+
+			mallPop->init(IDR_GIF102);
+			mallPop->DoModal(hWnd);
+			bContentsMallClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+			b=TRUE;
+		}break;
+	case IDC_CONTENTSBUT_2:
+		{
+			bContentsMallClick=TRUE;
+			NFCCommandNum = COUPON_CONTENTSMALL1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+
+			mallPop->init(IDR_GIF102);
+			mallPop->DoModal(hWnd);
+			bContentsMallClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+			b=TRUE;
+		}break;
+	case IDC_CONTENTSBUT_3:
+		{
+			bContentsMallClick=TRUE;
+			NFCCommandNum = COUPON_CONTENTSMALL1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+
+			mallPop->init(IDR_GIF101);
+			mallPop->DoModal(hWnd);
+			bContentsMallClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+			b=TRUE;
+		}break;
+	case IDC_CONTENTSBUT_4:
+		{
+			bContentsMallClick=TRUE;
+			NFCCommandNum = COUPON_CONTENTSMALL1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+
+			mallPop->init(IDR_GIF101);
+			mallPop->DoModal(hWnd);
+			bContentsMallClick=FALSE;
+			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
+			AqDevice.SetNFCCommandNum(NFCCommandNum);
+			b=TRUE;
+		}break;
 	}
 	return b;
 }
@@ -461,6 +523,10 @@ BOOL CMainGdiDlg::NfcAqDeviceMessage(WPARAM wParam)
 			if(bCouponClick=TRUE)
 			{
 				coupondlg->DlgClose(); bCouponClick=FALSE;
+			}
+			if(bContentsMallClick=TRUE)
+			{
+				mallPop->DlgClose(); bContentsMallClick=FALSE;
 			}
 			CCompletPopDlg comdlg;
 			comdlg.init(IDB_COMPLET);

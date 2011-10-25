@@ -94,7 +94,7 @@ LRESULT CCouponDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPar
 	move3.push_back(&couponbtn12);
 	//투명도 설정
 	//SetWindowLong( GWL_EXSTYLE, GetWindowLong( GWL_EXSTYLE) | WS_EX_LAYERED);
-	SetWindowPos(NULL, CRect(0, 826, imgX*3, 826+(imgY*2)), 0);
+	SetWindowPos(hWnd, CRect(0, 826, imgX*3, 826+(imgY*2)), 0);
 	
 	return TRUE;
 }
