@@ -15,7 +15,7 @@ class CContentsMallDlg : public CDialogImpl<CContentsMallDlg>, public CMessageFi
 	//
 	CThread NfcThread;
 	//
-	static int imgId[3];
+	static int imgId[16];
 	//
 	int imgnum;
 public:

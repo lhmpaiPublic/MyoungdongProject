@@ -821,10 +821,10 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 	}else if(data[0]==CAQCmdFormat::ReaderEvent_TargetEventLost)
 	{
 		debug->Write(_T("TargetEventLost"));
-// 		if(ModeReset_init()==FALSE)
-// 		{
-// 			debug->Write(_T("ReStart Error"));
-// 		}
+		if(ModeReset_init()==FALSE)
+		{
+			debug->Write(_T("ReStart Error"));
+		}
 	}
 }
 //--------------------------------------------------------------

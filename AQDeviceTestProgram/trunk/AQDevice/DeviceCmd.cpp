@@ -10,8 +10,7 @@
 CDeviceCmd::CDeviceCmd(void):
 nfcopenfd(0x00),
 RespFlag(UnKnownCommand),
-NFCCommandNum(0),
-NFCCommandSettingNum(0),
+NFCCommandSetting(FALSE),
 NfcReceivelen(0),
 bCardFieldOn(FALSE),
 bNFCOpen(FALSE),
@@ -91,6 +90,7 @@ void CDeviceCmd::SetNFCCommandData(byte* senddata, int len)
 	memcpy(&sendtagdatabuffer[0], senddata, len);
 	//보낼 데이터 길이
 	sendtagdatabufferlen=len;
+	NFCCommandSetting = TRUE;
 }
 //--------------------------------------------------------------
 //|
@@ -733,9 +733,9 @@ BOOL CDeviceCmd::NfcLoop()
 		}break;
 	case PollingEventType_Card:
 		{
-			if(bCardFieldOn==FALSE && NFCCommandSettingNum != NFCCommandNum)
+			if(bCardFieldOn==FALSE && NFCCommandSetting==TRUE)
 			{
-				NFCCommandSettingNum = NFCCommandNum;
+				NFCCommandSetting = FALSE;
 				PostMessage(hWnd, WM_MAINGDICALL, NdefDataChange, NULL);
 			}
 		}break;
@@ -1010,7 +1010,7 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 		}
 		else
 		{
-			DebugEditCall(_T("Session Ok"));
+			DebugEditCall(_T("Session Fiale"));
 			if(ModeReset_init()==FALSE)
 			{
 				DebugEditCall(_T("ReStart Error"));
@@ -1020,6 +1020,18 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 	}else if(data[0]==CAQCmdFormat::ReaderEvent_TargetEventLost)
 	{
 		DebugEditCall(_T("TargetEventLost"));
+// 		if(ModeReset_init()==FALSE)
+// 		{
+// 			DebugEditCall(_T("ReStart Error"));
+// 		}
+		if(PollingReStart())
+		{
+			DebugEditCall(_T("ReStart Ok"));
+		}
+		else
+		{
+			DebugEditCall(_T("ReStart Error"));
+		}
 	}
 }
 //--------------------------------------------------------------

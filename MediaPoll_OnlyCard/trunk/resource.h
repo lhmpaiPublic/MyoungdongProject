@@ -43,17 +43,31 @@
 #define IDR_GIF101                      274
 #define IDR_GIF102                      275
 #define IDB_CONTENTSBACKGROUND          276
-#define IDB_CONTENTSBACKGROUND1         276
 #define IDB_BTNMASK_2                   277
-#define IDB_CONTENTSBACKGROUND2         278
 #define IDB_PNG2                        279
-#define IDB_CONTENTSBACKGROUND3         279
+#define IDB_CONTENTSBACKGROUND16        280
+#define IDB_CONTENTSBACKGROUND01        281
+#define IDB_CONTENTSBACKGROUND02        282
+#define IDB_CONTENTSBACKGROUND03        283
+#define IDB_CONTENTSBACKGROUND04        284
+#define IDB_CONTENTSBACKGROUND05        285
+#define IDB_CONTENTSBACKGROUND06        286
+#define IDB_PNG9                        287
+#define IDB_CONTENTSBACKGROUND07        287
+#define IDB_CONTENTSBACKGROUND08        288
+#define IDB_CONTENTSBACKGROUND09        289
+#define IDB_CONTENTSBACKGROUND10        290
+#define IDB_CONTENTSBACKGROUND11        291
+#define IDB_CONTENTSBACKGROUND12        292
+#define IDB_CONTENTSBACKGROUND13        293
+#define IDB_CONTENTSBACKGROUND14        294
+#define IDB_CONTENTSBACKGROUND15        295
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        280
+#define _APS_NEXT_RESOURCE_VALUE        296
 #define _APS_NEXT_COMMAND_VALUE         32775
 #define _APS_NEXT_CONTROL_VALUE         1000
 #define _APS_NEXT_SYMED_VALUE           101

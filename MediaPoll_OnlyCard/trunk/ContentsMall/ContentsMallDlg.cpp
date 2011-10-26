@@ -19,7 +19,10 @@ void CContentsMallDlg::init(HWND _hWnd)
 {
 	hWnd = _hWnd;
 }
-int CContentsMallDlg::imgId[3]={IDB_CONTENTSBACKGROUND1, IDB_CONTENTSBACKGROUND2, IDB_CONTENTSBACKGROUND3};
+int CContentsMallDlg::imgId[16]={IDB_CONTENTSBACKGROUND01, IDB_CONTENTSBACKGROUND02, IDB_CONTENTSBACKGROUND03, IDB_CONTENTSBACKGROUND04,
+								IDB_CONTENTSBACKGROUND05, IDB_CONTENTSBACKGROUND06, IDB_CONTENTSBACKGROUND07, IDB_CONTENTSBACKGROUND08,
+								IDB_CONTENTSBACKGROUND09, IDB_CONTENTSBACKGROUND10, IDB_CONTENTSBACKGROUND11, IDB_CONTENTSBACKGROUND12,
+								IDB_CONTENTSBACKGROUND13, IDB_CONTENTSBACKGROUND14, IDB_CONTENTSBACKGROUND15, IDB_CONTENTSBACKGROUND16};
 LRESULT CContentsMallDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
 	// register object for message filtering and idle updates
@@ -52,7 +55,7 @@ LRESULT CContentsMallDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM 
 	contentsbtn4.initRgnSuperButton(IDB_CONTENTSBTN2, IDB_BTNMASK_2);
 
 	CGdiPlusBitmapResource pBitmap;
-	pBitmap.Load(IDB_CONTENTSBACKGROUND,"PNG");
+	pBitmap.Load(imgId[0],"PNG");
 	CBitmap backimage = pBitmap.GetWinBitmap();
 	BITMAP bitmap;
 	::GetObject(backimage, sizeof(BITMAP), &bitmap); 
@@ -123,7 +126,7 @@ void CContentsMallDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow w
 //---------------------------------------------------------------
 void CContentsMallDlg::buttonAnimation()
 {
-	++imgnum%=3;
+	++imgnum%=16;
 	InvalidateRect(NULL);
 	//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 	UpdateWindow();

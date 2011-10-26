@@ -126,9 +126,7 @@ private:
 	//메시지 이벤트 윈도우 핸들
 	HWND hWnd;
 	// Nfc data num
-	int NFCCommandNum;
-	//세팅 
-	int NFCCommandSettingNum;
+	BOOL NFCCommandSetting;
 	//시리얼 컴포트 저장
 	CString ActiveComPort;
 	//

@@ -163,8 +163,6 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	comFunc.AddTail(CAQCmdFormat::NdefDataRead);
 	NfcCommandFuncList.AddString("NfcApduCmdResp");
 	comFunc.AddTail(CAQCmdFormat::NfcApduCmdResp);
-	NfcCommandFuncList.AddString("SessionClose");
-	comFunc.AddTail(CAQCmdFormat::SessionClose);
 	NfcCommandFuncList.AddString("MifareAuth");
 	comFunc.AddTail(CAQCmdFormat::MifareAuth);
 	NfcCommandFuncList.AddString("MifareRead");
