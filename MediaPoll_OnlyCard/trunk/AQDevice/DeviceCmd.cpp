@@ -85,9 +85,6 @@ BOOL CDeviceCmd::initDevice(HWND _hWnd, IMyObject* _obj)
 void CDeviceCmd::SetNFCCommandNum(int num)
 {
 	NFCCommandNum=num;
-	CString str;
-	str.Format(_T("광고미디어 데이터 넘버:%d"),NFCCommandNum);
-	debug->Write(str.GetBuffer(0));
 }
 //--------------------------------------------------------------
 //|
