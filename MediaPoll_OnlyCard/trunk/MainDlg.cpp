@@ -75,7 +75,7 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 // 	CGdiPlusBitmapResource pBitmap;
 // 	pBitmap.Load(IDB_CPPNGX,"PNG");
 // 	CBitmap bit = pBitmap.GetWinBitmap();
-	CloseBut.Create(m_hWnd, CRect(1080-90, 20, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDOK);
+	CloseBut.Create(m_hWnd, CRect(1080-90, 10, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDOK);
 	//이미지(비트맵) 인자로 넘긴다
 	//CloseBut.initSuperButton(IDB_CPPNGX);
 	CloseBut.initRgnSuperButton(IDB_CPPNGX, IDB_BTNMASK_1);
@@ -255,7 +255,7 @@ void CMainDlg::OnMouseMove(UINT nFlags, CPoint point)
 	// TODO: 여기에 메시지 처리기 코드를 추가 및/또는 기본값을 호출합니다.
 	RECT rc;
 	GetClientRect(&rc);
-	if(rc.top+800>point.y)
+	if(rc.top+50>point.y)
 		PostMessage(WM_NCLBUTTONDOWN,HTCAPTION,MAKEWPARAM(point.x, point.y));
 }
 //--------------------------------------------------------------

@@ -72,7 +72,7 @@ CMainGdiDlg::~CMainGdiDlg()
 void CMainGdiDlg::ControlDestroy()
 {
 	mpw.DestroyWindow();
-	
+	videochange.DestroyWindow();
 	//CouponDlg->DestroyWindow();
 	delete CouponDlg;
 	//
@@ -192,6 +192,8 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 // 			(*pBrowser)->Navigate2(&vUrl, &vNull, &vNull, &vNull, &vNull);
 // 		}
 // 	}
+	videochange.Create(_hWnd, CRect(20, 10, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_TEMP);
+	videochange.initRgnSuperButton(IDB_CPPNGX, IDB_BTNMASK_1);
 }
 CString   CMainGdiDlg::ChangeExt(CString sPathName, CString sNewExt, char find)
 {
@@ -221,6 +223,16 @@ void CMainGdiDlg::DrawPaint()
 //---------------------------------------------------------------
 BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 {
+	switch(nID)
+	{
+	case IDC_TEMP:
+		{
+			filenum++;
+			filenum%=3;
+			file = ChangeExt(FilePath, filename[filenum]);
+			pWMP->put_URL(file.AllocSysString());
+		}break;
+	}
 	return TRUE;
 }
 //--------------------------------------------------------------

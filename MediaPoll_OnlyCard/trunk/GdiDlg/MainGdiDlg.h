@@ -13,6 +13,7 @@ class CContentsMallDlg;
 class CContentsMallPopDlg;
 class CMainGdiDlg : public IMainGdiDlg
 {
+	CSuperButton videochange;
 public:
 	//»ý¼ºÀÚ
 	CMainGdiDlg();
