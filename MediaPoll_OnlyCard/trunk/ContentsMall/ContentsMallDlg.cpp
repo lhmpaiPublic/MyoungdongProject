@@ -4,11 +4,14 @@
 
 #include "stdafx.h"
 #include "ContentsMall.h"
+
+#define CONTENTSMALLTHREAD_LOOPTIME 200
 CContentsMallDlg::CContentsMallDlg():
 aniFlag(0),
 aniTime(0),
 bDestoryFlag(FALSE),
-moveindex(0)
+moveindex(0), 
+imgnum(0)
 {
 
 }
@@ -16,7 +19,7 @@ void CContentsMallDlg::init(HWND _hWnd)
 {
 	hWnd = _hWnd;
 }
-
+int CContentsMallDlg::imgId[3]={IDB_CONTENTSBACKGROUND1, IDB_CONTENTSBACKGROUND2, IDB_CONTENTSBACKGROUND3};
 LRESULT CContentsMallDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
 	// register object for message filtering and idle updates
@@ -24,8 +27,9 @@ LRESULT CContentsMallDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM 
 	ATLASSERT(pLoop != NULL);
 	pLoop->AddMessageFilter(this);
 
-	//NfcThread.Create(ThreadProcess, (LPVOID)this);
-	//RespEvent.Create();
+	//애니메이션 스래드
+	NfcThread.Create(ThreadProcess, (LPVOID)this);
+	RespEvent.Create();
 
 	CGdiPlusBitmapResource pBitmap1;
 	pBitmap1.Load(IDB_CPPNG01,"PNG");
@@ -119,6 +123,10 @@ void CContentsMallDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow w
 //---------------------------------------------------------------
 void CContentsMallDlg::buttonAnimation()
 {
+	++imgnum%=3;
+	InvalidateRect(NULL);
+	//InvalidateRect를 강제로 바로 실행 하기 위해존제..
+	UpdateWindow();
 }
 
 //--------------------------------------------------------------
@@ -129,7 +137,7 @@ void CContentsMallDlg::buttonAnimation()
 DWORD WINAPI CContentsMallDlg::ThreadProcess(LPVOID lpArg)
 {
 	CContentsMallDlg *MallDlg = (CContentsMallDlg *)lpArg;
-	while (MallDlg->NfcThread.IsRunning()  && MallDlg->NfcThread.WaitForThread(COUPONDLGTHREAD_LOOPTIME)==FALSE)
+	while (MallDlg->NfcThread.IsRunning()  && MallDlg->NfcThread.WaitForThread(CONTENTSMALLTHREAD_LOOPTIME)==FALSE)
 	{
 		MallDlg->buttonAnimation();
 	}
@@ -143,7 +151,7 @@ DWORD WINAPI CContentsMallDlg::ThreadProcess(LPVOID lpArg)
 BOOL CContentsMallDlg::OnEraseBkgnd(CDCHandle dc)
 {
 	CGdiPlusBitmapResource pBitmap;
-	pBitmap.Load(IDB_CONTENTSBACKGROUND,"PNG");
+	pBitmap.Load(imgId[imgnum],"PNG");
 	CBitmap backimage = pBitmap.GetWinBitmap();
 
 	// create memory DC

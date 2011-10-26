@@ -118,8 +118,10 @@ IDB_BTNMASK_1           PNG                     "res\\BtnMask\\1.png"
 IDB_DLGMASK_1           PNG                     "res\\DlgMask\\1.png"
 IDB_CONTENTSBTN1        PNG                     "res\\Contentsbtn\\1.png"
 IDB_CONTENTSBTN2        PNG                     "res\\Contentsbtn\\2.png"
-IDB_CONTENTSBACKGROUND  PNG                     "res\\ContentsBackgrand\\1.png"
+IDB_CONTENTSBACKGROUND1 PNG                     "res\\ContentsBackgrand\\1.png"
 IDB_BTNMASK_2           PNG                     "res\\BtnMask\\2.png"
+IDB_CONTENTSBACKGROUND2 PNG                     "res\\ContentsBackgrand\\3.png"
+IDB_CONTENTSBACKGROUND3 PNG                     "res\\ContentsBackgrand\\2.png"
 
 /////////////////////////////////////////////////////////////////////////////
 //

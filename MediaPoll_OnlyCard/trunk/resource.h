@@ -43,13 +43,17 @@
 #define IDR_GIF101                      274
 #define IDR_GIF102                      275
 #define IDB_CONTENTSBACKGROUND          276
+#define IDB_CONTENTSBACKGROUND1         276
 #define IDB_BTNMASK_2                   277
+#define IDB_CONTENTSBACKGROUND2         278
+#define IDB_PNG2                        279
+#define IDB_CONTENTSBACKGROUND3         279
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        278
+#define _APS_NEXT_RESOURCE_VALUE        280
 #define _APS_NEXT_COMMAND_VALUE         32775
 #define _APS_NEXT_CONTROL_VALUE         1000
 #define _APS_NEXT_SYMED_VALUE           101

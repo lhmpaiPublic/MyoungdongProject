@@ -284,11 +284,11 @@ void CDeviceCmd::LoadCommandData()
 	commanddata.AddData(11, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("mp3:http://www.youtube.com/watch?v=9e5UHSc6u0M", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("mp3:http://121.254.234.134/p/mp3/Avant_Jazz.mp3", apdu, apdulen);
 	commanddata.AddData(12, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("mp3:http://www.youtube.com/watch?v=xqe9nXEyG0o", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("mp3:http://121.254.234.134/p/mp3/Disco_Lounge.mp3", apdu, apdulen);
 	commanddata.AddData(13, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
@@ -308,7 +308,7 @@ void CDeviceCmd::LoadCommandData()
 	commanddata.AddData(17, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("video:베스킨라빈스31;http://121.254.234.134/p/BeskinRobbins.html", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("video:베스킨라빈스31;http://121.254.234.134/p/BaskinRobbins.html", apdu, apdulen);
 	commanddata.AddData(18, apdu, apdulen);
 }
 //--------------------------------------------------------------

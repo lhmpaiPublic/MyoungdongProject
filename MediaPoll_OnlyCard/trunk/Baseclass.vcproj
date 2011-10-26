@@ -1062,6 +1062,18 @@
 				</File>
 			</Filter>
 		</Filter>
+		<File
+			RelativePath=".\res\ContentsBackgrand\2.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\BtnMask\2.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\ContentsBackgrand\3.png"
+			>
+		</File>
 	</Files>
 	<Globals>
 	</Globals>

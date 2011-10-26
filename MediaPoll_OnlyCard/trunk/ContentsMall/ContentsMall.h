@@ -4,7 +4,6 @@
 
 #pragma once
 
-#define COUPONDLGTHREAD_LOOPTIME 50
 class CContentsMallDlg : public CDialogImpl<CContentsMallDlg>, public CMessageFilter
 {
 	DWORD aniFlag;
@@ -15,6 +14,10 @@ class CContentsMallDlg : public CDialogImpl<CContentsMallDlg>, public CMessageFi
 	CEvent RespEvent;
 	//
 	CThread NfcThread;
+	//
+	static int imgId[3];
+	//
+	int imgnum;
 public:
 	enum { IDD = IDD_CONTENTSMALL };
 
