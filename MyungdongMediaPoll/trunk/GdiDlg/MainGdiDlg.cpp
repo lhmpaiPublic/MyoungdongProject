@@ -134,8 +134,8 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 	contensmall->ShowWindow(SW_SHOW);
 	if(AqDevice.initDevice(hWnd, obj))
 	{
-		//AqDevice.SetFirstNFCCardModeSetting(NFCCommandNum);
-		AqDevice.SetFirstNFCReaderModeSetting(NFCCommandNum);
+		AqDevice.SetFirstNFCCardModeSetting(NFCCommandNum);
+		//AqDevice.SetFirstNFCReaderModeSetting(NFCCommandNum);
 	}
 }
 //--------------------------------------------------------------
