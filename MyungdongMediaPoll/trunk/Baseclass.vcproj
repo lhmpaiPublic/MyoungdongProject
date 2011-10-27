@@ -336,6 +336,14 @@
 					RelativePath=".\res\BtnMask\1.png"
 					>
 				</File>
+				<File
+					RelativePath=".\res\BtnMask\2.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\BtnMask\3.png"
+					>
+				</File>
 			</Filter>
 			<Filter
 				Name="CouponGif"
@@ -412,6 +420,10 @@
 					RelativePath=".\res\ContentsGif\102.gif"
 					>
 				</File>
+				<File
+					RelativePath=".\res\ContentsGif\103.gif"
+					>
+				</File>
 			</Filter>
 			<Filter
 				Name="Contentsbtn"
@@ -429,7 +441,71 @@
 				Name="ContentsBackgrand"
 				>
 				<File
+					RelativePath=".\res\ContentsBackgrand\01.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\02.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\03.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\04.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\05.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\06.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\07.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\08.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\09.png"
+					>
+				</File>
+				<File
 					RelativePath=".\res\ContentsBackgrand\1.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\10.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\11.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\12.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\13.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\14.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\15.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\ContentsBackgrand\16.png"
 					>
 				</File>
 			</Filter>
@@ -1062,82 +1138,6 @@
 				</File>
 			</Filter>
 		</Filter>
-		<File
-			RelativePath=".\res\ContentsBackgrand\01.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\02.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\03.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\04.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\05.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\06.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\07.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\08.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\09.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\10.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\11.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\12.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\13.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\14.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\15.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\16.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\BtnMask\2.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\2.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\ContentsBackgrand\3.png"
-			>
-		</File>
 	</Files>
 	<Globals>
 	</Globals>

@@ -42,17 +42,17 @@ LRESULT CContentsMallDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM 
 	int imgX = bitmap1.bmWidth/3;
 	int imgY = bitmap1.bmHeight;
 
-	contentsbtn1.Create(m_hWnd, CRect(67, 376, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTENTSBUT_1);
+	contentsbtn1.Create(m_hWnd, CRect(48, 254, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTENTSBUT_1);
 	contentsbtn1.initRgnSuperButton(IDB_CONTENTSBTN1, IDB_BTNMASK_2);
 
-	contentsbtn2.Create(m_hWnd, CRect(450, 376, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTENTSBUT_2);
+	contentsbtn2.Create(m_hWnd, CRect(438, 254, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTENTSBUT_2);
 	contentsbtn2.initRgnSuperButton(IDB_CONTENTSBTN1, IDB_BTNMASK_2);
 
-	contentsbtn3.Create(m_hWnd, CRect(67, 453, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTENTSBUT_3);
-	contentsbtn3.initRgnSuperButton(IDB_CONTENTSBTN2, IDB_BTNMASK_2);
+	contentsbtn3.Create(m_hWnd, CRect(231, 478, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTENTSBUT_3);
+	contentsbtn3.initRgnSuperButton(IDB_CONTENTSBTN2, IDB_BTNMASK_3);
 
-	contentsbtn4.Create(m_hWnd, CRect(450, 453, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTENTSBUT_4);
-	contentsbtn4.initRgnSuperButton(IDB_CONTENTSBTN2, IDB_BTNMASK_2);
+	contentsbtn4.Create(m_hWnd, CRect(583, 478, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTENTSBUT_4);
+	contentsbtn4.initRgnSuperButton(IDB_CONTENTSBTN2, IDB_BTNMASK_3);
 
 	CGdiPlusBitmapResource pBitmap;
 	pBitmap.Load(imgId[0],"PNG");

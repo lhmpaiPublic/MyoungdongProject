@@ -135,6 +135,7 @@ IDB_CONTENTSBACKGROUND12 PNG                     "res\\ContentsBackgrand\\12.png
 IDB_CONTENTSBACKGROUND13 PNG                     "res\\ContentsBackgrand\\13.png"
 IDB_CONTENTSBACKGROUND14 PNG                     "res\\ContentsBackgrand\\14.png"
 IDB_CONTENTSBACKGROUND15 PNG                     "res\\ContentsBackgrand\\15.png"
+IDB_BTNMASK_3           PNG                     "res\\BtnMask\\3.png"
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -162,6 +163,7 @@ IDR_GIF10               GIF                     "res\\CouponGif\\10.gif"
 IDR_GIF11               GIF                     "res\\CouponGif\\11.gif"
 IDR_GIF101              GIF                     "res\\ContentsGif\\102.gif"
 IDR_GIF102              GIF                     "res\\ContentsGif\\101.gif"
+IDR_GIF103              GIF                     "res\\ContentsGif\\103.gif"
 
 /////////////////////////////////////////////////////////////////////////////
 //
