@@ -990,35 +990,57 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 	debug->Write(_T("Reader Mode Event"));
 	if(data[0]==CAQCmdFormat::ReaderEvent_TargetDiscovered)
 	{
-		byte sendbuffer[MAX_COMMANDDATA];
-		int intlen = CTypeChangHelp::ChangeHexCord(CAQCmdFormat::mau, &sendbuffer[0], MAX_COMMANDDATA);
-		if(NfcApduCommand(sendbuffer, intlen)==FALSE)
+		switch(data[1])
 		{
-			if(ModeReset_init()==FALSE)
+		case TypeA:
 			{
-				debug->Write(_T("ReStart Error"));
-			}
-			return;
-		}
-		intlen = commanddata.GetApduCmdData(NFCCommandNum, &sendbuffer[0], MAX_COMMANDDATA);
-		if(NfcApduCommand(sendbuffer, intlen))
-		{
-			PostMessage(hWnd, WM_NFCAQDEVICEMESSAGE, AQDCMSG_COMPLET, NULL);
-		}
-		else
-		{
-			if(ModeReset_init()==FALSE)
+				byte sendbuffer[MAX_COMMANDDATA];
+				int intlen = CTypeChangHelp::ChangeHexCord(CAQCmdFormat::mau, &sendbuffer[0], MAX_COMMANDDATA);
+				if(NfcApduCommand(sendbuffer, intlen)==FALSE)
+				{
+					if(ModeReset_init()==FALSE)
+					{
+						debug->Write(_T("ReStart Error"));
+					}
+					return;
+				}
+				intlen = commanddata.GetApduCmdData(NFCCommandNum, &sendbuffer[0], MAX_COMMANDDATA);
+				if(NfcApduCommand(sendbuffer, intlen))
+				{
+					PostMessage(hWnd, WM_NFCAQDEVICEMESSAGE, AQDCMSG_COMPLET, NULL);
+				}
+				else
+				{
+					if(ModeReset_init()==FALSE)
+					{
+						debug->Write(_T("ReStart Error"));
+					}
+					return;
+				}
+				if(SESSIONClose()==FALSE)
+				{
+					if(ModeReset_init()==FALSE)
+					{
+						debug->Write(_T("ReStart Error"));
+					}
+				}
+			}break;
+		case MifareTag:
 			{
-				debug->Write(_T("ReStart Error"));
-			}
-			return;
-		}
-		if(SESSIONClose()==FALSE)
-		{
-			if(ModeReset_init()==FALSE)
+			}break;
+		case TypeB:
 			{
-				debug->Write(_T("ReStart Error"));
-			}
+			}break;
+		case Felica:
+			{
+
+			}break;
+		case JewelTopaz:
+			{
+			}break;
+		case Iso15693:
+			{
+			}break;
 		}
 
 	}else if(data[0]==CAQCmdFormat::ReaderEvent_TargetEventLost)

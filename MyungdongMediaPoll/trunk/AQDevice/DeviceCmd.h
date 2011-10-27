@@ -53,7 +53,15 @@ class CDeviceCmd
 		EventData = 0x80,
 		ReadReaderVersion = 0x99,
 		None = 0xFF};
-
+		//NFC ReaderMode Event Discovered TargetType
+		enum ReaderModeDiscovered{
+			TypeA=0x01,
+			MifareTag=0x02,
+			TypeB=0x04,
+			Felica=0x08,
+			JewelTopaz=0x10,
+			Iso15693=0x20
+		};
 		//NFC 상태 플래그
 		enum EventType{
 			NfcEventComposite = 0x00,
