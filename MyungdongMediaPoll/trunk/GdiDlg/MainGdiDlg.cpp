@@ -176,10 +176,13 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	CRect parentRect;
 	GetWindowRect(_hWnd, &parentRect);
 
+	videochange.Create(_hWnd, CRect(20, 10, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_TEMP);
+	videochange.initRgnSuperButton(IDB_CPPNGX, IDB_BTNMASK_1);
 	//미디어 플레이어
 	mpw.Create(hWnd, CRect(0, 0, parentRect.right, 826),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 
-
+	videochange.Create(_hWnd, CRect(20, 10, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_TEMP);
+	videochange.initRgnSuperButton(IDB_CPPNGX, IDB_BTNMASK_1);
 // 	pBrowser = new CWTLIExplorer();//(this->m_hWnd);
 // 	if(pBrowser!=NULL)
 // 	{
@@ -190,8 +193,6 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 // 			(*pBrowser)->Navigate2(&vUrl, &vNull, &vNull, &vNull, &vNull);
 // 		}
 // 	}
-	videochange.Create(_hWnd, CRect(20, 10, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_TEMP);
-	videochange.initRgnSuperButton(IDB_CPPNGX, IDB_BTNMASK_1);
 }
 CString   CMainGdiDlg::ChangeExt(CString sPathName, CString sNewExt, char find)
 {
