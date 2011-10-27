@@ -40,7 +40,7 @@ public:
 	//
 	CSuperStatic mpw;
 
-	CWTLIExplorer* pBrowser;
+	//CWTLIExplorer* pBrowser;
 	//ÄíÆù dlg
 	CCouponDlg* CouponDlg;
 	//contents dlg

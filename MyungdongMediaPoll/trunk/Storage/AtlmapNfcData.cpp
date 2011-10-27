@@ -90,7 +90,7 @@ BOOL CAtlmapNfcData::DeleteDataAll()
 //---------------------------------------------------------------
 int CAtlmapNfcData::GetNdefData(int name, byte* data, int datalen)
 {
-	if(storage.IsEmpty()) return NULL;
+	if(storage.IsEmpty()) return 0;
 	Data dt;
 	if(storage.Lookup(name, dt))
 	{
@@ -107,7 +107,7 @@ int CAtlmapNfcData::GetNdefData(int name, byte* data, int datalen)
 //---------------------------------------------------------------
 int CAtlmapNfcData::GetApduCmdData(int name, byte* data, int datalen)
 {
-	if(storage.IsEmpty()) return NULL;
+	if(storage.IsEmpty()) return 0;
 	Data dt;
 	if(storage.Lookup(name, dt))
 	{

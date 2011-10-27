@@ -117,6 +117,7 @@ public:
 	static const byte CardEvent_CardDeactivated;
 	static const byte CardEvent_CardActivated;
 	static const byte CardEvent_FieldOff;
+	static const byte CardEvent_Transaction;
 
 	//카드 연결 커맨드
 	static const CString mau;

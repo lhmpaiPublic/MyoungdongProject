@@ -115,6 +115,7 @@ const byte CAQCmdFormat::CardEvent_FieldOn = 0x11;
 const byte CAQCmdFormat::CardEvent_CardDeactivated = 0x12;
 const byte CAQCmdFormat::CardEvent_CardActivated = 0x13;
 const byte CAQCmdFormat::CardEvent_FieldOff = 0x14;
+const byte CAQCmdFormat::CardEvent_Transaction = 0x15;
 
 //
 const CString CAQCmdFormat::mau = "00A404000BD4100000004151436F0001";

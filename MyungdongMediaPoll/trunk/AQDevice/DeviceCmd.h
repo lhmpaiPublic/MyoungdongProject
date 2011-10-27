@@ -56,11 +56,14 @@ class CDeviceCmd
 
 		//NFC 상태 플래그
 		enum EventType{
-			NfcEventUnKnownType = 0x00,
+			NfcEventComposite = 0x00,
 			NfcEventReaderType = 0x01,
 			NfcEventP2pType = 0x02,
-			NfcEventCardType = 0x03
+			NfcEventCardType = 0x03,
+			NfcEventNone = 0xFF
 		};
+		//PollingStartMode 상태 플래그
+		EventType PollingMode;
 		//NFC 상태 플래그
 		enum MyCmdCall{
 			NdefDataChange = 0x01,
@@ -159,9 +162,11 @@ public:
 	void CardEventMessage(byte* data, int len);
 	// set NFCCommandNum
 	void SetNFCCommandNum(int num);
-	//
-	void SetFirstNFCCommandNum(int num);
-	//
+	//Card Mode 처음 세팅 함수
+	void SetFirstNFCCardModeSetting(int num);
+	//Reader Mode 처음 세팅 함수
+	void SetFirstNFCReaderModeSetting(int num);
+	//NFC 전송 데이터 NDEF 파싱 저장
 	void LoadCommandData();
 	//카드 데이터 Change Loop
 	BOOL NDEFWriteChangeLoop();

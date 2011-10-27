@@ -48,7 +48,7 @@ CMainGdiDlg::CMainGdiDlg():
 debug(NULL),
 obj(NULL),
 hWnd(NULL),
-pBrowser(NULL),
+//pBrowser(NULL),
 filenum(0),
 NFCCommandNum(ADVERT_COMMANDNUM1),
 bCouponClick(FALSE),
@@ -134,7 +134,8 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 	contensmall->ShowWindow(SW_SHOW);
 	if(AqDevice.initDevice(hWnd, obj))
 	{
-		AqDevice.SetFirstNFCCommandNum(NFCCommandNum);
+		//AqDevice.SetFirstNFCCardModeSetting(NFCCommandNum);
+		AqDevice.SetFirstNFCReaderModeSetting(NFCCommandNum);
 	}
 }
 //--------------------------------------------------------------
@@ -172,9 +173,6 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	vector<CString> valueString;
 	CRegistHelp::GetFindRegKeyEnumValue(HKEY_LOCAL_MACHINE, _T("HARDWARE\\DEVICEMAP\\SERIALCOMM"), valueString);
 
-// 	byte apdu[MAX_PATH];
-// 	int apdulen = MAX_PATH;
-// 	CouponRecord::makeApduData("D52A", apdu, apdulen);
 	CRect parentRect;
 	GetWindowRect(_hWnd, &parentRect);
 
