@@ -344,6 +344,10 @@
 					RelativePath=".\res\BtnMask\3.png"
 					>
 				</File>
+				<File
+					RelativePath=".\res\BtnMask\4.png"
+					>
+				</File>
 			</Filter>
 			<Filter
 				Name="CouponGif"
@@ -506,6 +510,14 @@
 				</File>
 				<File
 					RelativePath=".\res\ContentsBackgrand\16.png"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="BtnImg"
+				>
+				<File
+					RelativePath=".\res\BtnImg\1.png"
 					>
 				</File>
 			</Filter>

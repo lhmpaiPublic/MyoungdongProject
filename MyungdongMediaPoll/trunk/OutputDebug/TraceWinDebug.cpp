@@ -292,13 +292,13 @@ void CTraceWinDebug::Write(TCHAR* format,...)
 		// 가변인자로부터 문자열 얻기
 		//=============================================
 		va_list args;
-		TCHAR buffer[256]={0,};
+		TCHAR buffer[BUFFSIZE_1024]={0,};
 		va_start(args, format);
 		//int len = vswprintf(NULL, format, args) + 1; 
 		//buffer = new TCHAR[len];
-		_vstprintf_s(buffer, 255, format, args);
+		_vstprintf_s(buffer, BUFFSIZE_1024, format, args);
 		va_end(args);
-		TCHAR fullText[1024];
+		TCHAR fullText[BUFFSIZE_1024];
 		//============================================
 		// 날짜 시간 얻기
 		//=============================================

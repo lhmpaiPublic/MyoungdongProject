@@ -25,7 +25,7 @@ ContentsMallRecord::~ContentsMallRecord(void)
 //|
 //---------------------------------------------------------------
 //Header D2
-const byte ContentsMallRecord::NfcContentsMall_Header=0xD2;
+const byte ContentsMallRecord::NfcContentsMall_Header=0x92;
 //Type Length
 const byte ContentsMallRecord::NfcContentsMall_TypeLength=0x17;
 //Payload Type application/aq-contents

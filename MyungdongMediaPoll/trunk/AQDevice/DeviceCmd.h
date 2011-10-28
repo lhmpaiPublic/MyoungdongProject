@@ -53,6 +53,28 @@ class CDeviceCmd
 		EventData = 0x80,
 		ReadReaderVersion = 0x99,
 		None = 0xFF};
+		//NFC ReaderMode Event
+		enum ReaderModeEvent{
+			TargetDiscovered = 0x10,
+			TargetEventLost = 0x11
+		};
+		//NFC P2pMode Event
+		enum P2pModeEvent{
+			NfcActivated=0x10,
+			NfcDeactivated=0x11,
+			NfcReciveData=0x12,
+			NfcNppData=0x13,
+			Llcp_Activated=0x14,
+			Llcp_DeActivated=0x15
+		};
+		//NFC CardMode Event
+		enum CardModeEvent{
+			FieldOn = 0x11,
+			CardDeactivated = 0x12,
+			CardActivated = 0x13,
+			FieldOff = 0x14,
+			Transaction = 0x15
+		};
 		//NFC ReaderMode Event Discovered TargetType
 		enum ReaderModeDiscovered{
 			TypeA=0x01,
@@ -62,7 +84,7 @@ class CDeviceCmd
 			JewelTopaz=0x10,
 			Iso15693=0x20
 		};
-		//NFC 상태 플래그
+		//NFC Mode 타입
 		enum EventType{
 			NfcEventComposite = 0x00,
 			NfcEventReaderType = 0x01,
@@ -115,6 +137,10 @@ class CDeviceCmd
 	DWORD FieldOnTime;
 	//
 	BOOL bNFCOpen;
+	//
+	BOOL bISO7816Open;
+	//
+	byte Iso7816Opendata[2];
 public:
 	//생성자
 	CDeviceCmd(void);
@@ -178,6 +204,23 @@ public:
 	void LoadCommandData();
 	//카드 데이터 Change Loop
 	BOOL NDEFWriteChangeLoop();
+// 	//
+// 	BOOL JEWELTOPAZCmdResp(byte _cmd, byte* _data, int len);
+// 	//
+// 	BOOL ISO15693CmdResp(byte _cmd, byte* payload, int len);
+// 	//
+// 	BOOL ISO7816Open(byte samIndex);
+// 	//
+// 	BOOL ISO7816Close();
+// 	//
+// 	BOOL ISO7816CmdResp(byte* cmddata, int len);
+// 	//P2p 구현 함수
+// 	//
+// 	BOOL NFCIp1Send(byte mi, byte* _data, int len);
+// 	//
+// 	BOOL NPPServer();
+// 	//
+// 	BOOL NPPClient(byte* _data, int len);
 	//
 	void NDEFWrite_init();
 };

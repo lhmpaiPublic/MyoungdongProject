@@ -1059,7 +1059,6 @@ void CDeviceCmd::CardEventMessage(byte* data, int len)
 	{
 		DebugEditCall(_T("FieldOn"));
 		bCardFieldOn=TRUE;
-		PostMessage(hWnd, WM_MAINGDICALL, tagcomplet, NULL);
 	}
 	else if(data[0]==CAQCmdFormat::CardEvent_CardDeactivated)
 	{
@@ -1073,6 +1072,10 @@ void CDeviceCmd::CardEventMessage(byte* data, int len)
 	{
 		DebugEditCall(_T("FieldOff"));
 		PostMessage(hWnd, WM_MAINGDICALL, FiledOffMsg, NULL);
+	}else if(data[0]==CAQCmdFormat::CardEvent_Transaction)
+	{
+		DebugEditCall(_T("NdefComplete"));
+		PostMessage(hWnd, WM_MAINGDICALL, tagcomplet, NULL);
 	}
 }
 //--------------------------------------------------------------

@@ -134,8 +134,8 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 	contensmall->ShowWindow(SW_SHOW);
 	if(AqDevice.initDevice(hWnd, obj))
 	{
-		//AqDevice.SetFirstNFCCardModeSetting(NFCCommandNum);
-		AqDevice.SetFirstNFCReaderModeSetting(NFCCommandNum);
+		AqDevice.SetFirstNFCCardModeSetting(NFCCommandNum);
+		//AqDevice.SetFirstNFCReaderModeSetting(NFCCommandNum);
 	}
 }
 //--------------------------------------------------------------
@@ -180,7 +180,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	mpw.Create(hWnd, CRect(0, 0, parentRect.right, 826),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 
 	videochange.Create(_hWnd, CRect(20, 10, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_TEMP);
-	videochange.initRgnSuperButton(IDB_CPPNGX, IDB_BTNMASK_1);
+	videochange.initRgnSuperButton(IDB_NEXTBTN1, IDB_BTNMASK_4);
 // 	pBrowser = new CWTLIExplorer();//(this->m_hWnd);
 // 	if(pBrowser!=NULL)
 // 	{

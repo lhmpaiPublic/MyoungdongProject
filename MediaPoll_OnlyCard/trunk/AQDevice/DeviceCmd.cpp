@@ -285,30 +285,51 @@ void CDeviceCmd::LoadCommandData()
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("mp3:http://121.254.234.134/p/mp3/Avant_Jazz.mp3", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://121.254.234.134/p/App/AQnfcApp.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(12, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("mp3:http://121.254.234.134/p/mp3/Disco_Lounge.mp3", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://121.254.234.134/p/App/AQnfcApp.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(13, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("music:http://www.youtube.com/watch?v=9e5UHSc6u0M", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://121.254.234.134/p/App/AQnfcApp.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(14, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("music:http://www.youtube.com/watch?v=xqe9nXEyG0o", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://121.254.234.134/p/App/AQnfcApp.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(15, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("video:롯데리아;http://121.254.234.134/p/lotteria.html", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://121.254.234.134/p/App/AQnfcApp.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(16, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("video:카페베네;http://121.254.234.134/p/caffebene.html", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://121.254.234.134/p/App/AQnfcApp.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(17, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("video:베스킨라빈스31;http://121.254.234.134/p/BaskinRobbins.html", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://121.254.234.134/p/App/AQnfcApp.apk", &apdu[apdulen], urilen);
+	apdulen+=urilen;
 	commanddata.AddData(18, apdu, apdulen);
 }
 //--------------------------------------------------------------

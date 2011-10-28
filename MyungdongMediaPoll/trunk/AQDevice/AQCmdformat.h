@@ -111,6 +111,8 @@ public:
 	static const byte P2PEvent_NfcDeactivated;
 	static const byte P2PEvent_NfcReciveData;
 	static const byte P2PEvent_NfcNppData;
+	static const byte P2PEvent_Llcp_Activated;
+	static const byte P2PEvent_Llcp_DeActivated;
 	//Card Mode
 	static const byte CardEvent_base;
 	static const byte CardEvent_FieldOn;
