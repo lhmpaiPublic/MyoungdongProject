@@ -177,7 +177,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	GetWindowRect(_hWnd, &parentRect);
 
 	//미디어 플레이어
-	mpw.Create(hWnd, CRect(0, 0, parentRect.right, 826),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	mpw.Create(hWnd, CRect(100, 100, parentRect.right-100, 826-100),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 
 	videochange.Create(_hWnd, CRect(20, 10, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_TEMP);
 	videochange.initRgnSuperButton(IDB_NEXTBTN1, IDB_BTNMASK_4);
