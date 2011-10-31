@@ -440,6 +440,14 @@
 					RelativePath=".\res\Contentsbtn\2.png"
 					>
 				</File>
+				<File
+					RelativePath=".\res\Contentsbtn\3.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Contentsbtn\4.png"
+					>
+				</File>
 			</Filter>
 			<Filter
 				Name="ContentsBackgrand"

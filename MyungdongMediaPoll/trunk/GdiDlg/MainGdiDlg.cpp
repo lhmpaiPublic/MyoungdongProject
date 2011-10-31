@@ -294,6 +294,10 @@ BOOL CMainGdiDlg::DeviceCmdCallMessage(WPARAM wParam)
 //---------------------------------------------------------------
 BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 {
+	if(bCouponClick==TRUE || bContentsMallClick==TRUE)
+	{
+		return TRUE;
+	}
 	BOOL b=FALSE;
 	switch(wParam)
 	{

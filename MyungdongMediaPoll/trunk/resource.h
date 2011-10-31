@@ -68,12 +68,15 @@
 #define IDB_NEXTBTN1                    298
 #define IDB_PNG3                        299
 #define IDB_BTNMASK_4                   299
+#define IDB_CONTENTSBTN3                300
+#define IDB_PNG5                        301
+#define IDB_CONTENTSBTN4                301
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        300
+#define _APS_NEXT_RESOURCE_VALUE        302
 #define _APS_NEXT_COMMAND_VALUE         32775
 #define _APS_NEXT_CONTROL_VALUE         1000
 #define _APS_NEXT_SYMED_VALUE           101

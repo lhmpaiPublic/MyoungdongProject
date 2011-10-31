@@ -138,6 +138,8 @@ IDB_CONTENTSBACKGROUND15 PNG                     "res\\ContentsBackgrand\\15.png
 IDB_BTNMASK_3           PNG                     "res\\BtnMask\\3.png"
 IDB_NEXTBTN1            PNG                     "res\\BtnImg\\1.png"
 IDB_BTNMASK_4           PNG                     "res\\BtnMask\\4.png"
+IDB_CONTENTSBTN3        PNG                     "res\\Contentsbtn\\3.png"
+IDB_CONTENTSBTN4        PNG                     "res\\Contentsbtn\\4.png"
 
 /////////////////////////////////////////////////////////////////////////////
 //

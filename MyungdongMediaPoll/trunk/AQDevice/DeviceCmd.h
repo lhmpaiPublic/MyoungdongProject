@@ -204,23 +204,23 @@ public:
 	void LoadCommandData();
 	//카드 데이터 Change Loop
 	BOOL NDEFWriteChangeLoop();
-// 	//
-// 	BOOL JEWELTOPAZCmdResp(byte _cmd, byte* _data, int len);
-// 	//
-// 	BOOL ISO15693CmdResp(byte _cmd, byte* payload, int len);
-// 	//
-// 	BOOL ISO7816Open(byte samIndex);
-// 	//
-// 	BOOL ISO7816Close();
-// 	//
-// 	BOOL ISO7816CmdResp(byte* cmddata, int len);
-// 	//P2p 구현 함수
-// 	//
-// 	BOOL NFCIp1Send(byte mi, byte* _data, int len);
-// 	//
-// 	BOOL NPPServer();
-// 	//
-// 	BOOL NPPClient(byte* _data, int len);
+	//
+	BOOL JEWELTOPAZCmdResp(byte _cmd, byte* _data, int len);
+	//
+	BOOL ISO15693CmdResp(byte _cmd, byte* payload, int len);
+	//
+	BOOL ISO7816Open(byte samIndex);
+	//
+	BOOL ISO7816Close();
+	//
+	BOOL ISO7816CmdResp(byte* cmddata, int len);
+	//P2p 구현 함수
+	//
+	BOOL NFCIp1Send(byte mi, byte* _data, int len);
+	//
+	BOOL NPPServer();
+	//
+	BOOL NPPClient(byte* _data, int len);
 	//
 	void NDEFWrite_init();
 };

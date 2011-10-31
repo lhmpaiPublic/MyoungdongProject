@@ -149,20 +149,20 @@ void CTraceFileDebug::Write(TCHAR* format,...)
 	// 가변인자로부터 문자열 얻기
 	//=============================================
 	va_list args;
-	TCHAR buffer[256]={0,};
+	TCHAR buffer[BUFFSIZE_2048]={0,};
 	va_start(args, format);
 	//int len = vswprintf(NULL, format, args) + 1; 
 	//buffer = new TCHAR[len];
-	_vstprintf_s(buffer, 255, format, args);
+	_vstprintf_s(buffer, BUFFSIZE_2048, format, args);
 	va_end(args);
-	TCHAR fullText[1024];
+	TCHAR fullText[BUFFSIZE_2048];
 	_stprintf_s(fullText, _T(">> %s"),buffer);
 	//============================================
 	// 출력
 	//=============================================
 	DWORD textlen = _tcslen(fullText);
 	int nLen = MultiByteToWideChar(CP_ACP, 0, fullText, textlen, NULL, NULL);
-	WCHAR _unText[MAX_PATH]={0,};
+	WCHAR _unText[BUFFSIZE_2048]={0,};
 	MultiByteToWideChar(CP_ACP, 0, fullText, textlen, _unText, nLen);
 	DWORD textpoint = 0;
 
