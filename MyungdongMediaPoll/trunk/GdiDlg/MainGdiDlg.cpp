@@ -109,7 +109,7 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 		pWMP->get_controls(&pCtrl);
 		pWMP->put_enableContextMenu(FALSE);
 		pWMP->put_stretchToFit(TRUE);
-		pWMP->put_fullScreen(TRUE);
+		pWMP->put_fullScreen(FALSE);
 		AtlAxAttachControl(pWMP, mpw.m_hWnd, NULL);
 		//		BSTR url(L"mms://liveongame.gscdn.com/L1");
 		file = ChangeExt(FilePath, filename[0]);
