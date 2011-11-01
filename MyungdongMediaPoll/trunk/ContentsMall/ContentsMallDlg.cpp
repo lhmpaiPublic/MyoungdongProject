@@ -64,7 +64,7 @@ LRESULT CContentsMallDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM 
 
 	CRect parentRect;
 	::GetWindowRect(hWnd, &parentRect);
-	SetWindowPos(hWnd, CRect(parentRect.left, 826+530, parentRect.left+imgBackX, 826+530+imgBackY), 0);
+	SetWindowPos(hWnd, CRect(parentRect.left, (826+530-200), parentRect.left+imgBackX, (826+530-200)+imgBackY), 0);
 	
 	return TRUE;
 }

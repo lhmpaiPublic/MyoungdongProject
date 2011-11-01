@@ -29,7 +29,7 @@ LRESULT CCouponPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*l
 	// 		SetWindowPos(NULL, CRect(Xcenter, Ycenter, Xcenter+size.cx, Ycenter+size.cy), 0);
 
 	int Xcenter = 0;
-	int Ycenter = 826;
+	int Ycenter = 826-200;
 	if (m_hWnd)
 	{
 		m_wndBanner.SubclassWindow(m_hWnd);

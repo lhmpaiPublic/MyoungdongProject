@@ -5,6 +5,7 @@
 #include "../CouponPop/CouponDlg.h"
 #include "../ContentsMall/ContentsMall.h"
 #include "../ContentsMall/ContentsMallPopDlg.h"
+#include "../Adverts/AdvertsDlg.h"
 #include "MainGdiDlg.h"
 
 //--------------------------------------------------------------
@@ -77,6 +78,8 @@ void CMainGdiDlg::ControlDestroy()
 	delete CouponDlg;
 	//
 	delete contensmall;
+	//
+	delete AQadvertsDlg;
 }
 //--------------------------------------------------------------
 //|
@@ -132,6 +135,13 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 	contensmall->init(hWnd);
 	contensmall->Create(hWnd);
 	contensmall->ShowWindow(SW_SHOW);
+
+	//AQ 베너 광고 창
+	AQadvertsDlg = new CAdvertsDlg();
+	AQadvertsDlg->init(hWnd);
+	AQadvertsDlg->Create(hWnd);
+	AQadvertsDlg->ShowWindow(SW_SHOW);
+
 	if(AqDevice.initDevice(hWnd, obj))
 	{
 		AqDevice.SetFirstNFCCardModeSetting(NFCCommandNum);
@@ -177,9 +187,9 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	GetWindowRect(_hWnd, &parentRect);
 
 	//미디어 플레이어
-	mpw.Create(hWnd, CRect(100, 100, parentRect.right-100, 826-100),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	mpw.Create(hWnd, CRect(100, 0, parentRect.right-100, 826-200),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 
-	videochange.Create(_hWnd, CRect(20, 10, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_TEMP);
+	videochange.Create(_hWnd, CRect(100, 10, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_TEMP);
 	videochange.initRgnSuperButton(IDB_NEXTBTN1, IDB_BTNMASK_4);
 // 	pBrowser = new CWTLIExplorer();//(this->m_hWnd);
 // 	if(pBrowser!=NULL)
@@ -404,61 +414,6 @@ BOOL CMainGdiDlg::CouponClickMessage(WPARAM wParam)
 			AqDevice.SetNFCCommandNum(NFCCommandNum);
 
 			coupondlg->init(IDR_GIF08);
-			coupondlg->DoModal(hWnd);
-			bCouponClick=FALSE;
-			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
-			AqDevice.SetNFCCommandNum(NFCCommandNum);
-			b=TRUE;
-
-		}break;
-	case IDC_COUPONBUT_9:
-		{
-			bCouponClick=TRUE;
-			NFCCommandNum = COUPON_COMMANDNUM9;
-			AqDevice.SetNFCCommandNum(NFCCommandNum);
-
-			coupondlg->init(IDR_GIF09);
-			coupondlg->DoModal(hWnd);
-			bCouponClick=FALSE;
-			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
-			AqDevice.SetNFCCommandNum(NFCCommandNum);
-			b=TRUE;
-
-		}break;
-	case IDC_COUPONBUT_10:
-		{
-			bCouponClick=TRUE;
-			NFCCommandNum = COUPON_COMMANDNUM10;
-			AqDevice.SetNFCCommandNum(NFCCommandNum);
-
-			coupondlg->init(IDR_GIF10);
-			coupondlg->DoModal(hWnd);
-			bCouponClick=FALSE;
-			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
-			AqDevice.SetNFCCommandNum(NFCCommandNum);
-			b=TRUE;					
-		}break;
-	case IDC_COUPONBUT_11:
-		{
-			bCouponClick=TRUE;
-			NFCCommandNum = COUPON_COMMANDNUM11;
-			AqDevice.SetNFCCommandNum(NFCCommandNum);
-
-			coupondlg->init(IDR_GIF11);
-			coupondlg->DoModal(hWnd);
-			bCouponClick=FALSE;
-			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;
-			AqDevice.SetNFCCommandNum(NFCCommandNum);
-			b=TRUE;
-
-		}break;
-	case IDC_COUPONBUT_12:
-		{
-			bCouponClick=TRUE;
-			NFCCommandNum = COUPON_COMMANDNUM12;
-			AqDevice.SetNFCCommandNum(NFCCommandNum);
-
-			coupondlg->init(IDR_GIF12);
 			coupondlg->DoModal(hWnd);
 			bCouponClick=FALSE;
 			NFCCommandNum = filenum+ADVERT_COMMANDNUM1;

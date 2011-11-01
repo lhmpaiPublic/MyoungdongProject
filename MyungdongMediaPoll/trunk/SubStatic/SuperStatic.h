@@ -10,6 +10,10 @@
 
 class CSuperStatic : public CWindowImpl<CSuperStatic, CStatic>, public COwnerDraw<CSuperStatic>,public CMessageFilter
 {
+	LONG xpos;
+	LONG ypos;
+	LONG width;
+	LONG Height;
 	//
 	typedef vector<CBitmapHandle> VECBITHANDLE;
 	//폰트 설정
@@ -71,6 +75,11 @@ public:
 	void AddImagedata(UINT ImageId);
 	//Rgn 이미지 추가
 	void AddImagedataRgn(UINT ImageId, UINT MaskId);
+
+	//
+	void SetChangePos();
+	//
+	BOOL MoveAnimation(int& xmove);
 #ifdef WINCE
 	BOOL MakeResource(HMODULE hMod, UINT resId, LPCWSTR type);
 #endif //WINCE

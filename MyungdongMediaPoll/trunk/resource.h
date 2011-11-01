@@ -7,6 +7,8 @@
 #define IDD_COUPONPOP                   130
 #define IDD_COMPLETDLG                  131
 #define IDD_CONTENTSMALL                132
+#define IDD_CONTENTSMALL1               133
+#define IDD_ADVERTS                     133
 #define IDR_GIF10                       210
 #define IDR_GIF11                       211
 #define IDR_GIF12                       212
@@ -71,12 +73,15 @@
 #define IDB_CONTENTSBTN3                300
 #define IDB_PNG5                        301
 #define IDB_CONTENTSBTN4                301
+#define IDB_ADVERTS01                   302
+#define IDB_PNG6                        303
+#define IDB_ADVERTS02                   303
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        302
+#define _APS_NEXT_RESOURCE_VALUE        304
 #define _APS_NEXT_COMMAND_VALUE         32775
 #define _APS_NEXT_CONTROL_VALUE         1000
 #define _APS_NEXT_SYMED_VALUE           101

@@ -29,7 +29,7 @@ LRESULT CContentsMallPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPAR
 	// 		SetWindowPos(NULL, CRect(Xcenter, Ycenter, Xcenter+size.cx, Ycenter+size.cy), 0);
 
 	int Xcenter = 0;
-	int Ycenter = 826+530;
+	int Ycenter = 826+530-200;
 	if (m_hWnd)
 	{
 		m_wndBanner.SubclassWindow(m_hWnd);

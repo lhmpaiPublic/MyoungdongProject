@@ -344,6 +344,8 @@ LRESULT CMainDlg::OnCouponClickMessage(UINT uMsg, WPARAM wParam, LPARAM /*lParam
 //---------------------------------------------------------------
 BOOL CMainDlg::OnEraseBkgnd(CDCHandle dc)
 {
-	dc.SetBkColor(RGB(0,0,0));
+	CRect rc;
+	GetClientRect(&rc);
+	dc.FillSolidRect(rc, RGB(0, 0, 0));
 	return TRUE;
 }

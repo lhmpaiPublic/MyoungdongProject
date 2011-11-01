@@ -1158,6 +1158,34 @@
 				</File>
 			</Filter>
 		</Filter>
+		<Filter
+			Name="Adverts"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\Adverts\AdvertsDlg.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\Adverts\AdvetsDlg.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
+		<File
+			RelativePath=".\res\AdvettsImage\01.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\AdvettsImage\02.png"
+			>
+		</File>
 	</Files>
 	<Globals>
 	</Globals>

@@ -51,6 +51,12 @@ FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
 END
 
+IDD_ADVERTS DIALOGEX 0, 0, 244, 142
+STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_SYSMENU
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+END
+
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -85,6 +91,14 @@ BEGIN
     END
 
     IDD_CONTENTSMALL, DIALOG
+    BEGIN
+        LEFTMARGIN, 7
+        RIGHTMARGIN, 237
+        TOPMARGIN, 7
+        BOTTOMMARGIN, 135
+    END
+
+    IDD_ADVERTS, DIALOG
     BEGIN
         LEFTMARGIN, 7
         RIGHTMARGIN, 237
@@ -140,6 +154,8 @@ IDB_NEXTBTN1            PNG                     "res\\BtnImg\\1.png"
 IDB_BTNMASK_4           PNG                     "res\\BtnMask\\4.png"
 IDB_CONTENTSBTN3        PNG                     "res\\Contentsbtn\\3.png"
 IDB_CONTENTSBTN4        PNG                     "res\\Contentsbtn\\4.png"
+IDB_ADVERTS01           PNG                     "res\\AdvettsImage\\01.png"
+IDB_ADVERTS02           PNG                     "res\\AdvettsImage\\02.png"
 
 /////////////////////////////////////////////////////////////////////////////
 //

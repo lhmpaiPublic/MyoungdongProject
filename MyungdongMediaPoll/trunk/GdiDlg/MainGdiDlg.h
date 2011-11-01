@@ -11,6 +11,7 @@ class CCouponPopDlg;
 class CCouponDlg;
 class CContentsMallDlg;
 class CContentsMallPopDlg;
+class CAdvertsDlg;
 class CMainGdiDlg : public IMainGdiDlg
 {
 	CSuperButton videochange;
@@ -45,6 +46,9 @@ public:
 	CCouponDlg* CouponDlg;
 	//contents dlg
 	CContentsMallDlg* contensmall;
+
+	//AQ 베너 dlg
+	CAdvertsDlg* AQadvertsDlg;
 
 	//경로 저장
 	CString FilePath;

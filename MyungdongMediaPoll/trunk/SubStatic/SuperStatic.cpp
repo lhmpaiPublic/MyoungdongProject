@@ -75,6 +75,11 @@ void CSuperStatic::initSuperStatic(UINT ImageId, BOOL bOwnerDraw)
 		{
 			ModifyStyle (0x0FL, SS_OWNERDRAW , SWP_FRAMECHANGED);
 		}
+		//자신의 위치 저장
+		CRect rc;
+		GetWindowRect(&rc);
+		xpos = rc.left;
+		ypos = rc.top;
 	}
 }
 #ifdef WINCE
@@ -109,6 +114,11 @@ void CSuperStatic::initSuperStatic(UINT ImageId, LPCWSTR type, BOOL bOwnerDraw)
 		{
 			ModifyStyle (0x0FL, SS_OWNERDRAW , SWP_FRAMECHANGED);
 		}
+		//자신의 위치 저장
+		CRect rc;
+		GetWindowRect(&rc);
+		xpos = rc.left;
+		ypos = rc.top;
 	}
 }
 #endif //WINCE
@@ -148,6 +158,11 @@ void CSuperStatic::initSuperStatic(CBitmapHandle bit, BOOL bOwnerDraw)
 			ModifyStyle (0x0FL, SS_OWNERDRAW , SWP_FRAMECHANGED);
 		}
 	}
+	//자신의 위치 저장
+	CRect rc;
+	GetWindowRect(&rc);
+	xpos = rc.left;
+	ypos = rc.top;
 	//CBitmapHandle h32BitBmp = (HBITMAP)CopyImage((HANDLE)bit, IMAGE_BITMAP, 0,0, LR_COPYRETURNORG);
 	//staticimage.push_back(h32BitBmp);
 }
@@ -188,6 +203,11 @@ void CSuperStatic::initRgnSuperStatic(UINT ImageId, UINT MaskId, BOOL bOwnerDraw
 		{
 			ModifyStyle (0x0FL, SS_OWNERDRAW , SWP_FRAMECHANGED);
 		}
+		//자신의 위치 저장
+		CRect rc;
+		GetWindowRect(&rc);
+		xpos = rc.left;
+		ypos = rc.top;
 	}
 }
 //--------------------------------------------------------------
@@ -466,8 +486,8 @@ BOOL CSuperStatic::DivideHbitmap(CBitmapHandle hbit)
 	SIZE bmSize;
 	if(hbit.GetSize(bmSize))
 	{
-		LONG width=bmSize.cx;
-		LONG Height=bmSize.cy;
+		width=bmSize.cx;
+		Height=bmSize.cy;
 		BITMAPINFOHEADER Header32Bit;
 		::memset(&Header32Bit, 0, sizeof(Header32Bit));
 		Header32Bit.biSize   = sizeof(BITMAPINFOHEADER);
@@ -512,8 +532,8 @@ BOOL CSuperStatic::RgnDivideHbitmap(CBitmapHandle hbit)
 	SIZE bmSize;
 	if(hbit.GetSize(bmSize))
 	{
-		LONG width=bmSize.cx;
-		LONG Height=bmSize.cy;
+		width=bmSize.cx;
+		Height=bmSize.cy;
 		BITMAPINFOHEADER Header32Bit;
 		::memset(&Header32Bit, 0, sizeof(Header32Bit));
 		Header32Bit.biSize   = sizeof(BITMAPINFOHEADER);
@@ -557,6 +577,28 @@ BOOL CSuperStatic::RgnDivideHbitmap(CBitmapHandle hbit)
 		return TRUE;
 	}
 	return FALSE;
+}
+//
+void CSuperStatic::SetChangePos()
+{
+	xpos-=width;
+	if(xpos<0)
+	{
+		xpos=width;
+	}
+	MoveWindow(xpos,ypos, width, Height,TRUE);
+}
+//
+BOOL CSuperStatic::MoveAnimation(int& xmove)
+{
+	BOOL b=FALSE;
+	if(xmove>width)
+	{
+		xmove=width;
+		b = TRUE;
+	}
+	MoveWindow(xpos-xmove,ypos, width, Height,TRUE);
+	return b;
 }
 #ifdef WINCE
 //--------------------------------------------------------------
