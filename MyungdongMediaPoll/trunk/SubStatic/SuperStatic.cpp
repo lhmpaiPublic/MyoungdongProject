@@ -579,7 +579,7 @@ BOOL CSuperStatic::RgnDivideHbitmap(CBitmapHandle hbit)
 	return FALSE;
 }
 //
-void CSuperStatic::SetChangePos()
+void CSuperStatic::SetChangeXPos()
 {
 	xpos-=width;
 	if(xpos<0)
@@ -589,7 +589,7 @@ void CSuperStatic::SetChangePos()
 	MoveWindow(xpos,ypos, width, Height,TRUE);
 }
 //
-BOOL CSuperStatic::MoveAnimation(int& xmove)
+BOOL CSuperStatic::MoveXAnimation(int& xmove)
 {
 	BOOL b=FALSE;
 	if(xmove>width)
@@ -598,6 +598,30 @@ BOOL CSuperStatic::MoveAnimation(int& xmove)
 		b = TRUE;
 	}
 	MoveWindow(xpos-xmove,ypos, width, Height,TRUE);
+	return b;
+}
+//
+void CSuperStatic::SetChangeYPos(HDWP _hdwp)
+{
+	ypos-=Height;
+	if(ypos<0)
+	{
+		ypos=Height;
+	}
+	DeferWindowPos(_hdwp, HWND_TOP,xpos,ypos, width, Height,SWP_NOSIZE);
+	//MoveWindow(xpos,ypos, width, Height,TRUE);
+}
+//
+BOOL CSuperStatic::MoveYAnimation(HDWP _hdwp, int& ymove)
+{
+	BOOL b=FALSE;
+	if(ymove>Height)
+	{
+		ymove=Height;
+		b = TRUE;
+	}
+	//MoveWindow(xpos, ypos-ymove, width, Height,TRUE);
+	DeferWindowPos(_hdwp, HWND_TOP,xpos, ypos-ymove, width, Height,SWP_NOSIZE);
 	return b;
 }
 #ifdef WINCE

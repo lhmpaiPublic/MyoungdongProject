@@ -339,14 +339,14 @@ void CDeviceCmd::LoadCommandData()
 	commanddata.AddData(13, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("mp3:http://121.254.234.134/p/mp3/Avant_Jazz.mp3", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("mp3:http://121.254.234.134/p/mp3/Disco_Lounge.mp3", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(14, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("mp3:http://121.254.234.134/p/mp3/Disco_Lounge.mp3", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("mp3:http://121.254.234.134/p/mp3/Avant_Jazz.mp3", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;

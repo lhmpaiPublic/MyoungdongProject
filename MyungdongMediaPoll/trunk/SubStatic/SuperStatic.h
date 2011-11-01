@@ -77,9 +77,13 @@ public:
 	void AddImagedataRgn(UINT ImageId, UINT MaskId);
 
 	//
-	void SetChangePos();
+	void SetChangeXPos();
 	//
-	BOOL MoveAnimation(int& xmove);
+	BOOL MoveXAnimation(int& xmove);
+	//
+	void SetChangeYPos(HDWP _hdwp);
+	//
+	BOOL MoveYAnimation(HDWP _hdwp, int& ymove);
 #ifdef WINCE
 	BOOL MakeResource(HMODULE hMod, UINT resId, LPCWSTR type);
 #endif //WINCE

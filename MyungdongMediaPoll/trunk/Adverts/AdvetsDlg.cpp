@@ -40,7 +40,7 @@ LRESULT CAdvertsDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPa
 	advertsimg1.Create(m_hWnd, CRect(0, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTENTSBUT_1);
 	advertsimg1.initSuperStatic(HBITMAP(bit1));
 
-	advertsimg2.Create(m_hWnd, CRect(imgX, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTENTSBUT_2);
+	advertsimg2.Create(m_hWnd, CRect(0, imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTENTSBUT_2);
 	advertsimg2.initSuperStatic(IDB_ADVERTS02);
 
 	move1.push_back(&advertsimg1);
@@ -103,23 +103,25 @@ void CAdvertsDlg::ImageAnimation()
 	{
 		static int  xMove = 0;
 		static int  yMove = 0;
-		xMove+=18;
+		yMove+=27;
 		BOOL anistop=0;
-		for(int i = 1; i <= 2; i++)
+		HDWP hdwp = BeginDeferWindowPos(2);
+		for(int i = 0; i < 2; i++)
 		{
-			anistop =  (anistop+move1[(i+moveindex)%2]->MoveAnimation(xMove))&0x01;
+			anistop =  (anistop+move1[(i+moveindex)%2]->MoveYAnimation(hdwp, yMove))&0x01;
 		}
-
+		EndDeferWindowPos(hdwp);
 		if(anistop)
 		{
-			xMove=0; aniTime=0;
-			for(int i = 1; i <= 2; i++)
+			yMove=0; aniTime=0;
+			HDWP hdwp1 = BeginDeferWindowPos(2);
+			for(int i = 0; i < 2; i++)
 			{
-				move1[(i+moveindex)%2]->SetChangePos();
+				move1[(i+moveindex)%2]->SetChangeYPos(hdwp1);
 			}
+			EndDeferWindowPos(hdwp1);
 			++moveindex%=2;
 		}
-
 	}
 }
 
