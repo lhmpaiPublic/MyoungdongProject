@@ -621,7 +621,7 @@ BOOL CSuperStatic::MoveYAnimation(HDWP _hdwp, int& ymove)
 		b = TRUE;
 	}
 	//MoveWindow(xpos, ypos-ymove, width, Height,TRUE);
-	DeferWindowPos(_hdwp, HWND_TOP,xpos, ypos-ymove, width, Height,SWP_NOSIZE);
+	//DeferWindowPos(_hdwp, HWND_TOP,xpos, ypos-ymove, width, Height,SWP_NOSIZE);
 	return b;
 }
 #ifdef WINCE
