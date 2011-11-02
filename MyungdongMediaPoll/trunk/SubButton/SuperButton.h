@@ -85,9 +85,13 @@ public:
 	void MakeButtonImage(CDC * pDC,const CBitmapHandle butimg);
 	
 	//
-	void SetChangePos();
+	void SetChangeXPos();
 	//
-	BOOL MoveAnimation(int& ymove);
+	BOOL MoveXAnimation(int& xmove);
+	//
+	void SetChangeYPos(HDWP _hdwp);
+	//
+	BOOL MoveYAnimation(HDWP _hdwp, int& ymove);
 #ifndef WINCE
 	//버튼의 후버를 위한 함수
 	void OnMouseHover(WPARAM wParam, CPoint ptPos);

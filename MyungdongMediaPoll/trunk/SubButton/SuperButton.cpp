@@ -616,23 +616,50 @@ void CSuperButton::OnMouseMove(UINT nFlags, CPoint point)
 }
 
 //
-void CSuperButton::SetChangePos()
+void CSuperButton::SetChangeXPos()
+{
+	xpos-=width;
+	if(xpos<0)
+	{
+		xpos=width;
+	}
+	MoveWindow(xpos,ypos, width, Height,TRUE);
+}
+//
+BOOL CSuperButton::MoveXAnimation(int& xmove)
+{
+	BOOL b=FALSE;
+	if(xmove>width)
+	{
+		xmove=width;
+		b = TRUE;
+	}
+	MoveWindow(xpos-xmove,ypos, width, Height,TRUE);
+	return b;
+}
+//
+void CSuperButton::SetChangeYPos(HDWP _hdwp)
 {
 	ypos-=Height;
 	if(ypos<0)
 	{
 		ypos=Height*3;
 	}
+	DeferWindowPos(_hdwp, HWND_TOP,xpos,ypos, width, Height,SWP_NOSIZE);
+	//MoveWindow(xpos,ypos, width, Height,TRUE);
 }
 //
-BOOL CSuperButton::MoveAnimation(int& ymove)
+BOOL CSuperButton::MoveYAnimation(HDWP _hdwp, int& ymove)
 {
-	MoveWindow(xpos,ypos-ymove, width, Height,TRUE);
+	BOOL b=FALSE;
 	if(ymove>Height)
 	{
-		return TRUE;
+		ymove=Height;
+		b = TRUE;
 	}
-	return FALSE;
+	//MoveWindow(xpos, ypos-ymove, width, Height,TRUE);
+	DeferWindowPos(_hdwp, HWND_TOP,xpos, ypos-ymove, width, Height,SWP_NOSIZE);
+	return b;
 }
 #endif //WINCE
 #ifdef WINCE

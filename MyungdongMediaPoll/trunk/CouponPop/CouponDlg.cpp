@@ -144,23 +144,23 @@ void CCouponDlg::buttonAnimation()
 		static int  yMove = 0;
 		yMove+=18;
 		BOOL anistop;
+		HDWP hdwp = BeginDeferWindowPos(8);
 		for(int i = 0; i < 4; i++)
 		{
-			anistop =  move1[(i+moveindex)%4]->MoveAnimation(yMove)&0x01;
-			anistop =  move2[(i+moveindex)%4]->MoveAnimation(yMove)&0x01;
+			anistop =  (anistop+move1[(i+moveindex)%4]->MoveYAnimation(hdwp, yMove))&0x01;
+			anistop =  (anistop+move2[(i+moveindex)%4]->MoveYAnimation(hdwp, yMove))&0x01;
 		}
-		
+		EndDeferWindowPos(hdwp);
 		if(anistop)
 		{
 			yMove=0; aniTime=0;
-			couponbtn1.SetChangePos();
-			couponbtn2.SetChangePos();
-			couponbtn3.SetChangePos();
-			couponbtn4.SetChangePos();
-			couponbtn5.SetChangePos();
-			couponbtn6.SetChangePos();
-			couponbtn7.SetChangePos();
-			couponbtn8.SetChangePos();
+			HDWP hdwp1 = BeginDeferWindowPos(8);
+			for(int i = 0; i < 4; i++)
+			{
+				move1[(i+moveindex)%4]->SetChangeYPos(hdwp1);
+				move2[(i+moveindex)%4]->SetChangeYPos(hdwp1);
+			}
+			EndDeferWindowPos(hdwp1);
 			++moveindex%=4;
 		}
 
