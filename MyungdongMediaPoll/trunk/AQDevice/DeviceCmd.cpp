@@ -248,49 +248,49 @@ void CDeviceCmd::LoadCommandData()
 	commanddata.AddData(0, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000033", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000044", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(1, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000035", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000055", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(2, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000041", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000022", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(3, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000042", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000004", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(4, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000044", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000052", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(5, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000052", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000034", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(6, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000055", apdu, apdulen);
+	CouponRecord::makePayloadData("sid=1:bid=00000000000000000035", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
 	apdulen+=urilen;

@@ -2,6 +2,9 @@
 #include "stdAfx.h"
 #include "TraceFileDebug.h"
 
+//디버그 파일 출력 디파인
+//#define DEBUGFILE_WRITE
+
 #define  DEBUGFILE_MAXLEN 100
 #define  DEBUGTHREAD_LOOPTIME 200
 
@@ -23,11 +26,13 @@ IOutput* CTraceFileDebug::GetDebug()
 CTraceFileDebug::CTraceFileDebug(TCHAR* name)
 {
 	debug=this;
+#ifdef DEBUGFILE_WRITE
 	//파일 출력 생성
 	SetFileName(name);
 	// 스래드 생성
 	OutputThread();
 	bDebugRunning=TRUE;
+#endif
 }
 //--------------------------------------------------------------
 //|
@@ -61,6 +66,7 @@ CTraceFileDebug::~CTraceFileDebug()
 //---------------------------------------------------------------
 void CTraceFileDebug::Release()
 {
+#ifdef DEBUGFILE_WRITE
 	while(qData.empty()==false)
 		qData.pop();
 	bDebugRunning=FALSE;
@@ -69,6 +75,7 @@ void CTraceFileDebug::Release()
 		OutputEvent.SetEvent();
 	}
 	Outputthread.WaitForThread();
+#endif
 }
 //--------------------------------------------------------------
 //|
@@ -143,6 +150,7 @@ DWORD WINAPI CTraceFileDebug::OutputProcess(LPVOID lpArg)
 //---------------------------------------------------------------
 void CTraceFileDebug::Write(TCHAR* format,...)
 {
+#ifdef DEBUGFILE_WRITE
 	CStaticDataInitCriticalSectionLock  m_cs;
 	m_cs.Lock();
 	//============================================
@@ -189,6 +197,7 @@ void CTraceFileDebug::Write(TCHAR* format,...)
 	{
 		OutputEvent.SetEvent();
 	}
+#endif
 }
 //--------------------------------------------------------------
 //|

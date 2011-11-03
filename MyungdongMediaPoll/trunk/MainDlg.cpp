@@ -75,7 +75,7 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 // 	CGdiPlusBitmapResource pBitmap;
 // 	pBitmap.Load(IDB_CPPNGX,"PNG");
 // 	CBitmap bit = pBitmap.GetWinBitmap();
-	CloseBut.Create(m_hWnd, CRect(1080-90, 10, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDOK);
+	CloseBut.Create(m_hWnd, CRect(1080-80, 10, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDOK);
 	//이미지(비트맵) 인자로 넘긴다
 	//CloseBut.initSuperButton(IDB_CPPNGX);
 	CloseBut.initRgnSuperButton(IDB_CPPNGX, IDB_BTNMASK_1);
@@ -344,8 +344,21 @@ LRESULT CMainDlg::OnCouponClickMessage(UINT uMsg, WPARAM wParam, LPARAM /*lParam
 //---------------------------------------------------------------
 BOOL CMainDlg::OnEraseBkgnd(CDCHandle dc)
 {
-	CRect rc;
-	GetClientRect(&rc);
-	dc.FillSolidRect(rc, RGB(0, 0, 0));
-	return TRUE;
+	CGdiPlusBitmapResource pBitmap;
+	pBitmap.Load(IDB_MAINBACKGRAND1,"PNG");
+	CBitmap backimage = pBitmap.GetWinBitmap();
+
+	// create memory DC
+	dc.SetBkColor(RGB(255,0,0));
+	CDC * pMemDC = new CDC;
+	pMemDC -> CreateCompatibleDC(dc.m_hDC);
+	CBitmapHandle pOldBitmap;
+
+	SIZE bmSize;
+	backimage.GetSize(bmSize);
+	pOldBitmap = pMemDC -> SelectBitmap(backimage);
+	dc.BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
+	pMemDC -> SelectBitmap(pOldBitmap);
+	delete pMemDC;
+	return FALSE;
 }

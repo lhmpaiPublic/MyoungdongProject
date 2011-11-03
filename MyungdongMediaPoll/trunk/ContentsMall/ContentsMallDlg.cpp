@@ -161,7 +161,7 @@ BOOL CContentsMallDlg::OnEraseBkgnd(CDCHandle dc)
 	dc.SetBkColor(RGB(255,0,0));
 	CDC * pMemDC = new CDC;
 	pMemDC -> CreateCompatibleDC(dc.m_hDC);
-	CBitmap pOldBitmap;
+	CBitmapHandle pOldBitmap;
 
 	SIZE bmSize;
 	backimage.GetSize(bmSize);

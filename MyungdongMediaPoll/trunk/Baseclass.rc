@@ -156,6 +156,7 @@ IDB_CONTENTSBTN3        PNG                     "res\\Contentsbtn\\3.png"
 IDB_CONTENTSBTN4        PNG                     "res\\Contentsbtn\\4.png"
 IDB_ADVERTS01           PNG                     "res\\AdvettsImage\\01.png"
 IDB_ADVERTS02           PNG                     "res\\AdvettsImage\\02.png"
+IDB_MAINBACKGRAND1      PNG                     "res\\Mainback\\1.png"
 
 /////////////////////////////////////////////////////////////////////////////
 //

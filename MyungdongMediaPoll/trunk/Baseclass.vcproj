@@ -801,6 +801,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\SubStatic\SuperStaticAnimation.h"
+					>
+				</File>
+				<File
 					RelativePath=".\SubStatic\SuperStaticId.h"
 					>
 				</File>
@@ -810,6 +814,10 @@
 				>
 				<File
 					RelativePath=".\SubStatic\SuperStatic.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\SubStatic\SuperStaticAnimation.cpp"
 					>
 				</File>
 			</Filter>
@@ -1184,6 +1192,10 @@
 		</File>
 		<File
 			RelativePath=".\res\AdvettsImage\02.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Mainback\1.png"
 			>
 		</File>
 	</Files>
