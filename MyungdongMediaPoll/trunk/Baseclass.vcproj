@@ -529,6 +529,26 @@
 					>
 				</File>
 			</Filter>
+			<Filter
+				Name="AdvertsImage"
+				>
+				<File
+					RelativePath=".\res\AdvettsImage\01.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\AdvettsImage\02.png"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Mainback"
+				>
+				<File
+					RelativePath=".\res\Mainback\1.png"
+					>
+				</File>
+			</Filter>
 		</Filter>
 		<Filter
 			Name="BaseClass"
@@ -1186,18 +1206,6 @@
 				</File>
 			</Filter>
 		</Filter>
-		<File
-			RelativePath=".\res\AdvettsImage\01.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\AdvettsImage\02.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\Mainback\1.png"
-			>
-		</File>
 	</Files>
 	<Globals>
 	</Globals>
