@@ -12,7 +12,7 @@ class CCouponDlg;
 class CContentsMallDlg;
 class CContentsMallPopDlg;
 class CAdvertsDlg;
-class CCompletPopDlg;
+class CCompleteDlg;
 class CMainGdiDlg : public IMainGdiDlg
 {
 	CSuperButton videochange;
@@ -60,7 +60,7 @@ public:
 	//
 	CContentsMallPopDlg* mallPop;
 	//완료 창
-	CCompletPopDlg* comdlg;
+	CCompleteDlg* comdlg;
 	//aq 디바이스
 	CDeviceCmd AqDevice;
 	//|=============================================

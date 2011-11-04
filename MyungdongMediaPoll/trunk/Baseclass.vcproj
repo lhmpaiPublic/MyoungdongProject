@@ -877,10 +877,6 @@
 				Name="Header Files"
 				>
 				<File
-					RelativePath=".\CouponPop\CompletPopDlg.h"
-					>
-				</File>
-				<File
 					RelativePath=".\CouponPop\CouponDlg.h"
 					>
 				</File>
@@ -892,10 +888,6 @@
 			<Filter
 				Name="Source Files"
 				>
-				<File
-					RelativePath=".\CouponPop\CompletPopDlg.cpp"
-					>
-				</File>
 				<File
 					RelativePath=".\CouponPop\CouponDlg.cpp"
 					>
@@ -1206,12 +1198,32 @@
 				</File>
 			</Filter>
 		</Filter>
+		<Filter
+			Name="CompleteDlg"
+			>
+			<Filter
+				Name="Header Files"
+				>
+				<File
+					RelativePath=".\CompleteDlg\CompleteDlg.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\CompleteDlg\CompleteDlg.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
 		<File
-			RelativePath=".\res\Couponbig\01.png"
+			RelativePath=".\res\Contentsbig\01.png"
 			>
 		</File>
 		<File
-			RelativePath=".\res\Contentsbig\01.png"
+			RelativePath=".\res\Couponbig\01.png"
 			>
 		</File>
 		<File

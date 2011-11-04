@@ -1,7 +1,7 @@
 #include "stdAfx.h"
 #include "../Explorer/\ExplorerDlg.h"
+#include "../CompleteDlg/CompleteDlg.h"
 #include "../CouponPop/CouponPopDlg.h"
-#include "../CouponPop/CompletPopDlg.h"
 #include "../CouponPop/CouponDlg.h"
 #include "../ContentsMall/ContentsMall.h"
 #include "../ContentsMall/ContentsMallPopDlg.h"
@@ -126,7 +126,7 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 	//
 	mallPop = new CContentsMallPopDlg();
 	//
-	comdlg =  new CCompletPopDlg();
+	comdlg =  new CCompleteDlg();
 	//쿠폰 리스트 창
 	CouponDlg = new CCouponDlg();
 	CouponDlg->init(hWnd);
@@ -499,6 +499,12 @@ BOOL CMainGdiDlg::NfcAqDeviceMessage(WPARAM wParam)
 			{
 				mallPop->DlgClose(); bContentsMallClick=FALSE;
 			}
+			//사운드
+			GASound::SoundPlay(_T("TaDa.WAV"));
+			PostMessage(hWnd, WM_NFCAQDEVICEMESSAGE, AQDCMSG_COMPLETDLG, NULL);
+		}break;
+	case AQDCMSG_COMPLETDLG:
+		{
 			comdlg->init(IDB_COMPLET);
 			comdlg->DoModal(hWnd);
 		}break;

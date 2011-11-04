@@ -9,6 +9,7 @@
 //AQ Device에서 보내는 메시지를 메인 UI에서 받아 처리할 수 있도록 정의된 상수
 #define AQDCMSG_COMPLET 0x1001
 #define AQDCMSG_VIDEOCHANGE 0x1002
+#define AQDCMSG_COMPLETDLG 0x1003
 //buffer size 크기
 
 #define BUFFSIZE_1024 1024
