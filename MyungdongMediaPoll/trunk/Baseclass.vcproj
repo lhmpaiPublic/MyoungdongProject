@@ -1206,6 +1206,42 @@
 				</File>
 			</Filter>
 		</Filter>
+		<File
+			RelativePath=".\res\Couponbig\01.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Contentsbig\01.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Couponbig\02.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Couponbig\03.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Couponbig\04.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Couponbig\05.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Couponbig\06.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Couponbig\07.png"
+			>
+		</File>
+		<File
+			RelativePath=".\res\Couponbig\08.png"
+			>
+		</File>
 	</Files>
 	<Globals>
 	</Globals>

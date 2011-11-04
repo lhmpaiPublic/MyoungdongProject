@@ -39,8 +39,8 @@ BEGIN
 END
 
 IDD_COMPLETDLG DIALOGEX 0, 0, 316, 180
-STYLE DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_SYSMENU
-EXSTYLE WS_EX_TRANSPARENT
+STYLE DS_SYSMODAL | DS_SETFONT | DS_FIXEDSYS | WS_POPUP | WS_SYSMENU
+EXSTYLE WS_EX_TOPMOST | WS_EX_TRANSPARENT
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
 END
@@ -123,10 +123,6 @@ IDB_CPPNG06             PNG                     "res\\Couponbtn\\6.png"
 IDB_CPPNGX              PNG                     "res\\Couponbtn\\x.png"
 IDB_CPPNG07             PNG                     "res\\Couponbtn\\7.png"
 IDB_CPPNG08             PNG                     "res\\Couponbtn\\8.png"
-IDB_CPPNG09             PNG                     "res\\Couponbtn\\9.png"
-IDB_CPPNG10             PNG                     "res\\Couponbtn\\10.png"
-IDB_CPPNG11             PNG                     "res\\Couponbtn\\11.png"
-IDB_CPPNG12             PNG                     "res\\Couponbtn\\12.png"
 IDB_COMPLET             PNG                     "res\\CompletImg\\1.png"
 IDB_BTNMASK_1           PNG                     "res\\BtnMask\\1.png"
 IDB_DLGMASK_1           PNG                     "res\\DlgMask\\1.png"
@@ -157,6 +153,15 @@ IDB_CONTENTSBTN4        PNG                     "res\\Contentsbtn\\4.png"
 IDB_ADVERTS01           PNG                     "res\\AdvettsImage\\01.png"
 IDB_ADVERTS02           PNG                     "res\\AdvettsImage\\02.png"
 IDB_MAINBACKGRAND1      PNG                     "res\\Mainback\\1.png"
+IDB_COUPONBIG01         PNG                     "res\\Couponbig\\01.png"
+IDB_COUPONBIG02         PNG                     "res\\Couponbig\\02.png"
+IDB_COUPONBIG03         PNG                     "res\\Couponbig\\03.png"
+IDB_COUPONBIG04         PNG                     "res\\Couponbig\\04.png"
+IDB_COUPONBIG05         PNG                     "res\\Couponbig\\05.png"
+IDB_COUPONBIG06         PNG                     "res\\Couponbig\\06.png"
+IDB_COUPONBIG07         PNG                     "res\\Couponbig\\07.png"
+IDB_COUPONBIG08         PNG                     "res\\Couponbig\\08.png"
+IDB_CONTENTSBIG01       PNG                     "res\\Contentsbig\\01.png"
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -170,21 +175,8 @@ IDB_JPG1                JPG                     "res\\ImageFile\\shin.jpg"
 // GIF
 //
 
-IDR_GIF12               GIF                     "res\\CouponGif\\12.gif"
 IDR_GIF01               GIF                     "res\\CouponGif\\01.gif"
-IDR_GIF02               GIF                     "res\\CouponGif\\02.gif"
-IDR_GIF03               GIF                     "res\\CouponGif\\03.gif"
-IDR_GIF04               GIF                     "res\\CouponGif\\04.gif"
-IDR_GIF05               GIF                     "res\\CouponGif\\05.gif"
-IDR_GIF06               GIF                     "res\\CouponGif\\06.gif"
-IDR_GIF07               GIF                     "res\\CouponGif\\07.gif"
-IDR_GIF08               GIF                     "res\\CouponGif\\08.gif"
-IDR_GIF09               GIF                     "res\\CouponGif\\09.gif"
-IDR_GIF10               GIF                     "res\\CouponGif\\10.gif"
-IDR_GIF11               GIF                     "res\\CouponGif\\11.gif"
-IDR_GIF101              GIF                     "res\\ContentsGif\\102.gif"
-IDR_GIF102              GIF                     "res\\ContentsGif\\101.gif"
-IDR_GIF103              GIF                     "res\\ContentsGif\\103.gif"
+IDR_GIF101              GIF                     "res\\ContentsGif\\101.gif"
 
 /////////////////////////////////////////////////////////////////////////////
 //

@@ -37,10 +37,10 @@ LRESULT CAdvertsDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPa
 	int imgX = bitmap1.bmWidth;
 	int imgY = bitmap1.bmHeight;
 
-	advertsimg1.Create(m_hWnd, CRect(0, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTENTSBUT_1);
+	advertsimg1.Create(m_hWnd, CRect(0, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	advertsimg1.initSuperStatic(HBITMAP(bit1));
 
-	advertsimg2.Create(m_hWnd, CRect(0, imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_CONTENTSBUT_2);
+	advertsimg2.Create(m_hWnd, CRect(0, imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	advertsimg2.initSuperStatic(IDB_ADVERTS02);
 
 	move1.push_back(&advertsimg1);

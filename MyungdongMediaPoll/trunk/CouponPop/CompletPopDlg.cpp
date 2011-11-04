@@ -26,7 +26,7 @@ LRESULT CCompletPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*
 
 	int XCenter=(1080/2)-imghalfX;
 	int YCenter=(826+(530/2))-imghalfY;
-	SetWindowPos(NULL, CRect(XCenter, YCenter, XCenter+bitmapx.bmWidth, YCenter+bitmapx.bmHeight), 0);
+	SetWindowPos(HWND_TOPMOST, CRect(XCenter, YCenter, XCenter+bitmapx.bmWidth, YCenter+bitmapx.bmHeight), 0);
 
 	//»ç¿îµå
 	GASound::SoundPlay(_T("TaDa.WAV"));

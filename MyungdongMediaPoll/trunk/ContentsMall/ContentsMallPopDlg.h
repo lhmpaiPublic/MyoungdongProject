@@ -12,6 +12,7 @@ public:
 
 	BEGIN_MSG_MAP(CContentsMallPopDlg)
 		MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
+		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
 		COMMAND_ID_HANDLER(IDOK, OnCloseCmd)
 		COMMAND_ID_HANDLER(IDCANCEL, OnCloseCmd)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
@@ -19,9 +20,13 @@ public:
 		REFLECT_NOTIFICATIONS()
 	END_MSG_MAP()
 
+	//이미지
+	CSuperStatic img1;
+	//GIF 출력
+	CSuperStatic img2;
 	BOOL bClose;
 	CPictureExWnd m_wndBanner;
-	UINT gifid;
+	UINT imgid;
 	//======================================================//
 	//			
 	//======================================================//
@@ -36,6 +41,10 @@ public:
 	void DlgClose();
 	//Dlg 초기화 
 	LRESULT OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
+	//======================================================//
+	//			윈도우 파괴함수
+	//======================================================//
+	LRESULT OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 	//--------------------------------------------------------------
 	//|
 	//|

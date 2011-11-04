@@ -9,7 +9,7 @@ void CCouponPopDlg::init(UINT id)
 {
 	//
 	bClose=FALSE;
-	gifid=id;
+	imgid=id;
 }
 void CCouponPopDlg::DlgClose()
 {
@@ -19,6 +19,9 @@ void CCouponPopDlg::DlgClose()
 }
 LRESULT CCouponPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
+	CMessageLoop* pLoop = _Module.GetMessageLoop();
+	ATLASSERT(pLoop != NULL);
+	pLoop->AddMessageFilter(this);
 
 	// 		CSize size = m_image->GetSize();
 	// 
@@ -30,13 +33,28 @@ LRESULT CCouponPopDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*l
 
 	int Xcenter = 0;
 	int Ycenter = 826-200;
-	if (m_hWnd)
+
+	CGdiPlusBitmapResource pBitmap1;
+	pBitmap1.Load(imgid,"PNG");
+	CBitmap bit1 = pBitmap1.GetWinBitmap();
+	BITMAP bitmap1;
+	::GetObject(bit1, sizeof(BITMAP), &bitmap1); 
+	int imgX = bitmap1.bmWidth;
+	int imgY = bitmap1.bmHeight;
+
+	SetWindowPos(NULL, CRect(Xcenter, Ycenter, Xcenter+imgX, 1920), 0);
+
+	img1.Create(m_hWnd, CRect(0, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	img1.initSuperStatic(HBITMAP(bit1));
+
+	img2.Create(m_hWnd, CRect(0, imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+
+	if (img2.m_hWnd)
 	{
-		m_wndBanner.SubclassWindow(m_hWnd);
-		if (m_wndBanner.Load(MAKEINTRESOURCE(gifid),_T("GIF")))
+		m_wndBanner.SubclassWindow(img2.m_hWnd);
+		if (m_wndBanner.Load(MAKEINTRESOURCE(IDR_GIF01),_T("GIF")))
 			m_wndBanner.Draw();
 	};
-	SetWindowPos(NULL, CRect(Xcenter, Ycenter, 0, 0), SWP_NOSIZE);
 
 	//종료 타이머
 	m_Timer.SetTimerOwner(this); 
@@ -101,4 +119,21 @@ void CCouponPopDlg::OnButtonClickedEvent(UINT uNotifyCode, int nID, CWindow wndC
 			PostMessage(WM_CLOSE);
 		}
 	}
+}
+//--------------------------------------------------------------
+//|
+//|객체 소멸 함수
+//|
+//---------------------------------------------------------------
+LRESULT CCouponPopDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
+{
+	CMessageLoop* pLoop = _Module.GetMessageLoop();
+	ATLASSERT(pLoop != NULL);
+	pLoop->RemoveMessageFilter(this);
+	// unregister message filtering and idle updates
+	m_wndBanner.UnLoad();
+	m_wndBanner.UnsubclassWindow();
+	img1.DestroyWindow();
+	img2.DestroyWindow();
+	return 0;
 }
