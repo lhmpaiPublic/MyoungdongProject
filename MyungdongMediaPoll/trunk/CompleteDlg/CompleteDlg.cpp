@@ -43,7 +43,7 @@ LRESULT CCompleteDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lP
 
 	//종료 타이머
 	m_Timer.SetTimerOwner(this); 
-	if(!m_Timer.SetInterval(8000)) 
+	if(!m_Timer.SetInterval(3000)) 
 	{ 
 		return TRUE; 
 	} 

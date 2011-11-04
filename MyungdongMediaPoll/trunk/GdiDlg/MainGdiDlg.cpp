@@ -117,7 +117,7 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 
 		pWMP->put_URL(file.AllocSysString());
 		pWMP->get_settings(&pSetting);
-		pSetting->put_volume(70);
+		pSetting->put_volume(80);
 	}
 	//
 
