@@ -46,7 +46,7 @@ BOOL CSuperStaticAnimation::SubclassWindow(HWND hWnd)
 //|초기화 함수
 //|
 //---------------------------------------------------------------
-void CSuperStaticAnimation::initSuperStatic(UINT ImageId, BOOL bOwnerDraw)
+void CSuperStaticAnimation::initSuperStatic(UINT ImageId, UINT imgcount,  BOOL bOwnerDraw)
 {
 	fontinfo.lfHeight   = 12;
 	fontinfo.lfWeight   = 0;
@@ -66,7 +66,7 @@ void CSuperStaticAnimation::initSuperStatic(UINT ImageId, BOOL bOwnerDraw)
 	CGdiPlusBitmapResource pBitmap;
 	pBitmap.Load(ImageId,"PNG");
 	CBitmap bit = pBitmap.GetWinBitmap();
-	if(DivideHbitmap(HBITMAP(bit)))
+	if(DivideHbitmap(HBITMAP(bit), imgcount))
 	{
 		SIZE bmSize;
 		staticimage[0].GetSize(bmSize);
@@ -127,7 +127,7 @@ void CSuperStaticAnimation::initSuperStatic(UINT ImageId, LPCWSTR type, BOOL bOw
 //|초기화 함수
 //|
 //---------------------------------------------------------------
-void CSuperStaticAnimation::initSuperStatic(CBitmapHandle bit, BOOL bOwnerDraw)
+void CSuperStaticAnimation::initSuperStatic(CBitmapHandle bit, UINT imgcount,  BOOL bOwnerDraw)
 {
 	fontinfo.lfHeight   = 12;
 	fontinfo.lfWeight   = 0;
@@ -148,7 +148,7 @@ void CSuperStaticAnimation::initSuperStatic(CBitmapHandle bit, BOOL bOwnerDraw)
 	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("굴림체"));
 	fontcolor=0;
 
-	if(DivideHbitmap(bit))
+	if(DivideHbitmap(bit, imgcount))
 	{
 		SIZE bmSize;
 		staticimage[0].GetSize(bmSize);
@@ -171,7 +171,7 @@ void CSuperStaticAnimation::initSuperStatic(CBitmapHandle bit, BOOL bOwnerDraw)
 //|초기화 함수
 //|
 //---------------------------------------------------------------
-void CSuperStaticAnimation::initRgnSuperStatic(UINT ImageId, UINT MaskId, BOOL bOwnerDraw)
+void CSuperStaticAnimation::initRgnSuperStatic(UINT ImageId, UINT MaskId, UINT imgcount,  BOOL bOwnerDraw)
 {
 	fontinfo.lfHeight   = 12;
 	fontinfo.lfWeight   = 0;
@@ -194,7 +194,7 @@ void CSuperStaticAnimation::initRgnSuperStatic(UINT ImageId, UINT MaskId, BOOL b
 	CGdiPlusBitmapResource pBitmap;
 	pBitmap.Load(ImageId,"PNG");
 	CBitmap bit = pBitmap.GetWinBitmap();
-	if(bit && RgnDivideHbitmap(HBITMAP(bit)))
+	if(bit && RgnDivideHbitmap(HBITMAP(bit), imgcount))
 	{
 		SIZE bmSize;
 		staticimage[0].GetSize(bmSize);
@@ -212,35 +212,6 @@ void CSuperStaticAnimation::initRgnSuperStatic(UINT ImageId, UINT MaskId, BOOL b
 }
 //--------------------------------------------------------------
 //|
-//|이미지 추가 함수
-//|
-//---------------------------------------------------------------
-void CSuperStaticAnimation::AddImagedata(CBitmapHandle bit)
-{
-	if(DivideHbitmap(bit))
-	{
-	}
-	//CBitmapHandle h32BitBmp = (HBITMAP)CopyImage((HANDLE)bit, IMAGE_BITMAP, 0,0, LR_COPYRETURNORG);
-	//staticimage.push_back(h32BitBmp);
-}
-//--------------------------------------------------------------
-//|
-//|이미지 추가 함수
-//|
-//---------------------------------------------------------------
-void CSuperStaticAnimation::AddImagedata(UINT ImageId)
-{
-	CGdiPlusBitmapResource pBitmap;
-	pBitmap.Load(ImageId,"PNG");
-	CBitmap bit = pBitmap.GetWinBitmap();
-	if(DivideHbitmap(HBITMAP(bit)))
-	{
-	}
-	//CBitmapHandle h32BitBmp = (HBITMAP)CopyImage((HANDLE)bit, IMAGE_BITMAP, 0,0, LR_COPYRETURNORG);
-	//staticimage.push_back(h32BitBmp);
-}
-//--------------------------------------------------------------
-//|
 //|
 //|
 //---------------------------------------------------------------
@@ -251,35 +222,20 @@ BOOL CSuperStaticAnimation::SetAnimation()
 	if(mgnum<0)
 	{
 		mgnum=staticimage.size()-1;
-	}else if(mgnum==0)
+	}else
 	{
-		b=TRUE;
+		for (int stopani = 0; stopani <(int) staticimage.size(); stopani+=STATICANIMATION_MAXNUM)
+		{
+			if(mgnum==stopani)
+			{
+				b=TRUE; break;
+			}
+		}
 	}
 	InvalidateRect(NULL);
 	//InvalidateRect를 강제로 바로 실행 하기 위해존제..
 	UpdateWindow();
 	return b;
-}
-//--------------------------------------------------------------
-//|
-//|rgn + 이미지 추가 함수
-//|
-//---------------------------------------------------------------
-void CSuperStaticAnimation::AddImagedataRgn(UINT ImageId, UINT MaskId)
-{
-	//Rgn
-	CRgnHandle hRgn;
-	_GARgn::ImageLoadRgn(_Module.GetResourceInstance(),MaskId ,"PNG",hRgn);
-	SetWindowRgn(hRgn, true);
-
-	CGdiPlusBitmapResource pBitmap;
-	pBitmap.Load(ImageId,"PNG");
-	CBitmap bit = pBitmap.GetWinBitmap();
-	if(RgnDivideHbitmap(HBITMAP(bit)))
-	{
-	}
-	//CBitmapHandle h32BitBmp = (HBITMAP)CopyImage((HANDLE)bit, IMAGE_BITMAP, 0,0, LR_COPYRETURNORG);
-	//staticimage.push_back(h32BitBmp);
 }
 //--------------------------------------------------------------
 //|
@@ -505,15 +461,16 @@ void CSuperStaticAnimation::StaticClear()
 //|
 //|
 //---------------------------------------------------------------
-BOOL CSuperStaticAnimation::DivideHbitmap(CBitmapHandle hbit)
+BOOL CSuperStaticAnimation::DivideHbitmap(CBitmapHandle hbit, UINT imgcount)
 {
 	SIZE bmSize;
 	if(hbit.GetSize(bmSize))
 	{
-		//width=bmSize.cx/STATICANIMATION_MAXNUM;
+		int IMGCount = STATICANIMATION_MAXNUM*imgcount;
+		//width=bmSize.cx/IMGCount;
 		//Height=bmSize.cy;
 		width=bmSize.cx;
-		Height=bmSize.cy/STATICANIMATION_MAXNUM;
+		Height=bmSize.cy/IMGCount;
 		BITMAPINFOHEADER Header32Bit;
 		::memset(&Header32Bit, 0, sizeof(Header32Bit));
 		Header32Bit.biSize   = sizeof(BITMAPINFOHEADER);
@@ -527,7 +484,7 @@ BOOL CSuperStaticAnimation::DivideHbitmap(CBitmapHandle hbit)
 		HDC hMemDC = ::CreateCompatibleDC(hdc);
 		HDC hBmpDC = ::CreateCompatibleDC(hMemDC);
 		CBitmapHandle hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hbit);
-		for(int divide = 0; divide<STATICANIMATION_MAXNUM; divide++)
+		for(int divide = 0; divide<IMGCount; divide++)
 		{
 			void *pBmpBits = NULL;
 			CBitmapHandle h32BitBmp;
@@ -562,15 +519,16 @@ BOOL CSuperStaticAnimation::DivideHbitmap(CBitmapHandle hbit)
 //|
 //|
 //---------------------------------------------------------------
-BOOL CSuperStaticAnimation::RgnDivideHbitmap(CBitmapHandle hbit)
+BOOL CSuperStaticAnimation::RgnDivideHbitmap(CBitmapHandle hbit, UINT imgcount)
 {
 	SIZE bmSize;
 	if(hbit.GetSize(bmSize))
 	{
-		//width=bmSize.cx/STATICANIMATION_MAXNUM;
+		int IMGCount = STATICANIMATION_MAXNUM*imgcount;
+		//width=bmSize.cx/IMGCount;
 		//Height=bmSize.cy;
 		width=bmSize.cx;
-		Height=bmSize.cy/STATICANIMATION_MAXNUM;
+		Height=bmSize.cy/IMGCount;
 		BITMAPINFOHEADER Header32Bit;
 		::memset(&Header32Bit, 0, sizeof(Header32Bit));
 		Header32Bit.biSize   = sizeof(BITMAPINFOHEADER);
@@ -588,7 +546,7 @@ BOOL CSuperStaticAnimation::RgnDivideHbitmap(CBitmapHandle hbit)
 		HRGN hRgn = CreateRectRgn(0, 0, 0, 0);
 		GetWindowRgn(hRgn);
 
-		for(int divide = 0; divide<STATICANIMATION_MAXNUM; divide++)
+		for(int divide = 0; divide<IMGCount; divide++)
 		{
 			void *pBmpBits = NULL;
 			CBitmapHandle h32BitBmp;

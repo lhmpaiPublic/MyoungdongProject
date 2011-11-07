@@ -42,13 +42,13 @@ public:
 	virtual BOOL PreTranslateMessage(MSG* pMsg);
 	LRESULT OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 	//버튼 초기화 함수
-	void initSuperStatic(UINT ImageId, BOOL bOwnerDraw=TRUE);
+	void initSuperStatic(UINT ImageId, UINT imgcount, BOOL bOwnerDraw=TRUE);
 #ifdef WINCE
-	void initSuperStatic(UINT ImageId, LPCWSTR type, BOOL bOwnerDraw=TRUE);
+	void initSuperStatic(UINT ImageId, LPCWSTR type, UINT imgcount, BOOL bOwnerDraw=TRUE);
 #endif //WINCE
-	void initSuperStatic(CBitmapHandle bit, BOOL bOwnerDraw=TRUE);
+	void initSuperStatic(CBitmapHandle bit, UINT imgcount, BOOL bOwnerDraw=TRUE);
 	//Rgn  초기화 함수
-	void initRgnSuperStatic(UINT ImageId, UINT MaskId, BOOL bOwnerDraw=TRUE);
+	void initRgnSuperStatic(UINT ImageId, UINT MaskId, UINT imgcount, BOOL bOwnerDraw=TRUE);
 	//Owner Draw 호출 함수
 	void DrawItem(LPDRAWITEMSTRUCT lpdis);
 	//버튼 그리기;
@@ -66,15 +66,9 @@ public:
 	//이미지 삭제
 	void StaticClear();
 	//
-	BOOL DivideHbitmap(CBitmapHandle hbit);
+	BOOL DivideHbitmap(CBitmapHandle hbit, UINT imgcount);
 	//Rgn 
-	BOOL RgnDivideHbitmap(CBitmapHandle hbit);
-	//이미지 추가 함수
-	void AddImagedata(CBitmapHandle bit);
-	//
-	void AddImagedata(UINT ImageId);
-	//Rgn 이미지 추가
-	void AddImagedataRgn(UINT ImageId, UINT MaskId);
+	BOOL RgnDivideHbitmap(CBitmapHandle hbit, UINT imgcount);
 	//
 	BOOL SetAnimation();
 #ifdef WINCE

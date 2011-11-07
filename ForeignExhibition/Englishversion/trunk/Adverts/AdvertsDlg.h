@@ -32,10 +32,7 @@ public:
 
 	//모드 변경 버튼
 	CSuperStaticAnimation advertsimg1;
-	CSuperStaticAnimation advertsimg2;
 
-	//
-	vector<CSuperStaticAnimation*> move1;
 	int moveindex;
 	//======================================================//
 	//			

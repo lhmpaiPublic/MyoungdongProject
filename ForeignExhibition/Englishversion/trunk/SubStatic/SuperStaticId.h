@@ -6,7 +6,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 //
-#define STATICANIMATION_MAXNUM	20
+#define STATICANIMATION_MAXNUM	10
 //======================================================//
 //			Static ID ¸ñ·Ï
 //======================================================//

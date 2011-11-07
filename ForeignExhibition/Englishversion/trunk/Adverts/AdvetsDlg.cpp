@@ -38,13 +38,7 @@ LRESULT CAdvertsDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPa
 	int imgY = bitmap1.bmHeight;
 
 	advertsimg1.Create(m_hWnd, CRect(0, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
-	advertsimg1.initSuperStatic(HBITMAP(bit1));
-
-	advertsimg2.Create(m_hWnd, CRect(0, imgY, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
-	advertsimg2.initSuperStatic(IDB_ADVERTS02);
-
-	move1.push_back(&advertsimg1);
-	move1.push_back(&advertsimg2);
+	advertsimg1.initSuperStatic(HBITMAP(bit1), 2);
 
 	CRect parentRect;
 	::GetWindowRect(hWnd, &parentRect);
@@ -66,7 +60,6 @@ LRESULT CAdvertsDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 
 	bDestoryFlag=TRUE;
 	advertsimg1.DestroyWindow();
-	advertsimg2.DestroyWindow();
 	return 0;
 }
 LRESULT CAdvertsDlg::OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
@@ -108,27 +101,6 @@ void CAdvertsDlg::ImageAnimation()
 			aniTime=0;
 		}
 
-// 		static int  xMove = 0;
-// 		static int  yMove = 0;
-// 		yMove+=27;
-// 		BOOL anistop=0;
-// 		HDWP hdwp = BeginDeferWindowPos(2);
-// 		for(int i = 0; i < 2; i++)
-// 		{
-// 			anistop =  (anistop+move1[(i+moveindex)%2]->MoveYAnimation(hdwp, yMove))&0x01;
-// 		}
-// 		EndDeferWindowPos(hdwp);
-// 		if(anistop)
-// 		{
-// 			yMove=0; aniTime=0;
-// 			HDWP hdwp1 = BeginDeferWindowPos(2);
-// 			for(int i = 0; i < 2; i++)
-// 			{
-// 				move1[(i+moveindex)%2]->SetChangeYPos(hdwp1);
-// 			}
-// 			EndDeferWindowPos(hdwp1);
-// 			++moveindex%=2;
-// 		}
 	}
 }
 
