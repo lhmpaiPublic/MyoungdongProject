@@ -250,10 +250,6 @@
 				>
 			</File>
 			<File
-				RelativePath=".\res\gif1.bin"
-				>
-			</File>
-			<File
 				RelativePath=".\res\cursor\hand.cur"
 				>
 			</File>
@@ -270,18 +266,6 @@
 				>
 				<File
 					RelativePath=".\res\Couponbtn\1.png"
-					>
-				</File>
-				<File
-					RelativePath=".\res\Couponbtn\10.png"
-					>
-				</File>
-				<File
-					RelativePath=".\res\Couponbtn\11.png"
-					>
-				</File>
-				<File
-					RelativePath=".\res\Couponbtn\12.png"
 					>
 				</File>
 				<File
@@ -310,10 +294,6 @@
 				</File>
 				<File
 					RelativePath=".\res\Couponbtn\8.png"
-					>
-				</File>
-				<File
-					RelativePath=".\res\Couponbtn\9.png"
 					>
 				</File>
 				<File
@@ -357,50 +337,6 @@
 					>
 				</File>
 				<File
-					RelativePath=".\res\CouponGif\02.gif"
-					>
-				</File>
-				<File
-					RelativePath=".\res\CouponGif\03.gif"
-					>
-				</File>
-				<File
-					RelativePath=".\res\CouponGif\04.gif"
-					>
-				</File>
-				<File
-					RelativePath=".\res\CouponGif\05.gif"
-					>
-				</File>
-				<File
-					RelativePath=".\res\CouponGif\06.gif"
-					>
-				</File>
-				<File
-					RelativePath=".\res\CouponGif\07.gif"
-					>
-				</File>
-				<File
-					RelativePath=".\res\CouponGif\08.gif"
-					>
-				</File>
-				<File
-					RelativePath=".\res\CouponGif\09.gif"
-					>
-				</File>
-				<File
-					RelativePath=".\res\CouponGif\10.gif"
-					>
-				</File>
-				<File
-					RelativePath=".\res\CouponGif\11.gif"
-					>
-				</File>
-				<File
-					RelativePath=".\res\CouponGif\12.gif"
-					>
-				</File>
-				<File
 					RelativePath=".\res\CouponGif\hearts.gif"
 					>
 				</File>
@@ -418,14 +354,6 @@
 				>
 				<File
 					RelativePath=".\res\ContentsGif\101.gif"
-					>
-				</File>
-				<File
-					RelativePath=".\res\ContentsGif\102.gif"
-					>
-				</File>
-				<File
-					RelativePath=".\res\ContentsGif\103.gif"
 					>
 				</File>
 			</Filter>
@@ -546,6 +474,50 @@
 				>
 				<File
 					RelativePath=".\res\Mainback\1.png"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Contentsbig"
+				>
+				<File
+					RelativePath=".\res\Contentsbig\01.png"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Couponbig"
+				>
+				<File
+					RelativePath=".\res\Couponbig\01.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Couponbig\02.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Couponbig\03.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Couponbig\04.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Couponbig\05.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Couponbig\06.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Couponbig\07.png"
+					>
+				</File>
+				<File
+					RelativePath=".\res\Couponbig\08.png"
 					>
 				</File>
 			</Filter>
@@ -1218,42 +1190,6 @@
 				</File>
 			</Filter>
 		</Filter>
-		<File
-			RelativePath=".\res\Contentsbig\01.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\Couponbig\01.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\Couponbig\02.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\Couponbig\03.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\Couponbig\04.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\Couponbig\05.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\Couponbig\06.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\Couponbig\07.png"
-			>
-		</File>
-		<File
-			RelativePath=".\res\Couponbig\08.png"
-			>
-		</File>
 	</Files>
 	<Globals>
 	</Globals>

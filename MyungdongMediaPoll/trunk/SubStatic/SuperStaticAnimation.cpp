@@ -241,6 +241,27 @@ void CSuperStaticAnimation::AddImagedata(UINT ImageId)
 }
 //--------------------------------------------------------------
 //|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CSuperStaticAnimation::SetAnimation()
+{
+	BOOL b=FALSE;
+	--mgnum;
+	if(mgnum<0)
+	{
+		mgnum=staticimage.size()-1;
+	}else if(mgnum==0)
+	{
+		b=TRUE;
+	}
+	InvalidateRect(NULL);
+	//InvalidateRect를 강제로 바로 실행 하기 위해존제..
+	UpdateWindow();
+	return b;
+}
+//--------------------------------------------------------------
+//|
 //|rgn + 이미지 추가 함수
 //|
 //---------------------------------------------------------------
@@ -489,13 +510,15 @@ BOOL CSuperStaticAnimation::DivideHbitmap(CBitmapHandle hbit)
 	SIZE bmSize;
 	if(hbit.GetSize(bmSize))
 	{
-		width=bmSize.cx/BUT_MAXNUM;
-		Height=bmSize.cy;
+		//width=bmSize.cx/STATICANIMATION_MAXNUM;
+		//Height=bmSize.cy;
+		width=bmSize.cx;
+		Height=bmSize.cy/STATICANIMATION_MAXNUM;
 		BITMAPINFOHEADER Header32Bit;
 		::memset(&Header32Bit, 0, sizeof(Header32Bit));
 		Header32Bit.biSize   = sizeof(BITMAPINFOHEADER);
-		Header32Bit.biWidth   = width;
-		Header32Bit.biHeight  = Height;
+		Header32Bit.biWidth   = bmSize.cx;
+		Header32Bit.biHeight  = bmSize.cy;
 		Header32Bit.biPlanes  = 1;
 		Header32Bit.biBitCount  = 32;
 		Header32Bit.biCompression = BI_RGB;
@@ -504,7 +527,7 @@ BOOL CSuperStaticAnimation::DivideHbitmap(CBitmapHandle hbit)
 		HDC hMemDC = ::CreateCompatibleDC(hdc);
 		HDC hBmpDC = ::CreateCompatibleDC(hMemDC);
 		CBitmapHandle hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hbit);
-		for(int divide = 0; divide<BUT_MAXNUM; divide++)
+		for(int divide = 0; divide<STATICANIMATION_MAXNUM; divide++)
 		{
 			void *pBmpBits = NULL;
 			CBitmapHandle h32BitBmp;
@@ -515,8 +538,13 @@ BOOL CSuperStaticAnimation::DivideHbitmap(CBitmapHandle hbit)
 				if(bmpInfo32.bmWidthBytes % 4 > 0)
 					bmpInfo32.bmWidthBytes += (4 - (bmpInfo32.bmWidthBytes % 4));
 				CBitmapHandle hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
+				//
+				//::StretchBlt(hMemDC, 0, 0, width*divide, Height,hBmpDC, bmpInfo32.bmWidth - (width*divide), 0, width*divide,Height, SRCCOPY);
+				//::StretchBlt(hMemDC, width* divide, 0, bmpInfo32.bmWidth - (width*divide), Height,hBmpDC, 0, 0, bmpInfo32.bmWidth - (width*divide),Height, SRCCOPY);		
+				//
+				::StretchBlt(hMemDC, 0, 0, width, Height*divide,hBmpDC, 0, bmpInfo32.bmHeight - (Height*divide), width, Height*divide, SRCCOPY);
+				::StretchBlt(hMemDC, 0, Height* divide, width, bmpInfo32.bmHeight - (Height*divide),hBmpDC, 0, 0, width,bmpInfo32.bmHeight - (Height*divide), SRCCOPY);	
 
-				::StretchBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight,hBmpDC, width*divide, 0, width,Height, SRCCOPY);
 				::SelectObject(hMemDC, hOldBmp);
 				staticimage.push_back(h32BitBmp);
 			}
@@ -539,13 +567,15 @@ BOOL CSuperStaticAnimation::RgnDivideHbitmap(CBitmapHandle hbit)
 	SIZE bmSize;
 	if(hbit.GetSize(bmSize))
 	{
-		width=bmSize.cx/BUT_MAXNUM;
-		Height=bmSize.cy;
+		//width=bmSize.cx/STATICANIMATION_MAXNUM;
+		//Height=bmSize.cy;
+		width=bmSize.cx;
+		Height=bmSize.cy/STATICANIMATION_MAXNUM;
 		BITMAPINFOHEADER Header32Bit;
 		::memset(&Header32Bit, 0, sizeof(Header32Bit));
 		Header32Bit.biSize   = sizeof(BITMAPINFOHEADER);
-		Header32Bit.biWidth   = width;
-		Header32Bit.biHeight  = Height;
+		Header32Bit.biWidth   = bmSize.cx;
+		Header32Bit.biHeight  = bmSize.cy;
 		Header32Bit.biPlanes  = 1;
 		Header32Bit.biBitCount  = 32;
 		Header32Bit.biCompression = BI_RGB;
@@ -558,7 +588,7 @@ BOOL CSuperStaticAnimation::RgnDivideHbitmap(CBitmapHandle hbit)
 		HRGN hRgn = CreateRectRgn(0, 0, 0, 0);
 		GetWindowRgn(hRgn);
 
-		for(int divide = 0; divide<BUT_MAXNUM; divide++)
+		for(int divide = 0; divide<STATICANIMATION_MAXNUM; divide++)
 		{
 			void *pBmpBits = NULL;
 			CBitmapHandle h32BitBmp;
@@ -572,7 +602,12 @@ BOOL CSuperStaticAnimation::RgnDivideHbitmap(CBitmapHandle hbit)
 
 				//최종 버튼 이미지 만들기
 				::SelectClipRgn(hMemDC, hRgn);
-				::StretchBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight,hBmpDC, width*divide, 0, width,Height, SRCCOPY);
+				//
+				//::StretchBlt(hMemDC, 0, 0, width*divide, Height,hBmpDC, bmpInfo32.bmWidth - (width*divide), 0, width*divide,Height, SRCCOPY);
+				//::StretchBlt(hMemDC, width* divide, 0, bmpInfo32.bmWidth - (width*divide), Height,hBmpDC, 0, 0, bmpInfo32.bmWidth - (width*divide),Height, SRCCOPY);		
+				//
+				::StretchBlt(hMemDC, 0, 0, width, Height*divide,hBmpDC, 0, bmpInfo32.bmHeight - (Height*divide), width, Height*divide, SRCCOPY);
+				::StretchBlt(hMemDC, 0, Height* divide, width, bmpInfo32.bmHeight - (Height*divide),hBmpDC, 0, 0, width,bmpInfo32.bmHeight - (Height*divide), SRCCOPY);					
 				::SelectClipRgn(hMemDC, NULL);
 				DeleteObject(hRgn);
 				::SelectObject(hMemDC, hOldBmp);

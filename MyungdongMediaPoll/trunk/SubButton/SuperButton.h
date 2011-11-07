@@ -8,7 +8,6 @@
 //버튼 이미지 개수
 
 
-#define BUT_MAXNUM	3
 class CSuperButton : public CWindowImpl<CSuperButton, CButton>, public COwnerDraw<CSuperButton>,public CMessageFilter
 {
 	LONG xpos;

@@ -75,6 +75,8 @@ public:
 	void AddImagedata(UINT ImageId);
 	//Rgn 이미지 추가
 	void AddImagedataRgn(UINT ImageId, UINT MaskId);
+	//
+	BOOL SetAnimation();
 #ifdef WINCE
 	BOOL MakeResource(HMODULE hMod, UINT resId, LPCWSTR type);
 #endif //WINCE

@@ -99,29 +99,36 @@ void CAdvertsDlg::OnMouseMove(UINT nFlags, CPoint point)
 //---------------------------------------------------------------
 void CAdvertsDlg::ImageAnimation()
 {
-	if(++aniTime>30)
+	if(++aniTime>10)
 	{
-		static int  xMove = 0;
-		static int  yMove = 0;
-		yMove+=27;
 		BOOL anistop=0;
-		HDWP hdwp = BeginDeferWindowPos(2);
-		for(int i = 0; i < 2; i++)
-		{
-			anistop =  (anistop+move1[(i+moveindex)%2]->MoveYAnimation(hdwp, yMove))&0x01;
-		}
-		EndDeferWindowPos(hdwp);
+		anistop = advertsimg1.SetAnimation();
 		if(anistop)
 		{
-			yMove=0; aniTime=0;
-			HDWP hdwp1 = BeginDeferWindowPos(2);
-			for(int i = 0; i < 2; i++)
-			{
-				move1[(i+moveindex)%2]->SetChangeYPos(hdwp1);
-			}
-			EndDeferWindowPos(hdwp1);
-			++moveindex%=2;
+			aniTime=0;
 		}
+
+// 		static int  xMove = 0;
+// 		static int  yMove = 0;
+// 		yMove+=27;
+// 		BOOL anistop=0;
+// 		HDWP hdwp = BeginDeferWindowPos(2);
+// 		for(int i = 0; i < 2; i++)
+// 		{
+// 			anistop =  (anistop+move1[(i+moveindex)%2]->MoveYAnimation(hdwp, yMove))&0x01;
+// 		}
+// 		EndDeferWindowPos(hdwp);
+// 		if(anistop)
+// 		{
+// 			yMove=0; aniTime=0;
+// 			HDWP hdwp1 = BeginDeferWindowPos(2);
+// 			for(int i = 0; i < 2; i++)
+// 			{
+// 				move1[(i+moveindex)%2]->SetChangeYPos(hdwp1);
+// 			}
+// 			EndDeferWindowPos(hdwp1);
+// 			++moveindex%=2;
+// 		}
 	}
 }
 

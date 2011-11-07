@@ -31,11 +31,11 @@ public:
 	END_MSG_MAP()
 
 	//모드 변경 버튼
-	CSuperStatic advertsimg1;
-	CSuperStatic advertsimg2;
+	CSuperStaticAnimation advertsimg1;
+	CSuperStaticAnimation advertsimg2;
 
 	//
-	vector<CSuperStatic*> move1;
+	vector<CSuperStaticAnimation*> move1;
 	int moveindex;
 	//======================================================//
 	//			
