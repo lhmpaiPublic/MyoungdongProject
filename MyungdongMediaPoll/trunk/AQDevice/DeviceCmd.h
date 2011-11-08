@@ -85,15 +85,15 @@ class CDeviceCmd
 			Iso15693=0x20
 		};
 		//NFC Mode 타입
-		enum EventType{
-			NfcEventComposite = 0x00,
-			NfcEventReaderType = 0x01,
-			NfcEventP2pType = 0x02,
-			NfcEventCardType = 0x03,
-			NfcEventNone = 0xFF
+		enum PollingEventMode{
+			PollingEventType_Composite = 0x00,
+			PollingEventType_Reader = 0x01,
+			PollingEventType_P2p = 0x02,
+			PollingEventType_Card = 0x03,
+			PollingEventType_None = 0xFF
 		};
 		//PollingStartMode 상태 플래그
-		EventType PollingMode;
+		PollingEventMode PollingMode;
 		//NFC 상태 플래그
 		enum MyCmdCall{
 			NdefDataChange = 0x01,

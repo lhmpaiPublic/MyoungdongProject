@@ -55,9 +55,10 @@ public:
 
 	//폴링 스타트 Data
 	//Tyep Value
-	static const byte CAQCmdFormat::PollingEventType_Reader;
-	static const byte CAQCmdFormat::PollingEventType_P2p;
-	static const byte CAQCmdFormat::PollingEventType_Card;
+	static const byte PollingEventType_Composite;
+	static const byte PollingEventType_Reader;
+	static const byte PollingEventType_P2p;
+	static const byte PollingEventType_Card;
 	//Reader Mode Setting
 	static const byte Reader_None;
 	static const byte Reader_TypeA;

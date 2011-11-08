@@ -19,7 +19,7 @@ bCardFieldOn(FALSE),
 bNFCOpen(FALSE),
 bISO7816Open(FALSE),
 FieldOnTime(0),
-PollingMode(NfcEventNone),
+PollingMode(PollingEventType_None),
 bP2PDeActiveTime(FALSE),
 P2PDeActiveTime(0)
 {
@@ -111,7 +111,7 @@ void CDeviceCmd::SetFirstNFCCardModeSetting(int num)
 	{
 		if(PollingSettingStart(CAQCmdFormat::Reader_None, CAQCmdFormat::P2P_None,	CAQCmdFormat::Card_Hostcard))
 		{
-			PollingMode=NfcEventCardType;
+			PollingMode=PollingEventType_Card;
 			//debug->Write(_T("Card Mode Start Ok"));
 		}
 		else
@@ -138,7 +138,7 @@ void CDeviceCmd::SetFirstNFCReaderModeSetting(int num)
 	NFCCommandSettingNum = NFCCommandNum;
 	if(PollingSettingStart(CAQCmdFormat::Reader_TypeA, CAQCmdFormat::P2P_None,	CAQCmdFormat::Card_None))
 	{
-		PollingMode=NfcEventReaderType;
+		PollingMode=PollingEventType_Reader;
 		//debug->Write(_T("Reader Mode Start Ok"));
 	}
 	else
@@ -161,7 +161,7 @@ void CDeviceCmd::SetFirstNFCP2PModeSetting(int num)
 	NFCCommandSettingNum = NFCCommandNum;
 	if(PollingSettingStart(CAQCmdFormat::Reader_None, CAQCmdFormat::P2P_106Kactive,	CAQCmdFormat::Card_None))
 	{
-		PollingMode=NfcEventP2pType;
+		PollingMode=PollingEventType_P2p;
 		byte sendbuffer[MAX_COMMANDDATA];
 		int intlen = commanddata.GetNdefData(NFCCommandNum, &sendbuffer[0], MAX_COMMANDDATA);
 		if(NPPClient(sendbuffer, intlen))
@@ -240,7 +240,7 @@ BOOL CDeviceCmd::ModeReset_init()
 		{
 			switch(PollingMode)
 			{
-			case NfcEventCardType:
+			case PollingEventType_Card:
 				{
 					debug->Write(_T("Card Mode Reset NDEFWrite"));
 					byte sendbuffer[MAX_COMMANDDATA];
@@ -250,11 +250,11 @@ BOOL CDeviceCmd::ModeReset_init()
 						PollingReStart();
 					}
 				}break;
-			case NfcEventReaderType:
+			case PollingEventType_Reader:
 				{
 					PollingReStart();
 				}break;
-			case NfcEventP2pType:
+			case PollingEventType_P2p:
 				{
 					byte sendbuffer[MAX_COMMANDDATA];
 					int intlen = commanddata.GetNdefData(NFCCommandNum, &sendbuffer[0], MAX_COMMANDDATA);
@@ -1162,7 +1162,7 @@ BOOL CDeviceCmd::NfcLoop()
 {
 	switch(PollingMode)
 	{
-	case NfcEventCardType:
+	case PollingEventType_Card:
 		{
 			if(bCardFieldOn==FALSE && NFCCommandSettingNum != NFCCommandNum)
 			{
@@ -1179,14 +1179,14 @@ BOOL CDeviceCmd::NfcLoop()
 				}
 			}
 		}break;
-	case NfcEventReaderType:
+	case PollingEventType_Reader:
 		{
 			if(NFCCommandSettingNum != NFCCommandNum)
 			{
 				NFCCommandSettingNum = NFCCommandNum;
 			}
 		}break;
-	case NfcEventP2pType:
+	case PollingEventType_P2p:
 		{
 			if(bP2PDeActiveTime == FALSE && NFCCommandSettingNum != NFCCommandNum)
 			{
@@ -1373,15 +1373,15 @@ BOOL CDeviceCmd::NfcEventCall(WPARAM wParam)
 		{
 			switch(RespData[0])
 			{
-			case NfcEventReaderType:
+			case PollingEventType_Reader:
 				{
 					ReaderEventMessage(RespData+1, Resplen-1);
 				}break;
-			case NfcEventP2pType:
+			case PollingEventType_P2p:
 				{
 					P2pEventMessage(RespData+1, Resplen-1);
 				}break;
-			case NfcEventCardType:
+			case PollingEventType_Card:
 				{
 					CardEventMessage(RespData+1, Resplen-1);
 				}break;
