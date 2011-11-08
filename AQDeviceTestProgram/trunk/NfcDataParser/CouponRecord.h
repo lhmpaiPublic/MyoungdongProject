@@ -12,19 +12,13 @@ public:
 	//¼Ò¸êÀÚ
 	~CouponRecord();
 
-	//Header D2
+	//Header 92
 	static const byte NfcCoupon_Header;
 	//Type Length
 	static const byte NfcCoupon_TypeLength;
-	//Payload Length
-	static const byte NfcCoupon_PayloadLength;
 	//Payload Type aqcoupon
-	static const byte NfcCoupon_PayloadType[13];
-	//Apud header
-	static const byte NfcCoupon_Apdu[4];
+	static const byte NfcCoupon_PayloadType[21];
 	//
-	static byte* makePayloadData(CString key, byte* NfcParserData, int& NfcParserDatalen);
-	//
-	static byte* makeApduData(CString key, byte* ApduData, int& ApudDatalen);
+	static byte* makePayloadData(CString payloaddata, byte* NfcParserData, int& NfcParserDatalen);
 };
 #endif //__COUPONRECORD_74F736E25AB94b5dA789E4730F58F2A1_H__

@@ -32,8 +32,6 @@ const byte AdvertRecord::NfcAdvert_TypeLength=0x10;
 //Payload Type text/aq-ActiveAD
 const byte AdvertRecord::NfcAdvert_PayloadType[16]=
 {0x74, 0x65, 0x78, 0x74, 0x2F, 0x61, 0x71, 0x2D, 0x41, 0x63, 0x74, 0x69, 0x76, 0x65, 0x41, 0x44};
-//Apud header
-const byte AdvertRecord::NfcAdvert_Apdu[4]={0x00, 0xDC, 0x04, 0x00};
 
 //--------------------------------------------------------------
 //|
@@ -55,26 +53,6 @@ byte* AdvertRecord::makePayloadData(CString adorg, CString link, CString deliver
 	memcpy(&NfcParserData[NfcParserDatalen], payload, payloadlen);
 	NfcParserDatalen += payloadlen;
 	return NfcParserData;
-}
-//--------------------------------------------------------------
-//|
-//| APDU
-//|
-//---------------------------------------------------------------
-byte* AdvertRecord::makeApduData(CString adorg, CString link, CString delivery, byte* ApduData, int& ApudDatalen)
-{
-	byte payload[ADVERTMAXLEN_MAKEPAYLOAD];
-	int payloadlen=ADVERTMAXLEN_MAKEPAYLOAD;
-	makePayloadData(adorg, link, delivery, &payload[0], payloadlen);
-	//배열 초기화
-	memset(ApduData, NULL, ApudDatalen);
-	ApudDatalen=0;
-	memcpy(&ApduData[ApudDatalen], &NfcAdvert_Apdu[0], 4);
-	ApudDatalen+=4;
-	ApduData[ApudDatalen++]=payloadlen&0xFF;
-	memcpy(&ApduData[ApudDatalen], &payload[0], payloadlen);
-	ApudDatalen+=payloadlen;
-	return ApduData;
 }
 //--------------------------------------------------------------
 //|
