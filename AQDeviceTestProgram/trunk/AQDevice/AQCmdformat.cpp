@@ -116,6 +116,8 @@ const byte CAQCmdFormat::P2PEvent_NfcActivated_ActiveMode=0x01;
 const byte CAQCmdFormat::P2PEvent_NfcDeactivated=0x11;
 const byte CAQCmdFormat::P2PEvent_NfcReciveData=0x12;
 const byte CAQCmdFormat::P2PEvent_NfcNppData=0x13;
+const byte CAQCmdFormat::P2PEvent_Llcp_Activated=0x14;
+const byte CAQCmdFormat::P2PEvent_Llcp_DeActivated=0x15;
 //Card Mode
 const byte CAQCmdFormat::CardEvent_base = 0x03;
 const byte CAQCmdFormat::CardEvent_FieldOn = 0x11;

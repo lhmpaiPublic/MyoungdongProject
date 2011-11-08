@@ -92,13 +92,43 @@ private:
 		P2P_212Kactive = 0x10,
 		P2P_424Kactive = 0x20
 	};
-
+	//NFC ReaderMode Event Discovered TargetType
+	enum ReaderModeDiscovered{
+		TypeA=0x01,
+		MifareTag=0x02,
+		TypeB=0x04,
+		Felica=0x08,
+		JewelTopaz=0x10,
+		Iso15693=0x20
+	};
 	//Card Emulation Mode Setting
 	enum CardEmulationType{
 		Card_None = 0x00,
 		Card_Hostcard = 0x01,
 		Card_Swpcard = 0x02,
 		Card_Wicard = 0x04
+	};
+	//NFC ReaderMode Event
+	enum ReaderModeEvent{
+		TargetDiscovered = 0x10,
+		TargetEventLost = 0x11
+	};
+	//NFC P2pMode Event
+	enum P2pModeEvent{
+		NfcActivated=0x10,
+		NfcDeactivated=0x11,
+		NfcReciveData=0x12,
+		NfcNppData=0x13,
+		Llcp_Activated=0x14,
+		Llcp_DeActivated=0x15
+	};
+	//NFC CardMode Event
+	enum CardModeEvent{
+		FieldOn = 0x11,
+		CardDeactivated = 0x12,
+		CardActivated = 0x13,
+		FieldOff = 0x14,
+		Transaction = 0x15
 	};
 	//NFC Open fd
 	byte nfcopenfd;

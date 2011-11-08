@@ -792,11 +792,19 @@
 					>
 				</File>
 				<File
+					RelativePath=".\NfcDataParser\ContentsMallRecord.h"
+					>
+				</File>
+				<File
 					RelativePath=".\NfcDataParser\CouponRecord.h"
 					>
 				</File>
 				<File
 					RelativePath=".\NfcDataParser\NfcDataParser.h"
+					>
+				</File>
+				<File
+					RelativePath=".\NfcDataParser\NfcUriRecord.h"
 					>
 				</File>
 			</Filter>
@@ -808,7 +816,15 @@
 					>
 				</File>
 				<File
+					RelativePath=".\NfcDataParser\ContentsMallRecord.cpp"
+					>
+				</File>
+				<File
 					RelativePath=".\NfcDataParser\CouponRecord.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\NfcDataParser\NfcUriRecord.cpp"
 					>
 				</File>
 			</Filter>
