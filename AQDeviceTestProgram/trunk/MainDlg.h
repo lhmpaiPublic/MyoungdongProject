@@ -19,12 +19,14 @@ public:
 	END_UPDATE_UI_MAP()
 
 	BEGIN_MSG_MAP(CMainDlg)
+		MSG_WM_COPYDATA(OnCopyData)
 		MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
 		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
 		MESSAGE_HANDLER(WM_MAINGDICALL, OnMainGdiCall)
 		MESSAGE_HANDLER(WM_COMMANDDEBUGSTRING, OnMainGdiCall)
 		MESSAGE_HANDLER(WM_NFCEVENTCALL, OnNfcEventCall)
 		COMMAND_HANDLER_EX(IDC_SUPERCOMBO_NFCPOLLINGMODE, CBN_SELCHANGE, OnControlNotifyMessage)
+		COMMAND_HANDLER_EX(IDC_SUPERCOMBO_NDEFDEFAULTDATA, CBN_SELCHANGE, OnControlNotifyMessage)
 		COMMAND_ID_HANDLER(IDOK, OnOK)
 		COMMAND_CODE_HANDLER_EX(BN_CLICKED, OnButtonClickedEvent)
 		MESSAGE_HANDLER(WM_PAINT, OnPaint) // 메시지맵은 정의하되, 실제 함수는 선언하지 않아야한다.
@@ -92,4 +94,8 @@ public:
 	//			
 	//======================================================//
 	LRESULT OnNfcEventCall(UINT uMsg, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
+	//======================================================//
+	//			
+	//======================================================//
+	BOOL OnCopyData(CWindow wnd, PCOPYDATASTRUCT pCopyDataStruct);
 };

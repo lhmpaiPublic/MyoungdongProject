@@ -35,5 +35,10 @@ enum MyCmdCall{
 	//tag 전송 완료
 	tagcomplet = 0x10
 };
+//NFC CardMode Event
+enum EditWriteCmd{
+	DebugEdit = 0x01,
+	NdefEdit = 0x02
+};
 
 #endif //__INFINITEGLOBAL_B7A15A9D01DC403996FC45F7F92F52D3_H__

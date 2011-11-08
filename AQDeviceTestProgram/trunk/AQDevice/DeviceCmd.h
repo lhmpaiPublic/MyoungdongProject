@@ -241,8 +241,10 @@ public:
 	BOOL NDEFWriteChangeLoop();
 	//
 	void NDEFWrite_init();
-	//
+	//디버그 출력 창 호출
 	void DebugEditCall(CString str);
+	//Ndef Data Command 스트링 출력
+	void NdefDataEditCall(CString str);
 	//
 	BOOL PollingStartting(byte Nfcmode, byte Nfctype, byte functype);
 

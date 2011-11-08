@@ -97,6 +97,8 @@ void CDeviceCmd::SetNFCCommandData(byte* senddata, int len)
 	//보낼 데이터 길이
 	sendtagdatabufferlen=len;
 	NFCCommandSetting = TRUE;
+	CString dt = CTypeChangHelp::byteToHexbyteValue(sendtagdatabuffer, sendtagdatabufferlen);
+	NdefDataEditCall(dt);
 }
 //--------------------------------------------------------------
 //|
@@ -229,10 +231,15 @@ BOOL CDeviceCmd::AQDeviceVersion()
 	{
 		if(RespFlag==ReadReaderVersion)
 		{
-			// 오픈 fd 값 저장
-			//nfcopenfd = RespData[0];
-			//DebugEditCall(_T("NFCOpen Ok"));
-			return TRUE;
+			if(RespData[0]<='9')
+			{
+				CString version = _T("AQ Device Version=>");
+				TCHAR v[10]={0,};
+				memcpy(&v[0], &RespData[0], Resplen);
+				version+=v;
+				DebugEditCall(version);
+				return TRUE;
+			}
 		}
 	}
 	DebugEditCall(_T("ReadReaderVersion Faile"));
@@ -266,6 +273,7 @@ BOOL CDeviceCmd::NFCOpen()
 			nfcopenfd = RespData[0];
 			DebugEditCall(_T("NFCOpen Ok"));
 			bNFCOpen=TRUE;
+			AQDeviceVersion();
 			return TRUE;
 		}
 	}
@@ -1565,6 +1573,24 @@ void CDeviceCmd::CardEventMessage(byte* data, int len)
 //---------------------------------------------------------------
 void CDeviceCmd::DebugEditCall(CString str)
 {
-	ATOM atom = GlobalAddAtom(str); 
-	PostMessage(hWnd, WM_COMMANDDEBUGSTRING,0,(LPARAM)atom);
+	UINT len = str.GetLength();
+	byte* data = new byte[len+5];
+	ZeroMemory(data, len+5);
+	memcpy(&data[0], &len, 4);
+	memcpy(&data[4], str.GetBuffer(), len);
+	PostMessage(hWnd, WM_COMMANDDEBUGSTRING,DebugEdit,(LPARAM)data);
+}
+//--------------------------------------------------------------
+//|
+//| //
+//|
+//---------------------------------------------------------------
+void CDeviceCmd::NdefDataEditCall(CString str)
+{
+	UINT len = str.GetLength();
+	byte* data = new byte[len+5];
+	ZeroMemory(data, len+5);
+	memcpy(&data[0], &len, 4);
+	memcpy(&data[4], str.GetBuffer(), len);
+	PostMessage(hWnd, WM_COMMANDDEBUGSTRING,NdefEdit,(LPARAM)data);
 }

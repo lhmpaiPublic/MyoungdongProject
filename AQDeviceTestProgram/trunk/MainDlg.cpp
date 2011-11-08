@@ -239,6 +239,19 @@ LRESULT CMainDlg::OnMainGdiCall(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /
 //|
 //|
 //---------------------------------------------------------------
+BOOL CMainDlg::OnCopyData(CWindow wnd, PCOPYDATASTRUCT pCopyDataStruct)
+{
+	if(gdi)
+	{
+		gdi->CopyDataMessage(pCopyDataStruct);
+	}
+	return TRUE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
 void CMainDlg::OnControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl)
 {
 	if(gdi)

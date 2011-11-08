@@ -16,6 +16,9 @@ class CMainGdiDlg : public IMainGdiDlg
 
 	//Command data 历厘家
 	CAtlmapNfcData commanddata;
+
+	//
+	BOOL bPollingStart;
 public:
 	//积己磊
 	CMainGdiDlg();
@@ -49,6 +52,8 @@ public:
 	//NFCOpen button
 	CSuperButton PollingLoopStopbut;
 
+	//default Command Text
+	CSuperStatic DefaultCommandText;
 	//Command Text
 	CSuperStatic CommandEditText;
 	//傈价 Data Command Value String
@@ -65,6 +70,9 @@ public:
 	CSuperCombo NfcTypeList;
 	//NFC Command Func
 	CSuperCombo NfcCommandFuncList;
+
+	//Ndef Default List
+	CSuperCombo NdefDefaultList;
 
 	CSuperListBox TestListBox;
 	//======================================================//
@@ -103,6 +111,9 @@ public:
 	virtual BOOL UserMessage(UINT uMsg, WPARAM wParam = 0, LPARAM lParam = 0L);
 	//牧飘费 Notify
 	virtual BOOL ControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl);
+
+	//WM_COPYDATA Message
+	virtual BOOL CopyDataMessage(PCOPYDATASTRUCT pCopyDataStruct);
 	//=======================================================//
 };
 #endif// __MAINGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__

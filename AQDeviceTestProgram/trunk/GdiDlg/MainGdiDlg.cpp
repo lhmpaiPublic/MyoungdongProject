@@ -9,7 +9,8 @@
 CMainGdiDlg::CMainGdiDlg():
 debug(NULL),
 obj(NULL),
-hWnd(NULL)
+hWnd(NULL),
+bPollingStart(FALSE)
 {}
 //--------------------------------------------------------------
 //|
@@ -39,6 +40,8 @@ void CMainGdiDlg::ControlDestroy()
 	PollingLoopStartbut.DestroyWindow();
 	PollingLoopStopbut.DestroyWindow();
 	NfcCommandFuncList.DestroyWindow();
+	DefaultCommandText.DestroyWindow();
+	NdefDefaultList.DestroyWindow();
 }
 //--------------------------------------------------------------
 //|
@@ -122,12 +125,14 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//Polling Stop
 	PollingLoopStopbut.Create(hWnd, CRect(parentRect.left+720, parentRect.bottom-270, parentRect.left+820, parentRect.bottom-240),_T("PollingStop"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERBUTTON_POLLINGLOOPSTOP);
 
+	//DEFAULT COMMAND
+	DefaultCommandText.Create(hWnd, CRect(parentRect.left+260,parentRect.top+ 15, parentRect.left+400, parentRect.top+40),_T("DEFAULT COMMAND"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//COMMAND Text
 	CommandEditText.Create(hWnd, CRect(parentRect.left, parentRect.top+50, parentRect.left+80, parentRect.top+80),_T("COMMAND"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//COMMAND View Text
 	CommandListViewEditText.Create(hWnd, CRect(parentRect.left, parentRect.bottom-230, parentRect.left+200, parentRect.bottom-210),_T("COMMAND VIEW"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 
-	DWORD dwEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_HSCROLL|ES_MULTILINE;;
+	DWORD dwEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_VSCROLL|ES_MULTILINE;;
 	//COMMAND
 	CommandValueStringEdit.Create(hWnd, CRect(parentRect.left+80, parentRect.top+40, parentRect.right-100, parentRect.top+80), _T(""), dwEditStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_COMMANDAPDUSTRING);
 	//Edit Style
@@ -144,11 +149,26 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	DWORD dwStyle = WS_VISIBLE|WS_CHILD|WS_BORDER | WS_CLIPCHILDREN | CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED;
 	NfcModeList.Create(hWnd, CRect(parentRect.left, parentRect.bottom-270, parentRect.left+200, parentRect.bottom-245), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGMODE );
 	NfcModeList.SetItemHeight(-1,25);
+	NfcModeList.SetItemHeight(-1,25);
 	NfcModeList.AddString("Composite Mode");
 	NfcModeList.AddString("Reader Mode");
 	NfcModeList.AddString("P2P Mode");
 	NfcModeList.AddString("Card Emulation Mode");
 	NfcModeList.SetCurSel(1);
+
+	NdefDefaultList.Create(hWnd, CRect(parentRect.left+400,parentRect.top+ 10, parentRect.left+600, parentRect.top+35), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NDEFDEFAULTDATA );
+	NdefDefaultList.SetItemHeight(-1,25);
+	NdefDefaultList.AddString("Coupon1");
+	NdefDefaultList.AddString("Coupon2");
+	NdefDefaultList.AddString("Coupon3");
+	NdefDefaultList.AddString("Music1");
+	NdefDefaultList.AddString("Music2");
+	NdefDefaultList.AddString("Mp31");
+	NdefDefaultList.AddString("Mp32");
+	NdefDefaultList.AddString("Video1");
+	NdefDefaultList.AddString("Video2");
+	NdefDefaultList.AddString("Video3");
+	NdefDefaultList.SetCurSel(0);
 
 	NfcTypeList.Create(hWnd, CRect(parentRect.left+200, parentRect.bottom-270, parentRect.left+400, parentRect.bottom-245), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGTYPE );
 	NfcTypeList.SetItemHeight(-1,25);
@@ -225,9 +245,11 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			//polling type 가져오기
 			byte _cmd=0;
 			cmdlist.GetCmd(pollingmode, str, _cmd);
+			//
+			int ndefdefaultcursel = NdefDefaultList.GetCurSel();
 			//func type
 			int functype = comFunc.GetAt(comFunc.FindIndex(NfcCommandFuncList.GetCurSel()));
-			AqDevice.PollingStartting(pollingmode, _cmd, functype);
+			bPollingStart = AqDevice.PollingStartting(pollingmode, _cmd, functype);
 
 			byte sendbuffer[MAX_COMMANDDATA];
 			int intlen;
@@ -236,26 +258,22 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			case AqDevice.NdefDataWrite:
 			case AqDevice.NppClient:
 				{
-					intlen = commanddata.GetNdefData(0, &sendbuffer[0], MAX_COMMANDDATA);
+					intlen = commanddata.GetNdefData(ndefdefaultcursel, &sendbuffer[0], MAX_COMMANDDATA);
 				}
 				break;
 			case AqDevice.NfcApduCmdResp:
 				{
-					intlen = commanddata.GetApduCmdData(0, &sendbuffer[0], MAX_COMMANDDATA);
+					intlen = commanddata.GetApduCmdData(ndefdefaultcursel, &sendbuffer[0], MAX_COMMANDDATA);
 				}
 				break;
 			}
 			AqDevice.SetNFCCommandData(sendbuffer, intlen);
-// 			if(functype==AqDevice.NdefDataWrite)
-// 				intlen = commanddata.GetNdefData(0, &sendbuffer[0], MAX_COMMANDDATA);
-// 			else if(functype==AqDevice.NfcApduCmdResp)
-// 				intlen = commanddata.GetData(0, &sendbuffer[0], MAX_COMMANDDATA);
-// 			AqDevice.SetNFCCommandData(sendbuffer, intlen);
 
 		}break;
 	case IDC_SUPERBUTTON_POLLINGLOOPSTOP:
 		{
 			AqDevice.PollingStop();
+			bPollingStart=FALSE;
 		}break;
 	case IDC_SUPERBUTTON_CMDMAKE:
 		{
@@ -299,16 +317,44 @@ BOOL CMainGdiDlg::UserMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
 		}break;
 	case WM_COMMANDDEBUGSTRING:
 		{
-			char vc_b[BUFFSIZE_1024]; 
-			ATOM atom = (ATOM)lParam; 
-			GlobalGetAtomName(atom, vc_b, BUFFSIZE_1024); 
-			CommandListViewEdit.MultiAddText(vc_b);
+			char vc_b[BUFFSIZE_2048]={0,}; 
+			byte* data = (byte*)lParam;
+			UINT len;
+			memcpy(&len, &data[0], 4);
+			memcpy(&vc_b[0], &data[4], len);
+			delete data;
+			switch (wParam)
+			{
+			case DebugEdit:
+				{
+					CommandListViewEdit.MultiAddText(vc_b);
+				}
+				break;
+			case NdefEdit:
+				{
+					CommandEdit.MultiAddText(vc_b);
+				}
+				break;
+			}
 
 		}break;
 	default:
 		{
 		}break;
 	}
+	return TRUE;
+}
+//--------------------------------------------------------------
+//|
+//|//User Message
+//|
+//---------------------------------------------------------------
+BOOL CMainGdiDlg::CopyDataMessage(PCOPYDATASTRUCT pCopyDataStruct)
+{
+	//    전송받은 데이터(COPYDATASTRUCT 구조체)를 풀어서 BookInfo에 셋팅합니다.
+	//
+	char vc_b[BUFFSIZE_2048]={0,};
+	memcpy(vc_b, pCopyDataStruct->lpData, pCopyDataStruct->cbData);
 	return TRUE;
 }
 //--------------------------------------------------------------
@@ -331,6 +377,32 @@ BOOL CMainGdiDlg::ControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl
 					cmdlist.GetCmdNameCombo(cursel, &NfcTypeList);
 					NfcTypeList.SetCurSel(0);
 				}break;
+			case IDC_SUPERCOMBO_NDEFDEFAULTDATA:
+				{
+					if(bPollingStart==FALSE)
+						break;
+					int ndefdefaultcursel = NdefDefaultList.GetCurSel();
+					//func type
+					int functype = comFunc.GetAt(comFunc.FindIndex(NfcCommandFuncList.GetCurSel()));
+					byte sendbuffer[MAX_COMMANDDATA];
+					int intlen;
+					switch(functype)
+					{
+					case AqDevice.NdefDataWrite:
+					case AqDevice.NppClient:
+						{
+							intlen = commanddata.GetNdefData(ndefdefaultcursel, &sendbuffer[0], MAX_COMMANDDATA);
+						}
+						break;
+					case AqDevice.NfcApduCmdResp:
+						{
+							intlen = commanddata.GetApduCmdData(ndefdefaultcursel, &sendbuffer[0], MAX_COMMANDDATA);
+						}
+						break;
+					}
+					AqDevice.SetNFCCommandData(sendbuffer, intlen);
+				}
+				break;
 			}
 
 		}break;
@@ -389,114 +461,51 @@ void CMainGdiDlg::LoadCommandData()
 	commanddata.AddData(2, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000022", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
-	apdulen+=urilen;
-	commanddata.AddData(3, apdu, apdulen);
-
-	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000004", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
-	apdulen+=urilen;
-	commanddata.AddData(4, apdu, apdulen);
-
-	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000052", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
-	apdulen+=urilen;
-	commanddata.AddData(5, apdu, apdulen);
-
-	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000034", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
-	apdulen+=urilen;
-	commanddata.AddData(6, apdu, apdulen);
-
-	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000035", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
-	apdulen+=urilen;
-	commanddata.AddData(7, apdu, apdulen);
-
-	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000010001", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
-	apdulen+=urilen;
-	commanddata.AddData(8, apdu, apdulen);
-
-	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000010002", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
-	apdulen+=urilen;
-	commanddata.AddData(9, apdu, apdulen);
-
-	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000010003", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
-	apdulen+=urilen;
-	commanddata.AddData(10, apdu, apdulen);
-
-	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000010004", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
-	apdulen+=urilen;
-	commanddata.AddData(11, apdu, apdulen);
-
-	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("music:http://www.youtube.com/watch?v=9e5UHSc6u0M", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(12, apdu, apdulen);
+	commanddata.AddData(3, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("music:http://www.youtube.com/watch?v=xqe9nXEyG0o", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(13, apdu, apdulen);
+	commanddata.AddData(4, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("mp3:http://121.254.234.134/p/mp3/Disco_Lounge.mp3", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(14, apdu, apdulen);
+	commanddata.AddData(5, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("mp3:http://121.254.234.134/p/mp3/Avant_Jazz.mp3", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(15, apdu, apdulen);
+	commanddata.AddData(6, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("video:롯데리아;http://121.254.234.134/p/lotteria.html", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(16, apdu, apdulen);
+	commanddata.AddData(7, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("video:카페베네;http://121.254.234.134/p/caffebene.html", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(17, apdu, apdulen);
+	commanddata.AddData(8, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("video:베스킨라빈스31;http://121.254.234.134/p/BaskinRobbins.html", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(18, apdu, apdulen);
+	commanddata.AddData(9, apdu, apdulen);
 }

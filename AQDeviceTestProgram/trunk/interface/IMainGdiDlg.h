@@ -31,6 +31,8 @@ interface IMainGdiDlg
 	virtual BOOL ControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl)=0;
 	//
 	virtual BOOL NfcEventCall(WPARAM wParam)=0;
+	//WM_COPYDATA Message
+	virtual BOOL CopyDataMessage(PCOPYDATASTRUCT pCopyDataStruct)=0;
 };
 
 #endif //__MAINIGDIDLG_74F736E25AB94b5dA789E4730F58F2A1_H__
