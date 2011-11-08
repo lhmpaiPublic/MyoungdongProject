@@ -147,8 +147,12 @@ void CMainGdiDlg::initInterfaceObject(IMyObject* _obj)
 
 	if(AqDevice.initDevice(hWnd, obj))
 	{
+		//초기 카드 모드 스타트
 		AqDevice.SetFirstNFCCardModeSetting(NFCCommandNum);
+		//초기 리더 모드 스타트
 		//AqDevice.SetFirstNFCReaderModeSetting(NFCCommandNum);
+		//초기 피투피 모드 스타트
+		//AqDevice.SetFirstNFCP2PModeSetting(NFCCommandNum);
 	}
 }
 //--------------------------------------------------------------

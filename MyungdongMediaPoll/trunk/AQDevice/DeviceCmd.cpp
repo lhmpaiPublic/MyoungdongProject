@@ -3,6 +3,7 @@
 #include <tchar.h>
 
 #define CARD_FILEDTIMEOUT 5000
+#define P2P_ACTIVETIMEOUT 5000
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -18,7 +19,9 @@ bCardFieldOn(FALSE),
 bNFCOpen(FALSE),
 bISO7816Open(FALSE),
 FieldOnTime(0),
-PollingMode(NfcEventNone)
+PollingMode(NfcEventNone),
+bP2PDeActiveTime(FALSE),
+P2PDeActiveTime(0)
 {
 }
 //--------------------------------------------------------------
@@ -116,6 +119,10 @@ void CDeviceCmd::SetFirstNFCCardModeSetting(int num)
 			debug->Write(_T("Card Mode Start Error"));
 		}
 	}
+	else
+	{
+		debug->Write(_T("Card Mode Start Error"));
+	}
 }
 //--------------------------------------------------------------
 //|
@@ -137,6 +144,38 @@ void CDeviceCmd::SetFirstNFCReaderModeSetting(int num)
 	else
 	{
 		debug->Write(_T("Reader Mode Start Error"));
+	}
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CDeviceCmd::SetFirstNFCP2PModeSetting(int num)
+{
+	AQDeviceVersion();
+	debug->Write(_T("SetFirstNFCP2PModeSetting"));
+	//처음 세팅 데이터 넘버
+	NFCCommandNum=num;
+	//
+	NFCCommandSettingNum = NFCCommandNum;
+	if(PollingSettingStart(CAQCmdFormat::Reader_None, CAQCmdFormat::P2P_106Kactive,	CAQCmdFormat::Card_None))
+	{
+		PollingMode=NfcEventP2pType;
+		byte sendbuffer[MAX_COMMANDDATA];
+		int intlen = commanddata.GetNdefData(NFCCommandNum, &sendbuffer[0], MAX_COMMANDDATA);
+		if(NPPClient(sendbuffer, intlen))
+		{
+			debug->Write(_T("NPPClient Ok"));
+		}
+		else
+		{
+			debug->Write(_T("NPPClient Ok"));
+		}
+	}
+	else
+	{
+		debug->Write(_T("P2P Mode Start Error"));
 	}
 }
 //--------------------------------------------------------------
@@ -213,11 +252,20 @@ BOOL CDeviceCmd::ModeReset_init()
 				}break;
 			case NfcEventReaderType:
 				{
-
-				}
+					PollingReStart();
+				}break;
 			case NfcEventP2pType:
 				{
-					PollingReStart();
+					byte sendbuffer[MAX_COMMANDDATA];
+					int intlen = commanddata.GetNdefData(NFCCommandNum, &sendbuffer[0], MAX_COMMANDDATA);
+					if(NPPClient(sendbuffer, intlen))
+					{
+						debug->Write(_T("NPPClient Ok"));
+					}
+					else
+					{
+						debug->Write(_T("NPPClient Ok"));
+					}
 				}break;
 			}
 			b=TRUE;
@@ -372,6 +420,39 @@ void CDeviceCmd::LoadCommandData()
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(18, apdu, apdulen);
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CDeviceCmd::AQDeviceVersion()
+{
+	//NFC Open
+	byte data[MAX_COMMANDDATA];
+	byte CommandData[MAX_COMMANDDATA];
+	int  CommandDatalen=MAX_COMMANDDATA;
+
+	//NFC Open
+	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::ReadReaderVersion, data, 0, &CommandData[0], CommandDatalen);
+	nfcserial.SendData(&CommandData[0], CommandDatalen);
+	debug->Write(_T("ReadReaderVersion sendcommand"));
+	//CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
+	//debug->Write(dt.GetBuffer(0));
+
+	//1초 대기
+	if(RespEvent.WaitForEvent(1000))
+	{
+		if(RespFlag==ReadReaderVersion)
+		{
+			// 오픈 fd 값 저장
+			//nfcopenfd = RespData[0];
+			//debug->Write(_T("NFCOpen Ok"));
+			return TRUE;
+		}
+	}
+	debug->Write(_T("ReadReaderVersion Faile"));
+	return FALSE;
 }
 //--------------------------------------------------------------
 //|
@@ -942,7 +1023,7 @@ BOOL CDeviceCmd::NFCIp1Send(byte mi, byte* _data, int len)
 	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::NfcIp1Send, data, sendcmdlen, &CommandData[0], CommandDatalen);
 	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
 	debug->Write(_T("NfcIp1Send sendcommand"));
-	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
+	//CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
 	//debug->Write(dt.GetBuffer(0));
 	//1초 대기
 	if(RespEvent.WaitForEvent(500))
@@ -980,7 +1061,7 @@ BOOL CDeviceCmd::NPPServer()
 	//1초 대기
 	if(RespEvent.WaitForEvent(500))
 	{
-		if(RespFlag==NdefDataRead)
+		if(RespFlag==NppServer)
 		{
 			//debug->Write(_T("NppServer Ok"));
 			return TRUE;
@@ -1006,10 +1087,10 @@ BOOL CDeviceCmd::NPPClient(byte* _data, int len)
 
 	int sendcmdlen = 4;
 	//길이 카피
-	data[0] = (byte) ((CommandDatalen >> 24) & 0xFF);
-	data[1] = (byte) ((CommandDatalen >> 16) & 0xFF);
-	data[2] = (byte) ((CommandDatalen >> 8) & 0xFF);
-	data[3] = (byte) (CommandDatalen & 0xFF);
+	data[0] = (byte) ((len >> 24) & 0xFF);
+	data[1] = (byte) ((len >> 16) & 0xFF);
+	data[2] = (byte) ((len >> 8) & 0xFF);
+	data[3] = (byte) (len & 0xFF);
 
 	//cmddata n Apdu data
 	memcpy(&data[sendcmdlen], &_data[0], len);
@@ -1019,13 +1100,13 @@ BOOL CDeviceCmd::NPPClient(byte* _data, int len)
 	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
 	debug->Write(_T("NppClient sendcommand"));
 	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
-	//debug->Write(dt.GetBuffer(0));
+	debug->Write(dt.GetBuffer(0));
 	//1초 대기
 	if(RespEvent.WaitForEvent(500))
 	{
-		if(RespFlag==NfcIp1Send)
+		if(RespFlag==NppClient)
 		{
-			//debug->Write(_T("NppClient Command Ok"));
+			debug->Write(_T("NppClient Command Ok"));
 			return TRUE;
 		}
 	}
@@ -1093,19 +1174,33 @@ BOOL CDeviceCmd::NfcLoop()
 				if(FieldOnTime<=GetTickCount())
 				{
 					bCardFieldOn=FALSE;
+					NFCCommandSettingNum = NFCCommandNum;
 					PostMessage(hWnd, WM_DEVICECMDCALLMESSAGE, FiledOnTimeOut, NULL);
 				}
 			}
 		}break;
 	case NfcEventReaderType:
 		{
-
-		}
-	case NfcEventP2pType:
-		{
 			if(NFCCommandSettingNum != NFCCommandNum)
 			{
 				NFCCommandSettingNum = NFCCommandNum;
+			}
+		}break;
+	case NfcEventP2pType:
+		{
+			if(bP2PDeActiveTime == FALSE && NFCCommandSettingNum != NFCCommandNum)
+			{
+				NFCCommandSettingNum = NFCCommandNum;
+				PostMessage(hWnd, WM_DEVICECMDCALLMESSAGE, P2PNdefDataChange, NULL);
+			}
+			else if(bP2PDeActiveTime==TRUE)
+			{
+				if(P2PDeActiveTime<=GetTickCount())
+				{
+					bP2PDeActiveTime=FALSE;
+					NFCCommandSettingNum = NFCCommandNum;
+					PostMessage(hWnd, WM_DEVICECMDCALLMESSAGE, P2PTimeOut, NULL);
+				}
 			}
 		}break;
 	}
@@ -1204,6 +1299,11 @@ BOOL CDeviceCmd::NfcLoop()
 		case NppClient:
 			{
 				RespFlag=NppClient;
+				RespEvent.SetEvent();
+			}break;
+		case ReadReaderVersion:
+			{
+				RespFlag=ReadReaderVersion;
 				RespEvent.SetEvent();
 			}break;
 		case CrcError:
@@ -1360,6 +1460,32 @@ BOOL CDeviceCmd::DeviceCmdCallMessage(WPARAM wParam)
 		{
 			ModeReset_init(); 
 		}break;
+	case P2PNdefDataChange:
+		{
+			byte sendbuffer[MAX_COMMANDDATA];
+			int intlen = commanddata.GetNdefData(NFCCommandNum, &sendbuffer[0], MAX_COMMANDDATA);
+			if(NPPClient(sendbuffer, intlen))
+			{
+				debug->Write(_T("NPPClient Ok"));
+			}
+			else
+			{
+				debug->Write(_T("NPPClient Fiale"));
+			}
+		}break;
+	case P2PTimeOut:
+		{
+			byte sendbuffer[MAX_COMMANDDATA];
+			int intlen = commanddata.GetNdefData(NFCCommandNum, &sendbuffer[0], MAX_COMMANDDATA);
+			if(NPPClient(sendbuffer, intlen))
+			{
+				debug->Write(_T("Time Out NPPClient Ok"));
+			}
+			else
+			{
+				debug->Write(_T("NPPClient Fiale"));
+			}
+		}break;
 	}
 	return TRUE;
 }
@@ -1454,25 +1580,47 @@ void CDeviceCmd::P2pEventMessage(byte* data, int len)
 	{
 	case NfcActivated:
 		{
+			debug->Write(_T("NfcActivated"));
+// 			byte sendbuffer[MAX_COMMANDDATA];
+// 			int intlen = commanddata.GetNdefData(NFCCommandNum, &sendbuffer[0], MAX_COMMANDDATA);
+// 			if(NPPClient(sendbuffer, intlen))
+// 			{
+// 				PostMessage(hWnd, WM_NFCAQDEVICEMESSAGE, AQDCMSG_COMPLET, NULL);
+// 			}
+// 			else
+// 			{
+// 				if(ModeReset_init()==FALSE)
+// 				{
+// 					//debug->Write(_T("ReStart Error"));
+// 				}
+// 				return;
+// 			}
 
 		}break;
 	case NfcDeactivated:
 		{
+			debug->Write(_T("NfcDeactivated"));
 
 		}break;
 	case NfcReciveData:
 		{
+			debug->Write(_T("NfcReciveData"));
 
 		}break;
 	case NfcNppData:
 		{
+			debug->Write(_T("NfcNppData"));
 
 		}break;
 	case Llcp_Activated:
 		{
+			debug->Write(_T("Llcp_Activated"));
 		}break;
 	case Llcp_DeActivated:
 		{
+			debug->Write(_T("Llcp_DeActivated"));
+			bP2PDeActiveTime=TRUE;
+			P2PDeActiveTime=GetTickCount()+P2P_ACTIVETIMEOUT;
 		}break;
 	}
 }

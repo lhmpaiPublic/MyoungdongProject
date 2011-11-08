@@ -98,7 +98,9 @@ class CDeviceCmd
 		enum MyCmdCall{
 			NdefDataChange = 0x01,
 			FiledOffMsg = 0x02,
-			FiledOnTimeOut=0x03
+			FiledOnTimeOut=0x03,
+			P2PNdefDataChange = 0x04,
+			P2PTimeOut = 0x05
 		};
 	//NFC Open fd
 	byte nfcopenfd;
@@ -131,11 +133,18 @@ class CDeviceCmd
 	CString ActiveComPort;
 	//
 	byte PollingStartCommand[POLLINGSTARTLEN+1];
-	//
+	//Card Mode 상태 체크 값
+	//Card 접속
 	BOOL bCardFieldOn;
 	//CardFieldOnTime Delary
 	DWORD FieldOnTime;
 	//
+	//P2P Mode 상태 체크 값
+	//P2P 전송 후 디 엑티브 상태 후 시간 체크
+	BOOL bP2PDeActiveTime;
+	//시간 후 다시 P2P Client 호출
+	DWORD P2PDeActiveTime;
+
 	BOOL bNFCOpen;
 	//
 	BOOL bISO7816Open;
@@ -154,6 +163,8 @@ public:
 	BOOL initDevice(HWND _hWnd, IMyObject* _obj);
 	//디바이스 다시 초기화(시리얼 포트까지 초기화)
 	BOOL ModeReset_init();
+	//디바이스 버전 채크
+	BOOL AQDeviceVersion();
 	//NFC Open
 	BOOL NFCOpen();
 	//NFC Close
@@ -200,6 +211,8 @@ public:
 	void SetFirstNFCCardModeSetting(int num);
 	//Reader Mode 처음 세팅 함수
 	void SetFirstNFCReaderModeSetting(int num);
+	//P2P Mode 처음 세팅 함수
+	void SetFirstNFCP2PModeSetting(int num);
 	//NFC 전송 데이터 NDEF 파싱 저장
 	void LoadCommandData();
 	//카드 데이터 Change Loop

@@ -38,7 +38,7 @@ LRESULT CAdvertsDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPa
 	int imgY = bitmap1.bmHeight;
 
 	advertsimg1.Create(m_hWnd, CRect(0, 0, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
-	advertsimg1.initSuperStatic(HBITMAP(bit1), 3);
+	advertsimg1.initSuperStatic(HBITMAP(bit1), 2);
 
 	CRect parentRect;
 	::GetWindowRect(hWnd, &parentRect);
