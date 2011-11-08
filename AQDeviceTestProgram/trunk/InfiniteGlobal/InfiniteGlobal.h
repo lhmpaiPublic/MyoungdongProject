@@ -25,6 +25,12 @@ enum MyCmdCall{
 	NdefDataChange = 0x01,
 	//file off msg
 	FiledOffMsg = 0x02,
+	//
+	FiledOnTimeOut=0x03,
+	//P2P 데이터 변경 메시지
+	P2PNdefDataChange = 0x04,
+	//타임아웃(P2P에서는 아직 폰이 떨어졌는지를 판단할 수 있는 장치가 없다)
+	P2PTimeOut = 0x05,
 	//Main Gdi Message Call
 	//tag 전송 완료
 	tagcomplet = 0x10

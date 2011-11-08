@@ -16,7 +16,6 @@ class CDeviceCmd
 	//======================================================//
 	IMyObject* obj;
 	IOutput* debug;
-	//NFC 상태 플래그
 public:
 	enum ComKind{
 		Ok =  0x00,
@@ -165,8 +164,21 @@ private:
 	BOOL bCardFieldOn;
 	//
 	BOOL bNFCOpen;
+	//
+	BOOL bISO7816Open;
+	//
+	byte Iso7816Opendata[2];
 	//polling setting value
 	PollingEventMode PollingMode;
+
+	//P2P Mode 상태 체크 값
+	//P2P 전송 후 디 엑티브 상태 후 시간 체크
+	BOOL bP2PDeActiveTime;
+	//시간 후 다시 P2P Client 호출
+	DWORD P2PDeActiveTime;
+
+	//NFC 상태 플래그
+	ComKind CmdfuncType;
 public:
 	//생성자
 	CDeviceCmd(void);
@@ -180,6 +192,8 @@ public:
 	BOOL initDevice(HWND _hWnd, IMyObject* _obj);
 	//디바이스 다시 초기화(시리얼 포트까지 초기화)
 	BOOL ModeReset_init();
+	//디바이스 버전 채크
+	BOOL AQDeviceVersion();
 	//NFC Open
 	BOOL NFCOpen();
 	//NFC Close
@@ -231,5 +245,23 @@ public:
 	void DebugEditCall(CString str);
 	//
 	BOOL PollingStartting(byte Nfcmode, byte Nfctype, byte functype);
+
+	//
+	BOOL JEWELTOPAZCmdResp(byte _cmd, byte* _data, int len);
+	//
+	BOOL ISO15693CmdResp(byte _cmd, byte* payload, int len);
+	//
+	BOOL ISO7816Open(byte samIndex);
+	//
+	BOOL ISO7816Close();
+	//
+	BOOL ISO7816CmdResp(byte* cmddata, int len);
+	//P2p 구현 함수
+	//
+	BOOL NFCIp1Send(byte mi, byte* _data, int len);
+	//
+	BOOL NPPServer();
+	//
+	BOOL NPPClient(byte* _data, int len);
 };
 #endif// __DEVICECMD_74F736E25AB94b5dA789E4730F58F2A1_H__

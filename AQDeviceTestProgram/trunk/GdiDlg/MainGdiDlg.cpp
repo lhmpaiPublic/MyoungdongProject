@@ -135,7 +135,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//COMMAND
 	CommandEdit.Create(hWnd, CRect(parentRect.left, parentRect.top+80, parentRect.right, parentRect.top+125), _T(""), dwEditStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_COMMAND);
 	//Edit Style
-	DWORD dwEditMultilineStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_HSCROLL|WS_VSCROLL|ES_MULTILINE;
+	DWORD dwEditMultilineStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_VSCROLL|ES_MULTILINE;
 	//COMMAND View
 	CommandListViewEdit.Create(hWnd, CRect(parentRect.left, parentRect.bottom-200, parentRect.right, parentRect.bottom), _T(""), dwEditMultilineStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_COMMANDVIEW);
 	
@@ -231,11 +231,26 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 
 			byte sendbuffer[MAX_COMMANDDATA];
 			int intlen;
-			if(functype==AqDevice.NdefDataWrite)
-				intlen = commanddata.GetNdefData(0, &sendbuffer[0], MAX_COMMANDDATA);
-			else if(functype==AqDevice.NfcApduCmdResp)
-				intlen = commanddata.GetData(0, &sendbuffer[0], MAX_COMMANDDATA);
+			switch(functype)
+			{
+			case AqDevice.NdefDataWrite:
+			case AqDevice.NppClient:
+				{
+					intlen = commanddata.GetNdefData(0, &sendbuffer[0], MAX_COMMANDDATA);
+				}
+				break;
+			case AqDevice.NfcApduCmdResp:
+				{
+					intlen = commanddata.GetApduCmdData(0, &sendbuffer[0], MAX_COMMANDDATA);
+				}
+				break;
+			}
 			AqDevice.SetNFCCommandData(sendbuffer, intlen);
+// 			if(functype==AqDevice.NdefDataWrite)
+// 				intlen = commanddata.GetNdefData(0, &sendbuffer[0], MAX_COMMANDDATA);
+// 			else if(functype==AqDevice.NfcApduCmdResp)
+// 				intlen = commanddata.GetData(0, &sendbuffer[0], MAX_COMMANDDATA);
+// 			AqDevice.SetNFCCommandData(sendbuffer, intlen);
 
 		}break;
 	case IDC_SUPERBUTTON_POLLINGLOOPSTOP:
