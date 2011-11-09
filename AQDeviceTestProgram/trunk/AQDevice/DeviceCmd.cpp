@@ -1440,6 +1440,7 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 		}
 		else
 		{
+			DebugEditCall(_T("No AQ Card"));
 			if(ModeReset_init()==FALSE)
 			{
 				DebugEditCall(_T("ReStart Error"));
