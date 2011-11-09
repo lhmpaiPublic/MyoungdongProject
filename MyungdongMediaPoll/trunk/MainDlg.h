@@ -20,6 +20,7 @@ public:
 
 	BEGIN_MSG_MAP(CMainDlg)
 		MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
+		COMMAND_HANDLER_EX(IDC_MOVEMEDIA_1, BN_DOUBLECLICKED, OnMoveMediaMessage)
 		MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
 		MESSAGE_HANDLER(WM_USERTIMER, OnUserTimer)
 		MESSAGE_HANDLER(WM_NFCEVENTCALL, OnNfcEventCall)
@@ -125,4 +126,8 @@ public:
 	//			
 	//======================================================//
 	BOOL OnEraseBkgnd(CDCHandle dc);
+	//======================================================//
+	//			
+	//======================================================//
+	void OnMoveMediaMessage(UINT uNotifyCode, int nID, CWindow wndCtl);
 };

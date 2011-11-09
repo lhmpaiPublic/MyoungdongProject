@@ -239,6 +239,13 @@ public:
 	BOOL NPPServer();
 	//
 	BOOL NPPClient(byte* _data, int len);
+	//Mifare
+	//키 인증 함수
+	BOOL MIFAREAuth(byte sector, byte keykind, byte* keydata, int len);
+	//Data Read 함수
+	BOOL MIFARERead(byte sector, byte blocknum);
+	//Data Write 함수
+	BOOL MIFAREWrite(byte sector, byte blocknum, byte* _data, int len);
 	//
 	void NDEFWrite_init();
 };

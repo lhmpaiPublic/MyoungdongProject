@@ -1115,6 +1115,125 @@ BOOL CDeviceCmd::NPPClient(byte* _data, int len)
 }
 //--------------------------------------------------------------
 //|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CDeviceCmd::MIFAREAuth(byte sector, byte keykind, byte* keydata, int len)
+{
+	if(bNFCOpen==FALSE)
+	{
+		return FALSE;
+	}
+	byte data[MAX_COMMANDDATA];
+	byte CommandData[MAX_COMMANDDATA];
+	int  CommandDatalen=MAX_COMMANDDATA;
+
+	int sendcmdlen = 2;
+	//길이 카피
+	data[0] = sector;
+	data[1] = keykind;
+
+	//cmddata n Apdu data
+	memcpy(&data[sendcmdlen], &keydata[0], len);
+	sendcmdlen+=len;
+
+	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::MifareAuth, data, sendcmdlen, &CommandData[0], CommandDatalen);
+	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
+	debug->Write(_T("MifareAuth sendcommand"));
+	//CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
+	//debug->Write(dt.GetBuffer(0));
+	//1초 대기
+	if(RespEvent.WaitForEvent(500))
+	{
+		if(RespFlag==MifareAuth)
+		{
+			//debug->Write(_T("MifareAuth Ok"));
+			return TRUE;
+		}
+	}
+	debug->Write(_T("MifareAuth Faile"));
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CDeviceCmd::MIFARERead(byte sector, byte blocknum)
+{
+	if(bNFCOpen==FALSE)
+	{
+		return FALSE;
+	}
+	byte data[MAX_COMMANDDATA];
+	byte CommandData[MAX_COMMANDDATA];
+	int  CommandDatalen=MAX_COMMANDDATA;
+
+	int sendcmdlen = 2;
+	//길이 카피
+	data[0] = sector;
+	data[1] = blocknum;
+
+	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::MifareRead, data, sendcmdlen, &CommandData[0], CommandDatalen);
+	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
+	debug->Write(_T("MifareRead sendcommand"));
+	//CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
+	//debug->Write(dt.GetBuffer(0));
+	//1초 대기
+	if(RespEvent.WaitForEvent(500))
+	{
+		if(RespFlag==MifareRead)
+		{
+			//debug->Write(_T("MifareRead Ok"));
+			return TRUE;
+		}
+	}
+	debug->Write(_T("MifareRead Faile"));
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CDeviceCmd::MIFAREWrite(byte sector, byte blocknum, byte* _data, int len)
+{
+	if(bNFCOpen==FALSE)
+	{
+		return FALSE;
+	}
+	byte data[MAX_COMMANDDATA];
+	byte CommandData[MAX_COMMANDDATA];
+	int  CommandDatalen=MAX_COMMANDDATA;
+
+	int sendcmdlen = 2;
+	//길이 카피
+	data[0] = sector;
+	data[1] = blocknum;
+
+	//cmddata n Apdu data
+	memcpy(&data[sendcmdlen], &_data[0], len);
+	sendcmdlen+=len;
+
+	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::MifareWrite, data, sendcmdlen, &CommandData[0], CommandDatalen);
+	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
+	debug->Write(_T("MifareWrite sendcommand"));
+	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
+	debug->Write(dt.GetBuffer(0));
+	//1초 대기
+	if(RespEvent.WaitForEvent(500))
+	{
+		if(RespFlag==MifareWrite)
+		{
+			//debug->Write(_T("MifareWrite Ok"));
+			return TRUE;
+		}
+	}
+	debug->Write(_T("MifareWrite Faile"));
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
 //| 
 //|
 //---------------------------------------------------------------
@@ -1615,6 +1734,12 @@ void CDeviceCmd::P2pEventMessage(byte* data, int len)
 	case NfcNppData:
 		{
 			debug->Write(_T("NfcNppData"));
+			byte p2pdata[MAX_COMMANDDATA];
+			memcpy(&p2pdata[0], &data[1], len-1);
+			int sendcmdlen = 2;
+			debug->Write(_T("NPP Data"));
+			CString dt = CTypeChangHelp::byteToHexbyteValue(p2pdata, len-1);
+			debug->Write(dt.GetBuffer(0));
 
 		}break;
 	case Llcp_Activated:

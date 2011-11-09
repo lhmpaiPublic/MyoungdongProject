@@ -1,4 +1,5 @@
 #include "stdAfx.h"
+//#include <wmp.h>
 #include "../Explorer/\ExplorerDlg.h"
 #include "../CompleteDlg/CompleteDlg.h"
 #include "../CouponPop/CouponPopDlg.h"
@@ -194,7 +195,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	GetWindowRect(_hWnd, &parentRect);
 
 	//미디어 플레이어
-	mpw.Create(hWnd, CRect(100, 0, parentRect.right-100, 826-200),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	mpw.Create(hWnd, CRect(100, 0, parentRect.right-100, 826-200),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_MOVEMEDIA_1);
 
 	videochange.Create(_hWnd, CRect(100, 10, 0, 0),_T(""), WS_CHILD | WS_VISIBLE , 0, IDC_TEMP);
 	videochange.initRgnSuperButton(IDB_NEXTBTN1, IDB_BTNMASK_4);

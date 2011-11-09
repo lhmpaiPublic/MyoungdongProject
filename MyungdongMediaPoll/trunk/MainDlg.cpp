@@ -362,3 +362,16 @@ BOOL CMainDlg::OnEraseBkgnd(CDCHandle dc)
 	delete pMemDC;
 	return FALSE;
 }
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+void CMainDlg::OnMoveMediaMessage(UINT uNotifyCode, int nID, CWindow wndCtl)
+{
+	switch (nID)
+	{
+	case IDC_MOVEMEDIA_1:
+		break;
+	}
+}
