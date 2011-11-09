@@ -241,137 +241,115 @@ void CDeviceCmd::LoadCommandData()
 
 	byte apdu[MAX_COMMANDDATA];
 	int apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000032", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:ZenHideAway;http://121.254.234.134/p/01.html", apdu, apdulen);
 	int urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(0, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000044", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:Hoabin;http://121.254.234.134/p/02.html", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(1, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000055", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:Angelinus;http://121.254.234.134/p/03.html", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(2, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000022", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:CaffeBene;http://121.254.234.134/p/04.html", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(3, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000004", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:FamilyMart;http://121.254.234.134/p/05.html", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(4, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000052", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:Lotteria;http://121.254.234.134/p/06.html", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(5, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000034", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:Totes;http://121.254.234.134/p/07.html", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(6, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000000035", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:Pylones;http://121.254.234.134/p/08.html", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(7, apdu, apdulen);
 
-	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000010001", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
-	apdulen+=urilen;
-	commanddata.AddData(8, apdu, apdulen);
-
-	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000010002", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
-	apdulen+=urilen;
-	commanddata.AddData(9, apdu, apdulen);
-
-	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000010003", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
-	apdulen+=urilen;
-	commanddata.AddData(10, apdu, apdulen);
-
-	apdulen = MAX_COMMANDDATA;
-	CouponRecord::makePayloadData("sid=1:bid=00000000000000010004", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
-	apdulen+=urilen;
-	commanddata.AddData(11, apdu, apdulen);
+// 	CouponRecord::makePayloadData("sid=1:bid=00000000000000000032", apdu, apdulen);
+// 	int urilen = MAX_COMMANDDATA-apdulen;
+// 	CNfcUriRecord::makePayloadData("http://", "http://1.234.6.207/a.apk", &apdu[apdulen], urilen);
+// 	apdulen+=urilen;
+// 	commanddata.AddData(0, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("music:http://www.youtube.com/watch?v=9e5UHSc6u0M", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(12, apdu, apdulen);
+	commanddata.AddData(8, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("music:http://www.youtube.com/watch?v=xqe9nXEyG0o", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(13, apdu, apdulen);
+	commanddata.AddData(9, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("mp3:http://121.254.234.134/p/mp3/Disco_Lounge.mp3", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(14, apdu, apdulen);
+	commanddata.AddData(10, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
 	ContentsMallRecord::makePayloadData("mp3:http://121.254.234.134/p/mp3/Avant_Jazz.mp3", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(15, apdu, apdulen);
+	commanddata.AddData(11, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("video:롯데리아;http://121.254.234.134/p/lotteria.html", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("video:lotteria;http://121.254.234.134/p/lotteria.html", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(16, apdu, apdulen);
+	commanddata.AddData(12, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("video:카페베네;http://121.254.234.134/p/caffebene.html", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("video:caffebene;http://121.254.234.134/p/caffebene.html", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(17, apdu, apdulen);
+	commanddata.AddData(13, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("video:베스킨라빈스31;http://121.254.234.134/p/BaskinRobbins.html", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("video:BaskinRobbins31;http://121.254.234.134/p/BaskinRobbins.html", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
-	commanddata.AddData(18, apdu, apdulen);
+	commanddata.AddData(14, apdu, apdulen);
 }
 //--------------------------------------------------------------
 //|
