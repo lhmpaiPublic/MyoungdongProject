@@ -96,10 +96,15 @@ class CDeviceCmd
 		PollingEventMode PollingMode;
 		//NFC 상태 플래그
 		enum MyCmdCall{
+			//상황에 따라서 NDEF 데이터를 변경을 해야할 때 호출
 			NdefDataChange = 0x01,
+			//카드 off
 			FiledOffMsg = 0x02,
+			//Card Mode에서 필드 On 후 일정시간 지나면 원상태로 돌아간다
 			FiledOnTimeOut=0x03,
+			//P2P 모드에서 데이터 변경해야할 때
 			P2PNdefDataChange = 0x04,
+			//P2P 전송 후 일정시간 후 NPP 호출(전송 준비)
 			P2PTimeOut = 0x05
 		};
 	//NFC Open fd

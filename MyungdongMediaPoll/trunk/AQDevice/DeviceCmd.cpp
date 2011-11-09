@@ -891,7 +891,7 @@ BOOL CDeviceCmd::ISO7816Open(byte samIndex)
 	//SAM INDEX
 	memcpy(&data[0], &samIndex, sendcmdlen);
 	//NFC Open
-	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::NfcOpen, data, sendcmdlen, &CommandData[0], CommandDatalen);
+	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::Iso7816Open, data, sendcmdlen, &CommandData[0], CommandDatalen);
 	nfcserial.SendData(&CommandData[0], CommandDatalen);
 	debug->Write(_T("ISO7816Open sendcommand"));
 	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
@@ -900,7 +900,7 @@ BOOL CDeviceCmd::ISO7816Open(byte samIndex)
 	//1초 대기
 	if(RespEvent.WaitForEvent(1000))
 	{
-		if(RespFlag==NfcOpen)
+		if(RespFlag==Iso7816Open)
 		{
 			// 오픈 fd 값 저장
 			memcpy(&Iso7816Opendata[0], &RespData[0], 2);
@@ -1259,6 +1259,11 @@ BOOL CDeviceCmd::NfcLoop()
 		case NdefDataWrite:
 			{
 				RespFlag=NdefDataWrite;
+				RespEvent.SetEvent();
+			}break;
+		case NdefDataRead:
+			{
+				RespFlag=NdefDataRead;
 				RespEvent.SetEvent();
 			}break;
 		case JewelTopazCmdResp:
