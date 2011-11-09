@@ -54,6 +54,8 @@ public:
 
 	//default Command Text
 	CSuperStatic DefaultCommandText;
+	//Mifare Setting value
+	CSuperStatic MifareValue;
 	//Command Text
 	CSuperStatic CommandEditText;
 	//Àü¼Û Data Command Value String

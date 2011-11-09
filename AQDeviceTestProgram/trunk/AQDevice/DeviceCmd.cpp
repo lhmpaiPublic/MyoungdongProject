@@ -21,7 +21,8 @@ PollingMode(PollingEventType_None),
 sendtagdatabufferlen(0),
 bP2PDeActiveTime(FALSE),
 P2PDeActiveTime(0),
-CmdfuncType(None)
+CmdfuncType(None),
+bNppServerSet(FALSE)
 {
 }
 //--------------------------------------------------------------
@@ -184,7 +185,15 @@ BOOL CDeviceCmd::ModeReset_init()
 				}break;
 			case PollingEventType_P2p:
 				{
-
+					DebugEditCall(_T("PollingEventType_P2P init Call"));
+					if(PollingReStart())
+					{
+						DebugEditCall(_T("ReStart Start Ok"));
+					}
+					else
+					{
+						DebugEditCall(_T("ReStart Error"));
+					}
 				}break;
 			case PollingEventType_Card:
 				{
@@ -381,6 +390,11 @@ BOOL CDeviceCmd::PollingStartting(byte Nfcmode, byte Nfctype, byte functype)
 			PollingMode =PollingEventType_P2p;
 			DebugEditCall(_T("P2p event Mode"));
 			setp2p = Nfctype;
+			//P2P 서버(수진 모드 일때)
+			if(CmdfuncType==NppServer)
+			{
+				bNppServerSet = TRUE;
+			}
 			switch(Nfctype)
 			{
 			case P2P_106Kpassive:
@@ -734,7 +748,7 @@ BOOL CDeviceCmd::JEWELTOPAZCmdResp(byte _cmd, byte* _data, int len)
 	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
 	DebugEditCall(_T("JEWELTOPAZCmdResp sendcommand"));
 	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
-	//DebugEditCall(dt.GetBuffer(0));
+	DebugEditCall(dt.GetBuffer(0));
 	//1초 대기
 	if(RespEvent.WaitForEvent(500))
 	{
@@ -901,7 +915,7 @@ BOOL CDeviceCmd::ISO7816CmdResp(byte* cmddata, int len)
 	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
 	DebugEditCall(_T("ISO7816CmdResp sendcommand"));
 	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
-	//DebugEditCall(dt.GetBuffer(0));
+	DebugEditCall(dt.GetBuffer(0));
 	//1초 대기
 	if(RespEvent.WaitForEvent(500))
 	{
@@ -944,8 +958,8 @@ BOOL CDeviceCmd::NFCIp1Send(byte mi, byte* _data, int len)
 	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::NfcIp1Send, data, sendcmdlen, &CommandData[0], CommandDatalen);
 	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
 	DebugEditCall(_T("NfcIp1Send sendcommand"));
-	//CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
-	//DebugEditCall(dt.GetBuffer(0));
+	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
+	DebugEditCall(dt.GetBuffer(0));
 	//1초 대기
 	if(RespEvent.WaitForEvent(500))
 	{
@@ -978,7 +992,7 @@ BOOL CDeviceCmd::NPPServer()
 	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
 	DebugEditCall(_T("NppServer sendcommand"));
 	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
-	//DebugEditCall(dt.GetBuffer(0));
+	DebugEditCall(dt.GetBuffer(0));
 	//1초 대기
 	if(RespEvent.WaitForEvent(500))
 	{
@@ -1032,6 +1046,125 @@ BOOL CDeviceCmd::NPPClient(byte* _data, int len)
 		}
 	}
 	DebugEditCall(_T("NppClient Command Faile"));
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CDeviceCmd::MIFAREAuth(byte sector, byte keykind, byte* keydata, int len)
+{
+	if(bNFCOpen==FALSE)
+	{
+		return FALSE;
+	}
+	byte data[MAX_COMMANDDATA];
+	byte CommandData[MAX_COMMANDDATA];
+	int  CommandDatalen=MAX_COMMANDDATA;
+
+	int sendcmdlen = 2;
+	//길이 카피
+	data[0] = sector;
+	data[1] = keykind;
+
+	//cmddata n Apdu data
+	memcpy(&data[sendcmdlen], &keydata[0], len);
+	sendcmdlen+=len;
+
+	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::MifareAuth, data, sendcmdlen, &CommandData[0], CommandDatalen);
+	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
+	debug->Write(_T("MifareAuth sendcommand"));
+	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
+	DebugEditCall(dt.GetBuffer(0));
+	//1초 대기
+	if(RespEvent.WaitForEvent(500))
+	{
+		if(RespFlag==MifareAuth)
+		{
+			//DebugEditCall(_T("MifareAuth Ok"));
+			return TRUE;
+		}
+	}
+	DebugEditCall(_T("MifareAuth Faile"));
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CDeviceCmd::MIFARERead(byte sector, byte blocknum)
+{
+	if(bNFCOpen==FALSE)
+	{
+		return FALSE;
+	}
+	byte data[MAX_COMMANDDATA];
+	byte CommandData[MAX_COMMANDDATA];
+	int  CommandDatalen=MAX_COMMANDDATA;
+
+	int sendcmdlen = 2;
+	//길이 카피
+	data[0] = sector;
+	data[1] = blocknum;
+
+	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::MifareRead, data, sendcmdlen, &CommandData[0], CommandDatalen);
+	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
+	DebugEditCall(_T("MifareRead sendcommand"));
+	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
+	DebugEditCall(dt.GetBuffer(0));
+	//1초 대기
+	if(RespEvent.WaitForEvent(500))
+	{
+		if(RespFlag==MifareRead)
+		{
+			//DebugEditCall(_T("MifareRead Ok"));
+			return TRUE;
+		}
+	}
+	DebugEditCall(_T("MifareRead Faile"));
+	return FALSE;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CDeviceCmd::MIFAREWrite(byte sector, byte blocknum, byte* _data, int len)
+{
+	if(bNFCOpen==FALSE)
+	{
+		return FALSE;
+	}
+	byte data[MAX_COMMANDDATA];
+	byte CommandData[MAX_COMMANDDATA];
+	int  CommandDatalen=MAX_COMMANDDATA;
+
+	int sendcmdlen = 2;
+	//길이 카피
+	data[0] = sector;
+	data[1] = blocknum;
+
+	//cmddata n Apdu data
+	memcpy(&data[sendcmdlen], &_data[0], len);
+	sendcmdlen+=len;
+
+	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::MifareWrite, data, sendcmdlen, &CommandData[0], CommandDatalen);
+	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
+	debug->Write(_T("MifareWrite sendcommand"));
+	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
+	DebugEditCall(dt.GetBuffer(0));
+	//1초 대기
+	if(RespEvent.WaitForEvent(500))
+	{
+		if(RespFlag==MifareWrite)
+		{
+			//DebugEditCall(_T("MifareWrite Ok"));
+			return TRUE;
+		}
+	}
+	DebugEditCall(_T("MifareWrite Faile"));
 	return FALSE;
 }
 //--------------------------------------------------------------
@@ -1115,7 +1248,11 @@ BOOL CDeviceCmd::NfcLoop()
 				break;
 			case NppServer:
 				{
-
+					if(bNppServerSet == TRUE)
+					{
+						bNppServerSet = FALSE;
+						PostMessage(hWnd, WM_MAINGDICALL, P2PServerSet, NULL);
+					}
 				}break;
 			}
 		}break;
@@ -1406,6 +1543,17 @@ BOOL CDeviceCmd::DeviceCmdCallMessage(WPARAM wParam)
 				DebugEditCall(_T("NPPClient Fiale"));
 			}
 		}break;
+	case P2PServerSet:
+		{
+			if(NPPServer())
+			{
+				DebugEditCall(_T("P2PServerSet Ok"));
+			}
+			else
+			{
+				DebugEditCall(_T("P2PServerSet Fiale"));
+			}
+		}break;
 	}
 	return TRUE;
 }
@@ -1430,64 +1578,91 @@ void CDeviceCmd::CompositeEventMessage(byte* data, int len)
 void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 {
 	DebugEditCall(_T("Reader Mode Event"));
-	if(data[0]==CAQCmdFormat::ReaderEvent_TargetDiscovered)
+	switch(data[0])
 	{
-		byte sendbuffer[MAX_COMMANDDATA];
-		int intlen = CTypeChangHelp::ChangeHexCord(CAQCmdFormat::mau, &sendbuffer[0], MAX_COMMANDDATA);
-		if(NfcApduCommand(sendbuffer, intlen))
+	case TargetDiscovered:
 		{
-			DebugEditCall(_T("event Apdu Ok"));
-		}
-		else
-		{
-			DebugEditCall(_T("No AQ Card"));
-			if(ModeReset_init()==FALSE)
+			switch(data[1])
 			{
-				DebugEditCall(_T("ReStart Error"));
-			}
-			return;
-		}
+			case TypeA:
+				{
+					DebugEditCall(_T("TypeA"));
+					byte sendbuffer[MAX_COMMANDDATA];
+					int intlen = CTypeChangHelp::ChangeHexCord(CAQCmdFormat::mau, &sendbuffer[0], MAX_COMMANDDATA);
+					if(NfcApduCommand(sendbuffer, intlen))
+					{
+						DebugEditCall(_T("event Apdu Ok"));
+					}
+					else
+					{
+						DebugEditCall(_T("No AQ Card"));
+						if(ModeReset_init()==FALSE)
+						{
+							DebugEditCall(_T("ReStart Error"));
+						}
+						return;
+					}
 
-		if(NfcApduCommand(sendtagdatabuffer, sendtagdatabufferlen))
+					if(NfcApduCommand(sendtagdatabuffer, sendtagdatabufferlen))
+					{
+						PostMessage(hWnd, WM_MAINGDICALL, tagcomplet, NULL);
+					}
+					else
+					{
+						if(ModeReset_init()==FALSE)
+						{
+							DebugEditCall(_T("ReStart Error"));
+						}
+						return;
+					}
+					if(SESSIONClose())
+					{
+						DebugEditCall(_T("Session Ok"));
+					}
+					else
+					{
+						DebugEditCall(_T("Session Fiale"));
+						if(ModeReset_init()==FALSE)
+						{
+							DebugEditCall(_T("ReStart Error"));
+						}
+					}
+				}break;
+			case MifareTag:
+				{
+					DebugEditCall(_T("MifareTag"));
+				}break;
+			case TypeB:
+				{
+					DebugEditCall(_T("TypeB"));
+				}break;
+			case Felica:
+				{
+					DebugEditCall(_T("Felica"));
+				}break;
+			case JewelTopaz:
+				{
+					DebugEditCall(_T("JewelTopaz"));
+				}break;
+			case Iso15693:
+				{
+					DebugEditCall(_T("Iso15693"));
+				}break;
+			}
+		}break;
+	case TargetEventLost:
 		{
-			PostMessage(hWnd, WM_MAINGDICALL, tagcomplet, NULL);
-		}
-		else
-		{
-			if(ModeReset_init()==FALSE)
+			DebugEditCall(_T("TargetEventLost"));
+			if(PollingReStart())
+			{
+				DebugEditCall(_T("ReStart Ok"));
+			}
+			else
 			{
 				DebugEditCall(_T("ReStart Error"));
 			}
-			return;
-		}
-		if(SESSIONClose())
-		{
-			DebugEditCall(_T("Session Ok"));
-		}
-		else
-		{
-			DebugEditCall(_T("Session Fiale"));
-			if(ModeReset_init()==FALSE)
-			{
-				DebugEditCall(_T("ReStart Error"));
-			}
-		}
 
-	}else if(data[0]==CAQCmdFormat::ReaderEvent_TargetEventLost)
-	{
-		DebugEditCall(_T("TargetEventLost"));
-// 		if(ModeReset_init()==FALSE)
-// 		{
-// 			DebugEditCall(_T("ReStart Error"));
-// 		}
-		if(PollingReStart())
-		{
-			DebugEditCall(_T("ReStart Ok"));
-		}
-		else
-		{
-			DebugEditCall(_T("ReStart Error"));
-		}
+		}break;
 	}
 }
 //--------------------------------------------------------------
@@ -1518,6 +1693,12 @@ void CDeviceCmd::P2pEventMessage(byte* data, int len)
 	case NfcNppData:
 		{
 			DebugEditCall(_T("NfcNppData"));
+			byte p2pdata[MAX_COMMANDDATA];
+			memcpy(&p2pdata[0], &data[1], len-1);
+			int sendcmdlen = 2;
+			DebugEditCall(_T("NPP Data"));
+			CString dt = CTypeChangHelp::byteToHexbyteValue(p2pdata, len-1);
+			DebugEditCall(dt.GetBuffer(0));
 
 		}break;
 	case Llcp_Activated:

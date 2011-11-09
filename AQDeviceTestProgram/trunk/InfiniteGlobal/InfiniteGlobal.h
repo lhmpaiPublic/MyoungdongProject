@@ -31,6 +31,8 @@ enum MyCmdCall{
 	P2PNdefDataChange = 0x04,
 	//타임아웃(P2P에서는 아직 폰이 떨어졌는지를 판단할 수 있는 장치가 없다)
 	P2PTimeOut = 0x05,
+	//P2P Server(수신) 호출
+	P2PServerSet = 0x06,
 	//Main Gdi Message Call
 	//tag 전송 완료
 	tagcomplet = 0x10

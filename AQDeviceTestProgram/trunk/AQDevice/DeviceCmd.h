@@ -179,6 +179,8 @@ private:
 
 	//NFC 상태 플래그
 	ComKind CmdfuncType;
+	//P2P Server set
+	BOOL bNppServerSet;
 public:
 	//생성자
 	CDeviceCmd(void);
@@ -265,5 +267,12 @@ public:
 	BOOL NPPServer();
 	//
 	BOOL NPPClient(byte* _data, int len);
+	//Mifare
+	//키 인증 함수
+	BOOL MIFAREAuth(byte sector, byte keykind, byte* keydata, int len);
+	//Data Read 함수
+	BOOL MIFARERead(byte sector, byte blocknum);
+	//Data Write 함수
+	BOOL MIFAREWrite(byte sector, byte blocknum, byte* _data, int len);
 };
 #endif// __DEVICECMD_74F736E25AB94b5dA789E4730F58F2A1_H__
