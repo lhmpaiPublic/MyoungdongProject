@@ -1628,9 +1628,13 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 						}
 					}
 				}break;
-			case MifareTag:
+			case MifareEtcTag:
 				{
-					DebugEditCall(_T("MifareTag"));
+					DebugEditCall(_T("MifareEtcTag"));
+				}break;
+			case Mifare1k4k:
+				{
+					DebugEditCall(_T("Mifare1k4k"));
 				}break;
 			case TypeB:
 				{

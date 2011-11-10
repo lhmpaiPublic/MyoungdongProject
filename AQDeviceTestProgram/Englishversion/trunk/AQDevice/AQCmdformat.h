@@ -104,7 +104,8 @@ public:
 	static const byte ReaderEvent_base;
 	static const byte ReaderEvent_TargetDiscovered;
 	static const byte ReaderEvent_TargetDiscovered_TypeA;
-	static const byte ReaderEvent_TargetDiscovered_MifareTag;
+	static const byte ReaderEvent_TargetDiscovered_MifareEtcTag;
+	static const byte ReaderEvent_TargetDiscovered_Mifare1k4k;
 	static const byte ReaderEvent_TargetDiscovered_TypeB;
 	static const byte ReaderEvent_TargetDiscovered_Felica;
 	static const byte ReaderEvent_TargetDiscovered_JewelTopaz;
