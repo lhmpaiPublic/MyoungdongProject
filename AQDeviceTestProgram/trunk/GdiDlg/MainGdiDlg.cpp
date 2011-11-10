@@ -51,6 +51,10 @@ void CMainGdiDlg::ControlDestroy()
 	MifareKey.DestroyWindow();
 	//Mifare Block Num(0x00~0x03)
 	MifareBlockNum.DestroyWindow();
+	//Mifare Sector Edit
+	MifareSectorEdit.DestroyWindow();
+	//Mifare Block Edit
+	MifareBlockEdit.DestroyWindow();
 }
 //--------------------------------------------------------------
 //|
@@ -139,18 +143,18 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//Mifare value
 	MifareValue.Create(hWnd, CRect(parentRect.left, parentRect.top+130, parentRect.left+150, parentRect.top+160),_T("MIFAE VALUE"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//Mifare Sector Num
-	MifareSectorNum.Create(hWnd, CRect(parentRect.left+150, parentRect.top+130, parentRect.left+300, parentRect.top+160),_T("MIFAE SECTOR"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	MifareSectorNum.Create(hWnd, CRect(parentRect.left+150, parentRect.top+130, parentRect.left+300, parentRect.top+150),_T("MIFAE SECTOR"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//Mifare Block Num(0x00~0x03)
-	MifareBlockNum.Create(hWnd, CRect(parentRect.left+300, parentRect.top+130, parentRect.left+450, parentRect.top+160),_T("MIFAE BLOCKNUM"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	MifareBlockNum.Create(hWnd, CRect(parentRect.left+300, parentRect.top+130, parentRect.left+450, parentRect.top+150),_T("MIFAE BLOCKNUM"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//Mifare Key type(Akey Bkey)
-	MifareKeyType.Create(hWnd, CRect(parentRect.left+450, parentRect.top+130, parentRect.left+600, parentRect.top+160),_T("MIFAE KEYTYPE"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	MifareKeyType.Create(hWnd, CRect(parentRect.left+450, parentRect.top+130, parentRect.left+600, parentRect.top+150),_T("MIFAE KEYTYPE"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//Mifare Key
-	MifareKey.Create(hWnd, CRect(parentRect.left+600, parentRect.top+130, parentRect.left+750, parentRect.top+160),_T("MIFAE KEY"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	MifareKey.Create(hWnd, CRect(parentRect.left+600, parentRect.top+130, parentRect.left+750, parentRect.top+150),_T("MIFAE KEY"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//COMMAND Text
 	CommandEditText.Create(hWnd, CRect(parentRect.left, parentRect.top+50, parentRect.left+80, parentRect.top+80),_T("COMMAND"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//COMMAND View Text
 	CommandListViewEditText.Create(hWnd, CRect(parentRect.left, parentRect.bottom-230, parentRect.left+200, parentRect.bottom-210),_T("COMMAND VIEW"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
-
+	
 	DWORD dwEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_VSCROLL|ES_MULTILINE;;
 	//COMMAND
 	CommandValueStringEdit.Create(hWnd, CRect(parentRect.left+80, parentRect.top+40, parentRect.right-100, parentRect.top+80), _T(""), dwEditStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_COMMANDAPDUSTRING);
@@ -162,7 +166,12 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	DWORD dwEditMultilineStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_VSCROLL|ES_MULTILINE;
 	//COMMAND View
 	CommandListViewEdit.Create(hWnd, CRect(parentRect.left, parentRect.bottom-200, parentRect.right, parentRect.bottom), _T(""), dwEditMultilineStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_COMMANDVIEW);
-	
+	//Edit Style
+	DWORD dwMiareEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|ES_NUMBER ;
+	//COMMAND View Text
+	MifareSectorEdit.Create(hWnd, CRect(parentRect.left+170, parentRect.top+150, parentRect.left+220, parentRect.top+172), _T(""), dwMiareEditStyle, WS_EX_CLIENTEDGE, IDC_SUPERSTATIC);
+	//COMMAND View Text
+	MifareBlockEdit.Create(hWnd, CRect(parentRect.left+330, parentRect.top+150, parentRect.left+380, parentRect.top+172), _T(""), dwMiareEditStyle, WS_EX_CLIENTEDGE, IDC_SUPERSTATIC);
 
 	//Combo Style
 	DWORD dwStyle = WS_VISIBLE|WS_CHILD|WS_BORDER | WS_CLIPCHILDREN | CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED;
@@ -202,8 +211,6 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	comFunc.AddTail(CAQCmdFormat::NdefDataRead);
 	NfcCommandFuncList.AddString("NfcApduCmdResp");
 	comFunc.AddTail(CAQCmdFormat::NfcApduCmdResp);
-	NfcCommandFuncList.AddString("MifareAuth");
-	comFunc.AddTail(CAQCmdFormat::MifareAuth);
 	NfcCommandFuncList.AddString("MifareRead");
 	comFunc.AddTail(CAQCmdFormat::MifareRead);
 	NfcCommandFuncList.AddString("MifareWrite");

@@ -21,6 +21,7 @@ public:
 		REFLECT_NOTIFICATIONS()
 	END_MSG_MAP()
 
+	CCompleteDlg();
 	//¿ÃπÃ¡ˆ
 	CSuperStatic m_image;
 	BOOL bClose;
@@ -63,4 +64,10 @@ public:
 	//|
 	//---------------------------------------------------------------
 	void OnMouseMove(UINT nFlags, CPoint point);
+	//--------------------------------------------------------------
+	//|
+	//|
+	//|
+	//---------------------------------------------------------------
+	BOOL GetClose();
 };

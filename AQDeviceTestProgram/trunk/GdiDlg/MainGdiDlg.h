@@ -66,14 +66,18 @@ public:
 	CSuperStatic MifareBlockNum;
 	//Command Text
 	CSuperStatic CommandEditText;
+	//Data Command View Text
+	CSuperStatic CommandListViewEditText;
 	//전송 Data Command Value String
 	CSuperEditImpl CommandValueStringEdit;
 	//전송 Data Command
 	CSuperEditImpl CommandEdit;
-	//Data Command View Text
-	CSuperStatic CommandListViewEditText;
 	//Data Command 출력 에디터
 	CSuperEditImpl CommandListViewEdit;
+	//Mifare Sector Edit
+	CSuperEditImpl MifareSectorEdit;
+	//Mifare Block Edit
+	CSuperEditImpl MifareBlockEdit;
 	//NFC Mode List
 	CSuperCombo NfcModeList;
 	//NFC Type List

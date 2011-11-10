@@ -5,6 +5,11 @@
 #include "stdafx.h"
 #include "CompleteDlg.h"
 
+CCompleteDlg::CCompleteDlg():
+bClose(TRUE)
+{
+
+}
 void CCompleteDlg::init(UINT id)
 {
 	//
@@ -59,8 +64,10 @@ LRESULT CCompleteDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lP
 void CCompleteDlg::OnMMTimer(UINT uID)
 {
 	if(bClose==FALSE)
+	{
 		PostMessage(WM_CLOSE);
-	bClose=TRUE;
+		bClose=TRUE;
+	}
 }
 LRESULT CCompleteDlg::OnCloseCmd(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 {
@@ -103,4 +110,8 @@ LRESULT CCompleteDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPara
 	// unregister message filtering and idle updates
 	m_image.DestroyWindow();
 	return 0;
+}
+BOOL CCompleteDlg::GetClose()
+{
+	return bClose;
 }

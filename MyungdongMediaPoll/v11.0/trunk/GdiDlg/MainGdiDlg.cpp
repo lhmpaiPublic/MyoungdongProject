@@ -510,8 +510,11 @@ BOOL CMainGdiDlg::NfcAqDeviceMessage(WPARAM wParam)
 		}break;
 	case AQDCMSG_COMPLETDLG:
 		{
-			comdlg->init(IDB_COMPLET);
-			comdlg->DoModal(hWnd);
+			if(comdlg->GetClose())
+			{
+				comdlg->init(IDB_COMPLET);
+				comdlg->DoModal(hWnd);
+			}
 		}break;
 	}
 	return b;
