@@ -102,11 +102,12 @@ const byte CAQCmdFormat::CardParameter_base = 0x04;
 const byte CAQCmdFormat::ReaderEvent_base = 0x01;
 const byte CAQCmdFormat::ReaderEvent_TargetDiscovered = 0x10;
 const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_TypeA=0x01;
-const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_MifareTag=0x02;
-const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_TypeB=0x04;
-const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_Felica=0x08;
-const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_JewelTopaz=0x10;
-const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_Iso15693=0x20;
+const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_MifareEtcTag=0x02;
+const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_Mifare1k4k=0x04;
+const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_TypeB=0x08;
+const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_Felica=0x10;
+const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_JewelTopaz=0x20;
+const byte CAQCmdFormat::ReaderEvent_TargetDiscovered_Iso15693=0x40;
 const byte CAQCmdFormat::ReaderEvent_TargetEventLost = 0x11;
 //P2P Mode
 const byte CAQCmdFormat::P2PEvent_base = 0x02;
