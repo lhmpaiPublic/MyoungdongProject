@@ -178,6 +178,12 @@ private:
 	//시간 후 다시 P2P Client 호출
 	DWORD P2PDeActiveTime;
 
+	//Miare Read Write 후 원상복귀 타임아웃
+	//타임아웃 시작 
+	BOOL bMiareRWTime;
+	//타임아웃 시간 설정
+	DWORD MiareRWTime;
+
 	//NFC 상태 플래그
 	ComKind CmdfuncType;
 	//P2P Server set
@@ -270,7 +276,7 @@ public:
 	BOOL NPPClient(byte* _data, int len);
 	//Mifare
 	//키 인증 함수
-	BOOL MIFAREAuth(byte sector, byte keykind, byte* keydata, int len);
+	BOOL MIFAREAuth(byte sector, byte keykind, const byte* keydata, int len);
 	//Data Read 함수
 	BOOL MIFARERead(byte sector, byte blocknum);
 	//Data Write 함수

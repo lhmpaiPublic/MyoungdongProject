@@ -56,6 +56,14 @@ public:
 	CSuperStatic DefaultCommandText;
 	//Mifare Setting value
 	CSuperStatic MifareValue;
+	//Mifare Sector Num
+	CSuperStatic MifareSectorNum;
+	//Mifare Key type(Akey Bkey)
+	CSuperStatic MifareKeyType;
+	//Mifare Key
+	CSuperStatic MifareKey;
+	//Mifare Block Num(0x00~0x03)
+	CSuperStatic MifareBlockNum;
 	//Command Text
 	CSuperStatic CommandEditText;
 	//Àü¼Û Data Command Value String

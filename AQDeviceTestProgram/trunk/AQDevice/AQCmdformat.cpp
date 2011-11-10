@@ -130,6 +130,14 @@ const byte CAQCmdFormat::CardEvent_Transaction = 0x15;
 //
 const CString CAQCmdFormat::mau = "00A404000BD4100000004151436F0001";
 const CString CAQCmdFormat::mode_w_cmd = "00F10100020202";
+//Mifare key
+const byte CAQCmdFormat::MIFAREKEY_DEFAULT[6] ={0xFF,0xFF,0xFF,0xFF,0xFF,0xFF};
+const byte CAQCmdFormat::MIFAREKEY_MIFARE_APPLICATION_DIRECTORY[6] ={0xA0,0xA1,0xA2,0xA3,0xA4,0xA5};
+const byte CAQCmdFormat::MIFAREKEY_NFC_FORUM[6] ={0xD3,0xF7,0xD3,0xF7,0xD3,0xF7};
+
+//Mifare key type
+const byte CAQCmdFormat::MIFAREKEY_AKEY=0x80;
+const byte CAQCmdFormat::MIFAREKEY_BKEY=0x08;
 
 unsigned short CAQCmdFormat::UpdateCrc(unsigned char ch, unsigned short* lpwCrc)
 {

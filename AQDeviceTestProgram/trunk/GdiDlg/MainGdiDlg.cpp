@@ -43,6 +43,14 @@ void CMainGdiDlg::ControlDestroy()
 	DefaultCommandText.DestroyWindow();
 	NdefDefaultList.DestroyWindow();
 	MifareValue.DestroyWindow();
+	//Mifare Sector Num
+	MifareSectorNum.DestroyWindow();
+	//Mifare Key type(Akey Bkey)
+	MifareKeyType.DestroyWindow();
+	//Mifare Key
+	MifareKey.DestroyWindow();
+	//Mifare Block Num(0x00~0x03)
+	MifareBlockNum.DestroyWindow();
 }
 //--------------------------------------------------------------
 //|
@@ -130,6 +138,14 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	DefaultCommandText.Create(hWnd, CRect(parentRect.left+260,parentRect.top+ 15, parentRect.left+400, parentRect.top+40),_T("DEFAULT COMMAND"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//Mifare value
 	MifareValue.Create(hWnd, CRect(parentRect.left, parentRect.top+130, parentRect.left+150, parentRect.top+160),_T("MIFAE VALUE"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	//Mifare Sector Num
+	MifareSectorNum.Create(hWnd, CRect(parentRect.left+150, parentRect.top+130, parentRect.left+300, parentRect.top+160),_T("MIFAE SECTOR"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	//Mifare Block Num(0x00~0x03)
+	MifareBlockNum.Create(hWnd, CRect(parentRect.left+300, parentRect.top+130, parentRect.left+450, parentRect.top+160),_T("MIFAE BLOCKNUM"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	//Mifare Key type(Akey Bkey)
+	MifareKeyType.Create(hWnd, CRect(parentRect.left+450, parentRect.top+130, parentRect.left+600, parentRect.top+160),_T("MIFAE KEYTYPE"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	//Mifare Key
+	MifareKey.Create(hWnd, CRect(parentRect.left+600, parentRect.top+130, parentRect.left+750, parentRect.top+160),_T("MIFAE KEY"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//COMMAND Text
 	CommandEditText.Create(hWnd, CRect(parentRect.left, parentRect.top+50, parentRect.left+80, parentRect.top+80),_T("COMMAND"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//COMMAND View Text
@@ -254,8 +270,8 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			int functype = comFunc.GetAt(comFunc.FindIndex(NfcCommandFuncList.GetCurSel()));
 			bPollingStart = AqDevice.PollingStartting(pollingmode, _cmd, functype);
 
-			byte sendbuffer[MAX_COMMANDDATA];
-			int intlen;
+			byte sendbuffer[MAX_COMMANDDATA]={0,};
+			int intlen=0;
 			switch(functype)
 			{
 			case AqDevice.NdefDataWrite:

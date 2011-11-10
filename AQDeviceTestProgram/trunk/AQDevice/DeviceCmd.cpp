@@ -4,6 +4,7 @@
 
 #define CARD_FILEDTIMEOUT 5000
 #define P2P_ACTIVETIMEOUT 5000
+#define READER_MIFARERWTIMEOUT 3000
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -22,7 +23,9 @@ sendtagdatabufferlen(0),
 bP2PDeActiveTime(FALSE),
 P2PDeActiveTime(0),
 CmdfuncType(None),
-bNppServerSet(FALSE)
+bNppServerSet(FALSE),
+bMiareRWTime(FALSE),
+MiareRWTime(0)
 {
 }
 //--------------------------------------------------------------
@@ -1053,7 +1056,7 @@ BOOL CDeviceCmd::NPPClient(byte* _data, int len)
 //|
 //|
 //---------------------------------------------------------------
-BOOL CDeviceCmd::MIFAREAuth(byte sector, byte keykind, byte* keydata, int len)
+BOOL CDeviceCmd::MIFAREAuth(byte sector, byte keykind, const byte* keydata, int len)
 {
 	if(bNFCOpen==FALSE)
 	{
@@ -1074,7 +1077,7 @@ BOOL CDeviceCmd::MIFAREAuth(byte sector, byte keykind, byte* keydata, int len)
 
 	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::MifareAuth, data, sendcmdlen, &CommandData[0], CommandDatalen);
 	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
-	debug->Write(_T("MifareAuth sendcommand"));
+	DebugEditCall(_T("MifareAuth sendcommand"));
 	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
 	DebugEditCall(dt.GetBuffer(0));
 	//1초 대기
@@ -1222,6 +1225,14 @@ BOOL CDeviceCmd::NfcLoop()
 		}break;
 	case PollingEventType_Reader:
 		{
+			if(bMiareRWTime==TRUE)
+			{
+				if(MiareRWTime<=GetTickCount())
+				{
+					bMiareRWTime=FALSE;
+					PostMessage(hWnd, WM_MAINGDICALL, MifareRWTimeOut, NULL);
+				}
+			}
 
 		}break;
 	case PollingEventType_P2p:
@@ -1369,6 +1380,21 @@ BOOL CDeviceCmd::NfcLoop()
 		case ReadReaderVersion:
 			{
 				RespFlag=ReadReaderVersion;
+				RespEvent.SetEvent();
+			}break;
+		case MifareAuth:
+			{
+				RespFlag=MifareAuth;
+				RespEvent.SetEvent();
+			}break;
+		case MifareRead:
+			{
+				RespFlag=MifareRead;
+				RespEvent.SetEvent();
+			}break;
+		case MifareWrite:
+			{
+				RespFlag=MifareWrite;
 				RespEvent.SetEvent();
 			}break;
 		case CrcError:
@@ -1554,6 +1580,17 @@ BOOL CDeviceCmd::DeviceCmdCallMessage(WPARAM wParam)
 				DebugEditCall(_T("P2PServerSet Fiale"));
 			}
 		}break;
+	case MifareRWTimeOut:
+		{
+			if(PollingReStart())
+			{
+				DebugEditCall(_T("ReStart Ok"));
+			}
+			else
+			{
+				DebugEditCall(_T("ReStart Error"));
+			}
+		}break;
 	}
 	return TRUE;
 }
@@ -1635,6 +1672,24 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 			case Mifare1k4k:
 				{
 					DebugEditCall(_T("Mifare1k4k"));
+					if(MIFAREAuth(1, CAQCmdFormat::MIFAREKEY_AKEY, &CAQCmdFormat::MIFAREKEY_NFC_FORUM[0] , 6))
+					{
+						if(MIFARERead(1, 0))
+						{
+							CString dt=_T("ReadData:");
+							dt += CTypeChangHelp::byteToHexbyteValue(RespData, Resplen);
+							DebugEditCall(dt.GetBuffer(0));
+
+							DebugEditCall(_T("Mifare1k4k Read Ok"));
+							bMiareRWTime=TRUE;
+							MiareRWTime=GetTickCount()+READER_MIFARERWTIMEOUT;
+							return;
+						}
+					}
+					if(ModeReset_init()==FALSE)
+					{
+						DebugEditCall(_T("ReStart Error"));
+					}
 				}break;
 			case TypeB:
 				{

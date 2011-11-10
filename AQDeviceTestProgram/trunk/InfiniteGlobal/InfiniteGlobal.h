@@ -33,6 +33,8 @@ enum MyCmdCall{
 	P2PTimeOut = 0x05,
 	//P2P Server(수신) 호출
 	P2PServerSet = 0x06,
+	//Mifare Read Write 완료 타임아웃
+	MifareRWTimeOut = 0x07,
 	//Main Gdi Message Call
 	//tag 전송 완료
 	tagcomplet = 0x10
