@@ -78,11 +78,12 @@ class CDeviceCmd
 		//NFC ReaderMode Event Discovered TargetType
 		enum ReaderModeDiscovered{
 			TypeA=0x01,
-			MifareTag=0x02,
-			TypeB=0x04,
-			Felica=0x08,
-			JewelTopaz=0x10,
-			Iso15693=0x20
+			MifareEtcTag=0x02,
+			Mifare1k4k=0x04,
+			TypeB=0x08,
+			Felica=0x10,
+			JewelTopaz=0x20,
+			Iso15693=0x40
 		};
 		//NFC Mode е╦ют
 		enum EventType{

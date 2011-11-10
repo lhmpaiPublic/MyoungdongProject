@@ -1388,21 +1388,29 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 						}
 					}
 				}break;
-			case MifareTag:
+			case MifareEtcTag:
 				{
+					debug->Write(_T("MifareEtcTag"));
+				}break;
+			case Mifare1k4k:
+				{
+					debug->Write(_T("Mifare1k4k"));
 				}break;
 			case TypeB:
 				{
+					debug->Write(_T("TypeB"));
 				}break;
 			case Felica:
 				{
-
+					debug->Write(_T("Felica"));
 				}break;
 			case JewelTopaz:
 				{
+					debug->Write(_T("JewelTopaz"));
 				}break;
 			case Iso15693:
 				{
+					debug->Write(_T("Iso15693"));
 				}break;
 			}
 		}break;
