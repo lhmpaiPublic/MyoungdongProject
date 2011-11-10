@@ -1683,7 +1683,7 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 			case Iso15693:
 				{
 					debug->Write(_T("Iso15693"));
-				}break
+				}break;
 			}
 		}break;
 	case TargetEventLost:
