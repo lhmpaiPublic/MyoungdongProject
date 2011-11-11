@@ -55,6 +55,12 @@ void CMainGdiDlg::ControlDestroy()
 	MifareSectorEdit.DestroyWindow();
 	//Mifare Block Edit
 	MifareBlockEdit.DestroyWindow();
+	//Mifare Key Type
+	MifareNFCKeyType.DestroyWindow();
+	//Mifare key
+	MifareNFCKey.DestroyWindow();
+	//Mifare Key °ª
+	MifareKeyEdit.DestroyWindow();
 }
 //--------------------------------------------------------------
 //|
@@ -141,15 +147,15 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//DEFAULT COMMAND
 	DefaultCommandText.Create(hWnd, CRect(parentRect.left+260,parentRect.top+ 15, parentRect.left+400, parentRect.top+40),_T("DEFAULT COMMAND"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//Mifare value
-	MifareValue.Create(hWnd, CRect(parentRect.left, parentRect.top+130, parentRect.left+150, parentRect.top+160),_T("MIFAE VALUE"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	MifareValue.Create(hWnd, CRect(parentRect.left, parentRect.top+130, parentRect.left+100, parentRect.top+160),_T("MIFAE VALUE"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//Mifare Sector Num
-	MifareSectorNum.Create(hWnd, CRect(parentRect.left+150, parentRect.top+130, parentRect.left+300, parentRect.top+150),_T("MIFAE SECTOR"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	MifareSectorNum.Create(hWnd, CRect(parentRect.left+100, parentRect.top+130, parentRect.left+200, parentRect.top+150),_T("MIFAE SECTOR"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//Mifare Block Num(0x00~0x03)
-	MifareBlockNum.Create(hWnd, CRect(parentRect.left+300, parentRect.top+130, parentRect.left+450, parentRect.top+150),_T("MIFAE BLOCKNUM"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	MifareBlockNum.Create(hWnd, CRect(parentRect.left+220, parentRect.top+130, parentRect.left+350, parentRect.top+150),_T("MIFAE BLOCKNUM"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//Mifare Key type(Akey Bkey)
-	MifareKeyType.Create(hWnd, CRect(parentRect.left+450, parentRect.top+130, parentRect.left+600, parentRect.top+150),_T("MIFAE KEYTYPE"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	MifareKeyType.Create(hWnd, CRect(parentRect.left+370, parentRect.top+130, parentRect.left+500, parentRect.top+150),_T("MIFAE KEYTYPE"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//Mifare Key
-	MifareKey.Create(hWnd, CRect(parentRect.left+600, parentRect.top+130, parentRect.left+750, parentRect.top+150),_T("MIFAE KEY"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
+	MifareKey.Create(hWnd, CRect(parentRect.left+520, parentRect.top+130, parentRect.left+620, parentRect.top+150),_T("MIFAE KEY : "), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//COMMAND Text
 	CommandEditText.Create(hWnd, CRect(parentRect.left, parentRect.top+50, parentRect.left+80, parentRect.top+80),_T("COMMAND"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	//COMMAND View Text
@@ -169,9 +175,13 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//Edit Style
 	DWORD dwMiareEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|ES_NUMBER ;
 	//COMMAND View Text
-	MifareSectorEdit.Create(hWnd, CRect(parentRect.left+170, parentRect.top+150, parentRect.left+220, parentRect.top+172), _T(""), dwMiareEditStyle, WS_EX_CLIENTEDGE, IDC_SUPERSTATIC);
+	MifareSectorEdit.Create(hWnd, CRect(parentRect.left+100, parentRect.top+150, parentRect.left+150, parentRect.top+172), _T(""), dwMiareEditStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_MIFARESECTOR);
 	//COMMAND View Text
-	MifareBlockEdit.Create(hWnd, CRect(parentRect.left+330, parentRect.top+150, parentRect.left+380, parentRect.top+172), _T(""), dwMiareEditStyle, WS_EX_CLIENTEDGE, IDC_SUPERSTATIC);
+	MifareBlockEdit.Create(hWnd, CRect(parentRect.left+220, parentRect.top+150, parentRect.left+270, parentRect.top+172), _T(""), dwMiareEditStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_MIFAREBLOCK);
+	//Edit Style
+	DWORD dwMiareKeyEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER;
+	//Mifare Key °ª
+	MifareKeyEdit.Create(hWnd, CRect(parentRect.left+620, parentRect.top+125, parentRect.left+900, parentRect.top+147), _T(""), dwMiareKeyEditStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_MIFAREKEYVALUE);
 
 	//Combo Style
 	DWORD dwStyle = WS_VISIBLE|WS_CHILD|WS_BORDER | WS_CLIPCHILDREN | CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED;
@@ -228,6 +238,24 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	NfcCommandFuncList.AddString("NppClient");
 	comFunc.AddTail(CAQCmdFormat::NppClient);
 	NfcCommandFuncList.SetCurSel(0);
+   
+	//Mifare Key Type
+	MifareNFCKeyType.Create(hWnd, CRect(parentRect.left+370, parentRect.top+150, parentRect.left+470, parentRect.top+172), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_MIFAREKEYTYPE );
+	MifareNFCKeyType.SetItemHeight(-1,25);
+	MifareNFCKeyType.AddString("AKey");
+	MifareNFCKeyType.AddString("BKey");
+	MifareNFCKeyType.SetCurSel(0);
+	//Mifare NFC key
+	MifareNFCKey.Create(hWnd, CRect(parentRect.left+520, parentRect.top+150, parentRect.left+720, parentRect.top+172), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_MIFARENFCKEY );
+	MifareNFCKey.SetItemHeight(-1,25);
+	MifareNFCKey.AddString("ApplicationKeyDirectory");
+	MifareNFCKey.AddString("NFCForum");
+	MifareNFCKey.AddString("Default");
+	MifareNFCKey.SetCurSel(0);
+
+	static const byte MIFAREKEY_DEFAULT[6];
+	static const byte MIFAREKEY_MIFARE_APPLICATION_DIRECTORY[6];
+	static const byte MIFAREKEY_NFC_FORUM[6];
 	if(AqDevice.initDevice(hWnd, obj))
 	{
 		LoadCommandData();
@@ -290,6 +318,22 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 			case AqDevice.NfcApduCmdResp:
 				{
 					intlen = commanddata.GetApduCmdData(ndefdefaultcursel, &sendbuffer[0], MAX_COMMANDDATA);
+				}
+				break;
+			case AqDevice.MifareRead:
+				{
+					byte _sector=1;
+					byte _block=0;
+					byte _keytype=CAQCmdFormat::MIFAREKEY_NFC_FORUM;
+					byte _keylen=6;
+					byte _key[6];
+					memcpy(&_key[0], CAQCmdFormat::NFCMIFAREKEY[1], _keylen);
+					AqDevice.MifareSetting(_sector, _block, _keytype, &_key[0], _keylen);
+				}
+				break;
+			case AqDevice.MifareWrite:
+				{
+
 				}
 				break;
 			}

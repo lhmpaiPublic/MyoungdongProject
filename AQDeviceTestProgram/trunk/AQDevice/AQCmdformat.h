@@ -134,12 +134,12 @@ public:
 	//상대(휴대폰) Card Change Command
 	static const CString mode_w_cmd;
 	//NFC Mifare Key 정의
-	static const byte MIFAREKEY_DEFAULT[6];
-	static const byte MIFAREKEY_MIFARE_APPLICATION_DIRECTORY[6];
-	static const byte MIFAREKEY_NFC_FORUM[6];
+	static const byte NFCMIFAREKEY[3][6];
+	static const byte MIFAREKEY_MIFARE_APPLICATION_DIRECTORY;
+	static const byte MIFAREKEY_NFC_FORUM;
+	static const byte MIFAREKEY_DEFAULT;
 	//Mifare key type
-	static const byte MIFAREKEY_AKEY;
-	static const byte MIFAREKEY_BKEY;
+	static const byte MIFAREKEY_ABKEY[2];
 
 	//Crc c 코드
 	static unsigned short UpdateCrc(unsigned char ch, unsigned short* lpwCrc);

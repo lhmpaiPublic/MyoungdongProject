@@ -25,8 +25,13 @@ P2PDeActiveTime(0),
 CmdfuncType(None),
 bNppServerSet(FALSE),
 bMiareRWTime(FALSE),
-MiareRWTime(0)
+MiareRWTime(0),
+MifareSector(0),
+MifareBlock(0),
+MifareKeyType(0),
+MifareKeylen(0)
 {
+	memset(&MifareKey[0], 0x00, 6);
 }
 //--------------------------------------------------------------
 //|
@@ -329,6 +334,14 @@ BOOL CDeviceCmd::NFCClose()
 	}
 	DebugEditCall(_T("NFCClose Faile"));
 	return FALSE;
+}
+void CDeviceCmd::MifareSetting(byte _Sector, byte _Block, byte _keytype, byte* _key, int _keylen)
+{
+	MifareSector=_Sector;
+	MifareBlock=_Block;
+	MifareKeyType=_keytype;
+	MifareKeylen=_keylen;
+	memcpy(&MifareKey[0], _key, _keylen) ;
 }
 //--------------------------------------------------------------
 //|
@@ -1672,19 +1685,30 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 			case Mifare1k4k:
 				{
 					DebugEditCall(_T("Mifare1k4k"));
-					if(MIFAREAuth(1, CAQCmdFormat::MIFAREKEY_AKEY, &CAQCmdFormat::MIFAREKEY_NFC_FORUM[0] , 6))
+					switch(CmdfuncType)
 					{
-						if(MIFARERead(1, 0))
+					case MifareRead:
 						{
-							CString dt=_T("ReadData:");
-							dt += CTypeChangHelp::byteToHexbyteValue(RespData, Resplen);
-							DebugEditCall(dt.GetBuffer(0));
+							if(MifareKeylen>0 && MIFAREAuth(MifareSector, CAQCmdFormat::MIFAREKEY_ABKEY[MifareKeyType], &MifareKey[0], MifareKeylen))
+							{
+								if(MIFARERead(MifareSector, MifareBlock))
+								{
+									CString dt=_T("ReadData:");
+									dt += CTypeChangHelp::byteToHexbyteValue(RespData, Resplen);
+									DebugEditCall(dt.GetBuffer(0));
 
-							DebugEditCall(_T("Mifare1k4k Read Ok"));
-							bMiareRWTime=TRUE;
-							MiareRWTime=GetTickCount()+READER_MIFARERWTIMEOUT;
-							return;
+									DebugEditCall(_T("Mifare1k4k Read Ok"));
+									bMiareRWTime=TRUE;
+									MiareRWTime=GetTickCount()+READER_MIFARERWTIMEOUT;
+									return;
+								}
+							}
 						}
+						break;
+					case MifareWrite:
+						{
+
+						}break;
 					}
 					if(ModeReset_init()==FALSE)
 					{

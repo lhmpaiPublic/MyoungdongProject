@@ -78,12 +78,18 @@ public:
 	CSuperEditImpl MifareSectorEdit;
 	//Mifare Block Edit
 	CSuperEditImpl MifareBlockEdit;
+	//Mifare Key Edit
+	CSuperEditImpl MifareKeyEdit;
 	//NFC Mode List
 	CSuperCombo NfcModeList;
 	//NFC Type List
 	CSuperCombo NfcTypeList;
 	//NFC Command Func
 	CSuperCombo NfcCommandFuncList;
+	//Mifare Key Type
+	CSuperCombo MifareNFCKeyType;
+	//Mifare key
+	CSuperCombo MifareNFCKey;
 
 	//Ndef Default List
 	CSuperCombo NdefDefaultList;
