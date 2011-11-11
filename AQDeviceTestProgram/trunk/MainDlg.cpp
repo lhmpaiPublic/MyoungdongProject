@@ -61,7 +61,7 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 	//화면 전체 크기를 얻는다
 	int iX  = GetSystemMetrics(SM_CXSCREEN);
 	int iY  = GetSystemMetrics(SM_CYSCREEN);
-	SetWindowPos(NULL,0,0,iX-800, iY-600,SWP_SHOWWINDOW|SWP_NOMOVE);
+	SetWindowPos(NULL,0,0,1120, 480,SWP_SHOWWINDOW|SWP_NOMOVE);
 	CenterWindow();
 	//=============================================
 	// 오브젝트 생성
