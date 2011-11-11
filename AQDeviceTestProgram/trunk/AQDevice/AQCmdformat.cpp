@@ -131,12 +131,14 @@ const byte CAQCmdFormat::CardEvent_Transaction = 0x15;
 const CString CAQCmdFormat::mau = "00A404000BD4100000004151436F0001";
 const CString CAQCmdFormat::mode_w_cmd = "00F10100020202";
 //Mifare key
-const byte CAQCmdFormat::NFCMIFAREKEY[3][6] = {{0xFF,0xFF,0xFF,0xFF,0xFF,0xFF},{0xA0,0xA1,0xA2,0xA3,0xA4,0xA5},{0xD3,0xF7,0xD3,0xF7,0xD3,0xF7}};
-const byte CAQCmdFormat::MIFAREKEY_MIFARE_APPLICATION_DIRECTORY = 0x00;
-const byte CAQCmdFormat::MIFAREKEY_NFC_FORUM = 0x01;
-const byte CAQCmdFormat::MIFAREKEY_DEFAULT = 0x02;
+const byte CAQCmdFormat::NFCMIFAREKEY[3][6] = {{0xD3,0xF7,0xD3,0xF7,0xD3,0xF7},{0xFF,0xFF,0xFF,0xFF,0xFF,0xFF}, {0xA0,0xA1,0xA2,0xA3,0xA4,0xA5}};
+const byte CAQCmdFormat::MIFAREKEY_NFC_FORUM = 0x00;
+const byte CAQCmdFormat::MIFAREKEY_DEFAULT = 0x01;
+const byte CAQCmdFormat::MIFAREKEY_MIFARE_APPLICATION_DIRECTORY = 0x02;
 
 //Mifare key type
+const byte CAQCmdFormat::MIFAREKEY_ATYPE=0x00;
+const byte CAQCmdFormat::MIFAREKEY_BTYPE=0x01;
 const byte CAQCmdFormat::MIFAREKEY_ABKEY[2]={0x80, 0x08};
 
 unsigned short CAQCmdFormat::UpdateCrc(unsigned char ch, unsigned short* lpwCrc)

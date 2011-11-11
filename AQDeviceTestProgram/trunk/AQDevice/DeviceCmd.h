@@ -53,7 +53,6 @@ public:
 		ReadReaderVersion = 0x99,
 		None = 0xFF
 	};
-private:
 	//NFC 상태 플래그
 	//폴링 스타트 Data
 	//Tyep Value
@@ -130,6 +129,7 @@ private:
 		FieldOff = 0x14,
 		Transaction = 0x15
 	};
+private:
 	//NFC Open fd
 	byte nfcopenfd;
 	//시리얼 통신 클래스
@@ -289,6 +289,6 @@ public:
 	//Data Write 함수
 	BOOL MIFAREWrite(byte sector, byte blocknum, byte* _data, int len);
 	//
-	void MifareSetting(byte _Sector, byte _Block, byte _keytype, byte* _key, int _keylen);
+	void MifareSetting(byte _Sector, byte _Block, byte _keytype, const byte* _key, int _keylen);
 };
 #endif// __DEVICECMD_74F736E25AB94b5dA789E4730F58F2A1_H__

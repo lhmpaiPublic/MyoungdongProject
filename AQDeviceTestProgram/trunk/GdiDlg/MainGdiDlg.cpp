@@ -237,7 +237,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	comFunc.AddTail(CAQCmdFormat::NppServer);
 	NfcCommandFuncList.AddString("NppClient");
 	comFunc.AddTail(CAQCmdFormat::NppClient);
-	NfcCommandFuncList.SetCurSel(0);
+	NfcCommandFuncList.SetCurSel(2);
    
 	//Mifare Key Type
 	MifareNFCKeyType.Create(hWnd, CRect(parentRect.left+370, parentRect.top+150, parentRect.left+470, parentRect.top+172), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_MIFAREKEYTYPE );
@@ -248,14 +248,17 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	//Mifare NFC key
 	MifareNFCKey.Create(hWnd, CRect(parentRect.left+520, parentRect.top+150, parentRect.left+720, parentRect.top+172), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_MIFARENFCKEY );
 	MifareNFCKey.SetItemHeight(-1,25);
-	MifareNFCKey.AddString("ApplicationKeyDirectory");
 	MifareNFCKey.AddString("NFCForum");
 	MifareNFCKey.AddString("Default");
+	MifareNFCKey.AddString("ApplicationKeyDirectory");
 	MifareNFCKey.SetCurSel(0);
 
-	static const byte MIFAREKEY_DEFAULT[6];
-	static const byte MIFAREKEY_MIFARE_APPLICATION_DIRECTORY[6];
-	static const byte MIFAREKEY_NFC_FORUM[6];
+	byte _keylen=6;
+	byte _key[6];
+	memcpy(&_key[0], &CAQCmdFormat::NFCMIFAREKEY[MifareNFCKey.GetCurSel()][0], _keylen);
+	CString dt = CTypeChangHelp::byteToHexbyteValue(&_key[0], _keylen);
+	MifareKeyEdit.SetWindowText(dt);
+
 	if(AqDevice.initDevice(hWnd, obj))
 	{
 		LoadCommandData();
@@ -322,13 +325,24 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 				break;
 			case AqDevice.MifareRead:
 				{
-					byte _sector=1;
-					byte _block=0;
-					byte _keytype=CAQCmdFormat::MIFAREKEY_NFC_FORUM;
+					CString sectorstring="1";
+					CString blockstring="0";
+					CString keystrng = "";
+					//Sector 범위
+					if(MifareSectorEdit.GetWindowTextLength()<=2)
+						MifareSectorEdit.GetWindowText(sectorstring);
+					//블록 범위는 0x00~0x03(1K) or 4K
+					if(MifareBlockEdit.GetWindowTextLength()<=2)
+						MifareBlockEdit.GetWindowText(blockstring);
+					//키 스트링 값
+					MifareKeyEdit.GetWindowText(keystrng);
+
+					byte _sector=_ttoi(sectorstring)&0xFF;
+					byte _block=_ttoi(blockstring)&0x0F;
 					byte _keylen=6;
 					byte _key[6];
-					memcpy(&_key[0], CAQCmdFormat::NFCMIFAREKEY[1], _keylen);
-					AqDevice.MifareSetting(_sector, _block, _keytype, &_key[0], _keylen);
+					_keylen = CTypeChangHelp::ChangeHexCord(keystrng, &_key[0], _keylen);
+					AqDevice.MifareSetting(_sector, _block, MifareNFCKeyType.GetCurSel(), &_key[0] , _keylen);
 				}
 				break;
 			case AqDevice.MifareWrite:
@@ -402,7 +416,7 @@ BOOL CMainGdiDlg::UserMessage(UINT uMsg, WPARAM wParam, LPARAM lParam)
 				break;
 			case NdefEdit:
 				{
-					CommandEdit.MultiAddText(vc_b);
+					CommandEdit.SetWindowText(vc_b);
 				}
 				break;
 			}
@@ -446,6 +460,21 @@ BOOL CMainGdiDlg::ControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl
 					NfcTypeList.ResetContent();
 					cmdlist.GetCmdNameCombo(cursel, &NfcTypeList);
 					NfcTypeList.SetCurSel(0);
+					switch(cursel)
+					{
+						case AqDevice.PollingEventType_Reader:
+							{
+								NfcCommandFuncList.SetCurSel(2);
+							}break;
+						case AqDevice.PollingEventType_P2p:
+							{
+								NfcCommandFuncList.SetCurSel(10);
+							}break;
+						case AqDevice.PollingEventType_Card:
+							{
+								NfcCommandFuncList.SetCurSel(0);
+							}break;
+					}
 				}break;
 			case IDC_SUPERCOMBO_NDEFDEFAULTDATA:
 				{
@@ -473,6 +502,14 @@ BOOL CMainGdiDlg::ControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl
 					AqDevice.SetNFCCommandData(sendbuffer, intlen);
 				}
 				break;
+			case IDC_SUPERCOMBO_MIFARENFCKEY:
+				{
+					byte _keylen=6;
+					byte _key[6];
+					memcpy(&_key[0], &CAQCmdFormat::NFCMIFAREKEY[MifareNFCKey.GetCurSel()][0], _keylen);
+					CString dt = CTypeChangHelp::byteToHexbyteValue(&_key[0], _keylen);
+					MifareKeyEdit.SetWindowText(dt);
+				}break;
 			}
 
 		}break;

@@ -335,7 +335,7 @@ BOOL CDeviceCmd::NFCClose()
 	DebugEditCall(_T("NFCClose Faile"));
 	return FALSE;
 }
-void CDeviceCmd::MifareSetting(byte _Sector, byte _Block, byte _keytype, byte* _key, int _keylen)
+void CDeviceCmd::MifareSetting(byte _Sector, byte _Block, byte _keytype, const byte* _key, int _keylen)
 {
 	MifareSector=_Sector;
 	MifareBlock=_Block;
@@ -1693,7 +1693,7 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 							{
 								if(MIFARERead(MifareSector, MifareBlock))
 								{
-									CString dt=_T("ReadData:");
+									CString dt=_T("Mifare ReadData => ");
 									dt += CTypeChangHelp::byteToHexbyteValue(RespData, Resplen);
 									DebugEditCall(dt.GetBuffer(0));
 

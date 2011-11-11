@@ -135,10 +135,12 @@ public:
 	static const CString mode_w_cmd;
 	//NFC Mifare Key 정의
 	static const byte NFCMIFAREKEY[3][6];
-	static const byte MIFAREKEY_MIFARE_APPLICATION_DIRECTORY;
 	static const byte MIFAREKEY_NFC_FORUM;
 	static const byte MIFAREKEY_DEFAULT;
+	static const byte MIFAREKEY_MIFARE_APPLICATION_DIRECTORY;
 	//Mifare key type
+	static const byte MIFAREKEY_ATYPE;
+	static const byte MIFAREKEY_BTYPE;
 	static const byte MIFAREKEY_ABKEY[2];
 
 	//Crc c 코드
