@@ -8,6 +8,8 @@
 //---------------------------------------------------------------
 //Apud header(Apdu command 함수 호출 시 연결
 const byte CAtlmapNfcData::NfcApduCmdHeader[4]={0x00, 0xDC, 0x04, 0x00};
+//Mifare Data 해더
+const byte CAtlmapNfcData::NfcMifareHeader[1]={0x03};
 //--------------------------------------------------------------
 //|
 //|생성자
@@ -117,6 +119,28 @@ int CAtlmapNfcData::GetApduCmdData(int name, byte* data, int datalen)
 		data[datalen++]=dt.datalen&0xFF;
 		memcpy(&data[datalen], &dt.data[0], dt.datalen);
 		datalen += dt.datalen;
+		return datalen;
+	}
+	return 0;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+int CAtlmapNfcData::GetMifareData(int name, byte* data, int datalen)
+{
+	if(storage.IsEmpty()) return 0;
+	Data dt;
+	if(storage.Lookup(name, dt))
+	{
+		datalen=0;
+		memcpy(&data[datalen], &NfcMifareHeader[0], 1);
+		datalen+=1;
+		data[datalen++]=dt.datalen&0xFF;
+		memcpy(&data[datalen], &dt.data[0], dt.datalen);
+		datalen += dt.datalen;
+		data[datalen++]=0xFE; //Mifare 끝
 		return datalen;
 	}
 	return 0;

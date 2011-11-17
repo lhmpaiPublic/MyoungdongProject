@@ -54,6 +54,8 @@ public:
 	//
 	static byte* makePayloadData(CString key, CString uridata, byte* NfcParserData, int& NfcParserDatalen);
 	//
-	static int makeMifareData(CString key, CString uridata, byte* NfcParserData, int& NfcParserDatalen);
+	static int makeUriBaseData(CString key, CString uridata, byte* NfcParserData, int& NfcParserDatalen);
+	//Mifare data
+	static int makeMifareWriteData(CString key, CString uridata, byte* NfcParserData, int& NfcParserDatalen);
 };
 #endif //__NFCURIRECORD_74F736E25AB94b5dA789E4730F58F2A1_H__

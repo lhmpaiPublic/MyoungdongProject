@@ -8,6 +8,9 @@
 
 class CMainGdiDlg : public IMainGdiDlg
 {
+	//
+	CNfcUriRecord st;
+	//
 	CAtlListAqCmd cmdlist;
 	//aq 디바이스
 	CDeviceCmd AqDevice;

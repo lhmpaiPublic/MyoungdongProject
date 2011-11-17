@@ -102,6 +102,7 @@ BOOL CDeviceCmd::initDevice(HWND _hWnd, IMyObject* _obj)
 void CDeviceCmd::SetNFCCommandData(byte* senddata, int len)
 {
 	//보낼 데이터(Tag data
+	ZeroMemory(&sendtagdatabuffer[0], MAX_COMMANDDATA);
 	memcpy(&sendtagdatabuffer[0], senddata, len);
 	//보낼 데이터 길이
 	sendtagdatabufferlen=len;
@@ -1168,7 +1169,7 @@ BOOL CDeviceCmd::MIFAREWrite(byte sector, byte blocknum, byte* _data, int len)
 
 	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::MifareWrite, data, sendcmdlen, &CommandData[0], CommandDatalen);
 	int sendsize = nfcserial.SendData(CommandData, CommandDatalen);
-	debug->Write(_T("MifareWrite sendcommand"));
+	DebugEditCall(_T("MifareWrite sendcommand"));
 	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
 	DebugEditCall(dt.GetBuffer(0));
 	//1초 대기
@@ -1707,7 +1708,23 @@ void CDeviceCmd::ReaderEventMessage(byte* data, int len)
 						break;
 					case MifareWrite:
 						{
-
+							if(MifareKeylen>0 && MIFAREAuth(MifareSector, CAQCmdFormat::MIFAREKEY_ABKEY[MifareKeyType], &MifareKey[0], MifareKeylen))
+							{
+								sendtagdatabuffer, sendtagdatabufferlen;
+								if(sendtagdatabufferlen>46)
+								{
+									DebugEditCall(_T("Write data overflow"));
+									return;
+								}
+								for (int block = 0, sddt = 0; block < 3; block++, sddt+=16)
+								{
+									if(MIFAREWrite(MifareSector, block, &sendtagdatabuffer[sddt], 16)==FALSE)
+									{
+										DebugEditCall(_T("Write FAILE"));
+										break;
+									}
+								}
+							}
 						}break;
 					}
 					if(ModeReset_init()==FALSE)

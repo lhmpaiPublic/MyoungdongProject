@@ -10,6 +10,7 @@ class CAtlmapNfcData
 {
 	//Apud header
 	static const byte NfcApduCmdHeader[4];
+	static const byte NfcMifareHeader[1];
 	struct Data 
 	{
 		int datalen;
@@ -35,5 +36,7 @@ public:
 	int GetApduCmdData(int name, byte* data, int datalen);
 	//
 	int GetNdefData(int name, byte* data, int datalen);
+	//Mifare Data 만들기 함수
+	int GetMifareData(int name, byte* data, int datalen);
 };
 #endif// __ATLMAPNFCDATA_B7A15A9D01DC403996FC45F7F92F52D3_H__

@@ -162,7 +162,7 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	CommandListViewEditText.Create(hWnd, CRect(parentRect.left, parentRect.bottom-230, parentRect.left+200, parentRect.bottom-210),_T("COMMAND VIEW"), WS_CHILD | WS_VISIBLE , 0, IDC_SUPERSTATIC);
 	
 	DWORD dwEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_VSCROLL|ES_MULTILINE;;
-	//COMMAND
+	//COMMAND String
 	CommandValueStringEdit.Create(hWnd, CRect(parentRect.left+80, parentRect.top+40, parentRect.right-100, parentRect.top+80), _T(""), dwEditStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_COMMANDAPDUSTRING);
 	//Edit Style
 	//DWORD dwEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|WS_HSCROLL|ES_MULTILINE;;
@@ -176,8 +176,10 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	DWORD dwMiareEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER|ES_NUMBER ;
 	//COMMAND View Text
 	MifareSectorEdit.Create(hWnd, CRect(parentRect.left+100, parentRect.top+150, parentRect.left+150, parentRect.top+172), _T(""), dwMiareEditStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_MIFARESECTOR);
+	MifareSectorEdit.SetWindowText("1");
 	//COMMAND View Text
 	MifareBlockEdit.Create(hWnd, CRect(parentRect.left+220, parentRect.top+150, parentRect.left+270, parentRect.top+172), _T(""), dwMiareEditStyle, WS_EX_CLIENTEDGE, IDC_SUPEREDIT_MIFAREBLOCK);
+	MifareBlockEdit.SetWindowText("0");
 	//Edit Style
 	DWORD dwMiareKeyEditStyle = WS_VISIBLE|WS_CHILD|WS_BORDER;
 	//Mifare Key 값
@@ -206,6 +208,8 @@ void CMainGdiDlg::initDlg(HWND _hWnd)
 	NdefDefaultList.AddString("Video1");
 	NdefDefaultList.AddString("Video2");
 	NdefDefaultList.AddString("Video3");
+	NdefDefaultList.AddString("imyq");
+	NdefDefaultList.AddString("smartaq");
 	NdefDefaultList.SetCurSel(0);
 
 	NfcTypeList.Create(hWnd, CRect(parentRect.left+200, parentRect.bottom-270, parentRect.left+400, parentRect.bottom-245), _T(""), dwStyle,NULL, IDC_SUPERCOMBO_NFCPOLLINGTYPE );
@@ -347,11 +351,32 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 				break;
 			case AqDevice.MifareWrite:
 				{
+					intlen = commanddata.GetMifareData(ndefdefaultcursel, &sendbuffer[0], MAX_COMMANDDATA);
+					CString sectorstring="1";
+					CString blockstring="0";
+					CString keystrng = "";
+					//Sector 범위
+					if(MifareSectorEdit.GetWindowTextLength()<=2)
+						MifareSectorEdit.GetWindowText(sectorstring);
+					//블록 범위는 0x00~0x03(1K) or 4K
+					if(MifareBlockEdit.GetWindowTextLength()<=2)
+						MifareBlockEdit.GetWindowText(blockstring);
+					//키 스트링 값
+					MifareKeyEdit.GetWindowText(keystrng);
 
+					byte _sector=_ttoi(sectorstring)&0xFF;
+					byte _block=_ttoi(blockstring)&0x0F;
+					byte _keylen=6;
+					byte _key[6];
+					_keylen = CTypeChangHelp::ChangeHexCord(keystrng, &_key[0], _keylen);
+					AqDevice.MifareSetting(_sector, _block, MifareNFCKeyType.GetCurSel(), &_key[0] , _keylen);
 				}
 				break;
 			}
-			AqDevice.SetNFCCommandData(sendbuffer, intlen);
+			if(intlen>0)
+			{
+				AqDevice.SetNFCCommandData(sendbuffer, intlen);
+			}
 
 		}break;
 	case IDC_SUPERBUTTON_POLLINGLOOPSTOP:
@@ -361,6 +386,32 @@ BOOL CMainGdiDlg::ButtonClickedMessage(UINT uNotifyCode, int nID)
 		}break;
 	case IDC_SUPERBUTTON_CMDMAKE:
 		{
+			//func type
+			int functype = comFunc.GetAt(comFunc.FindIndex(NfcCommandFuncList.GetCurSel()));
+			byte sendbuffer[MAX_COMMANDDATA];
+			int intlen=0;
+			switch(functype)
+			{
+			case AqDevice.MifareWrite:
+				{
+					if(CommandValueStringEdit.GetWindowTextLength()>0)
+					{
+						CString cmdString;
+						CommandValueStringEdit.GetWindowText(cmdString);
+						CNfcUriRecord::makeMifareWriteData("http://", cmdString, sendbuffer, intlen);
+					}
+					
+				}
+				break;
+			case AqDevice.NfcApduCmdResp:
+				{
+				}
+				break;
+			}
+			if(intlen>0)
+			{
+				AqDevice.SetNFCCommandData(sendbuffer, intlen);
+			}
 		}break;
 	}
 	return b;
@@ -484,7 +535,7 @@ BOOL CMainGdiDlg::ControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl
 					//func type
 					int functype = comFunc.GetAt(comFunc.FindIndex(NfcCommandFuncList.GetCurSel()));
 					byte sendbuffer[MAX_COMMANDDATA];
-					int intlen;
+					int intlen=0;
 					switch(functype)
 					{
 					case AqDevice.NdefDataWrite:
@@ -498,8 +549,16 @@ BOOL CMainGdiDlg::ControlNotifyMessage(UINT uNotifyCode, int nID, CWindow wndCtl
 							intlen = commanddata.GetApduCmdData(ndefdefaultcursel, &sendbuffer[0], MAX_COMMANDDATA);
 						}
 						break;
+					case AqDevice.MifareWrite:
+						{
+							intlen = commanddata.GetMifareData(ndefdefaultcursel, &sendbuffer[0], MAX_COMMANDDATA);
+						}
+						break;
 					}
-					AqDevice.SetNFCCommandData(sendbuffer, intlen);
+					if(intlen>0)
+					{
+						AqDevice.SetNFCCommandData(sendbuffer, intlen);
+					}
 				}
 				break;
 			case IDC_SUPERCOMBO_MIFARENFCKEY:
@@ -617,13 +676,10 @@ void CMainGdiDlg::LoadCommandData()
 	commanddata.AddData(9, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	CNfcUriRecord::makePayloadData("http://", "http://www.imyq.co.kr", &apdu[0], apdulen);
+	CNfcUriRecord::makeUriBaseData("http://", "http://www.imyq.co.kr", &apdu[0], apdulen);
 	commanddata.AddData(10, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("video:베스킨라빈스31;http://121.254.234.134/p/BaskinRobbins.html", apdu, apdulen);
-	urilen = MAX_COMMANDDATA-apdulen;
-	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
-	apdulen+=urilen;
+	CNfcUriRecord::makeUriBaseData("http://", "http://smartaq.com", apdu, apdulen);
 	commanddata.AddData(11, apdu, apdulen);
 }

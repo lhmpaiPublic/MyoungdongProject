@@ -67,7 +67,7 @@ const byte CNfcUriRecord::Uri_Well_Knownlast_Header=0x51;
 //Type Length
 const byte CNfcUriRecord::Uri_Well_Known_TypeLength=0x01;
 //Payload Type "U"
-const byte CNfcUriRecord::Rtd_Uri_PayloadType[1]={0x55};
+const byte CNfcUriRecord::Rtd_Uri_PayloadType[1]={0x55}; //
 //Mifare 정의
 //Data Start
 const byte CNfcUriRecord::MifareUri_Start=0x03;
@@ -137,6 +137,7 @@ BOOL CNfcUriRecord::GetCmd(CString _cmdName, byte& _cmd)
 		_cmd = storage.GetAt(pos).cmd;
 		b=TRUE;
 	}	
+	else{_cmd=0x00;}
 	return b;
 }
 //--------------------------------------------------------------
@@ -144,15 +145,11 @@ BOOL CNfcUriRecord::GetCmd(CString _cmdName, byte& _cmd)
 //| Payload 만들기
 //|
 //---------------------------------------------------------------
-int CNfcUriRecord::makeMifareData(CString key, CString uridata, byte* NfcParserData, int& NfcParserDatalen)
+int CNfcUriRecord::makeUriBaseData(CString key, CString uridata, byte* NfcParserData, int& NfcParserDatalen)
 {
 	//배열 초기화
 	memset(NfcParserData, NULL, NfcParserDatalen);
-	NfcParserDatalen=2;
-	//Mifare 데이터 시작
-	NfcParserData[0]=MifareUri_Start;
-	//길이
-	//NfcParserData[1]=FE 전까지 길이 마지막에 추가;
+	NfcParserDatalen=0;
 	//Mifare Header
 	NfcParserData[NfcParserDatalen++]=MifareUri_Well_Knownbase_Header;
 	//type 0x55 "U" 길이
@@ -171,9 +168,25 @@ int CNfcUriRecord::makeMifareData(CString key, CString uridata, byte* NfcParserD
 	//키값 뒤의 데이터 추가
 	memcpy(&NfcParserData[NfcParserDatalen], uridata.GetBuffer()+key.GetLength(), payloadlen);
 	NfcParserDatalen += payloadlen;
-	NfcParserData[NfcParserDatalen]=MifareUri_End;
-	NfcParserDatalen += 1;
-	//길이
-	NfcParserData[1]=(NfcParserDatalen-3)&0xFF;
+	return NfcParserDatalen;
+}
+//--------------------------------------------------------------
+//|
+//| Mifare Data 만들기
+//|
+//---------------------------------------------------------------
+int CNfcUriRecord::makeMifareWriteData(CString key, CString uridata, byte* NfcParserData, int& NfcParserDatalen)
+{
+	byte apdu[MAX_COMMANDDATA];
+	int apdulen = MAX_COMMANDDATA;
+	makeUriBaseData(key, uridata, apdu, apdulen);
+	//배열 초기화
+	memset(NfcParserData, NULL, NfcParserDatalen);
+	NfcParserDatalen=0;
+	NfcParserData[NfcParserDatalen++]=0x03;
+	NfcParserData[NfcParserDatalen++]=apdulen&0xFF;
+	memcpy(&NfcParserData[NfcParserDatalen], &apdu[0], apdulen);
+	NfcParserDatalen += apdulen;
+	NfcParserData[NfcParserDatalen++]=0xFE; //Mifare 끝
 	return NfcParserDatalen;
 }
