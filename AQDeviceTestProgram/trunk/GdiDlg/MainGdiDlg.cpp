@@ -615,4 +615,15 @@ void CMainGdiDlg::LoadCommandData()
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(9, apdu, apdulen);
+
+	apdulen = MAX_COMMANDDATA;
+	CNfcUriRecord::makePayloadData("http://", "http://www.imyq.co.kr", &apdu[0], apdulen);
+	commanddata.AddData(10, apdu, apdulen);
+
+	apdulen = MAX_COMMANDDATA;
+	ContentsMallRecord::makePayloadData("video:베스킨라빈스31;http://121.254.234.134/p/BaskinRobbins.html", apdu, apdulen);
+	urilen = MAX_COMMANDDATA-apdulen;
+	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
+	apdulen+=urilen;
+	commanddata.AddData(11, apdu, apdulen);
 }

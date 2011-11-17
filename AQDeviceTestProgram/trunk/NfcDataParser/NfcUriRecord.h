@@ -36,12 +36,24 @@ public:
 	static BOOL GetCmd(CString _cmdName, byte& _cmd);
 
 	//Header D2
-	static const byte Uri_Well_Known_Header;
+	static const byte Uri_Well_Knownbase_Header;
+	//Header 51
+	static const byte Uri_Well_Knownlast_Header;
 	//Type Length
 	static const byte Uri_Well_Known_TypeLength;
 	//Payload Type aqcoupon
 	static const byte Rtd_Uri_PayloadType[1];
+
+	//Mifare Á¤ÀÇ
+	//Data Start
+	static const byte MifareUri_Start;
+	//Header D1
+	static const byte MifareUri_Well_Knownbase_Header;
+	//Data End 
+	static const byte MifareUri_End;
 	//
 	static byte* makePayloadData(CString key, CString uridata, byte* NfcParserData, int& NfcParserDatalen);
+	//
+	static int makeMifareData(CString key, CString uridata, byte* NfcParserData, int& NfcParserDatalen);
 };
 #endif //__NFCURIRECORD_74F736E25AB94b5dA789E4730F58F2A1_H__
