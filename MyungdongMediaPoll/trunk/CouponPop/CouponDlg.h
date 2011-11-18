@@ -4,7 +4,7 @@
 
 #pragma once
 
-#define COUPONDLGTHREAD_LOOPTIME 50
+#define COUPONDLGTHREAD_LOOPTIME 25
 class CCouponDlg : public CDialogImpl<CCouponDlg>, public CMessageFilter
 {
 	DWORD aniFlag;
