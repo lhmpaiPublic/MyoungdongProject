@@ -645,7 +645,7 @@ void CSuperButton::SetChangeYPos(HDWP _hdwp)
 	{
 		ypos=Height*3;
 	}
-	DeferWindowPos(_hdwp, HWND_TOP,xpos,ypos, width, Height,SWP_NOSIZE);
+	//DeferWindowPos(_hdwp, HWND_TOP,xpos,ypos, width, Height,SWP_NOSIZE);
 	//MoveWindow(xpos,ypos, width, Height,TRUE);
 }
 //
@@ -658,7 +658,7 @@ BOOL CSuperButton::MoveYAnimation(HDWP _hdwp, int& ymove)
 		b = TRUE;
 	}
 	//MoveWindow(xpos, ypos-ymove, width, Height,TRUE);
-	DeferWindowPos(_hdwp, HWND_TOP,xpos, ypos-ymove, width, Height,SWP_NOSIZE);
+	DeferWindowPos(_hdwp, HWND_TOP,xpos, ypos-ymove, width, Height,SWP_NOSIZE|SWP_NOOWNERZORDER);
 	return b;
 }
 #endif //WINCE
