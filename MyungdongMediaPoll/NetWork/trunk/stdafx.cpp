@@ -8,3 +8,6 @@
 #include <atlimpl.cpp>
 #endif //(_ATL_VER < 0x0700)
 
+#pragma comment(lib, "Wlanapi.lib")
+#pragma comment(lib, "Ws2_32.lib")
+

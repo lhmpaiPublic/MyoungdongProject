@@ -6,9 +6,9 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-#define MAX_COMMANDDATA 512
-#define THREAD_LOOPTIME 200
-#define POLLINGSTARTLEN 3
+//#define MAX_COMMANDDATA 512
+//#define THREAD_LOOPTIME 200
+//#define POLLINGSTARTLEN 3
 class CDeviceCmd
 {
 	CNfcUriRecord st;

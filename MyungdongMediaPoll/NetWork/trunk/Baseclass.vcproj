@@ -1041,6 +1041,10 @@
 				Name="Header Files"
 				>
 				<File
+					RelativePath=".\Storage\AtlListAqCmd.h"
+					>
+				</File>
+				<File
 					RelativePath=".\Storage\AtlmapNfcData.h"
 					>
 				</File>
@@ -1056,6 +1060,10 @@
 			<Filter
 				Name="Source Files"
 				>
+				<File
+					RelativePath=".\Storage\AtlListAqCmd.cpp"
+					>
+				</File>
 				<File
 					RelativePath=".\Storage\AtlmapNfcData.cpp"
 					>

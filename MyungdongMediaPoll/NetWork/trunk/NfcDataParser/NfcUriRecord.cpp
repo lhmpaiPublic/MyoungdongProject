@@ -60,12 +60,21 @@ CNfcUriRecord::~CNfcUriRecord(void)
 //---------------------------------------------------------------
 //Uri
 CAtlList<CNfcUriRecord::mItem,CNfcUriRecord::MyTraits> CNfcUriRecord::storage;
-//Header D2
-const byte CNfcUriRecord::Uri_Well_Known_Header=0x51;
+//Header D2(기본 : 데이터 시작 끝 Well_Known)
+const byte CNfcUriRecord::Uri_Well_Knownbase_Header=0xD2;
+//Well_Known 마지막 데이터 해더
+const byte CNfcUriRecord::Uri_Well_Knownlast_Header=0x51;
 //Type Length
 const byte CNfcUriRecord::Uri_Well_Known_TypeLength=0x01;
 //Payload Type "U"
-const byte CNfcUriRecord::Rtd_Uri_PayloadType[1]={0x55};
+const byte CNfcUriRecord::Rtd_Uri_PayloadType[1]={0x55}; //
+//Mifare 정의
+//Data Start
+const byte CNfcUriRecord::MifareUri_Start=0x03;
+//Header D1
+const byte CNfcUriRecord::MifareUri_Well_Knownbase_Header=0xD1;
+//Data End 
+const byte CNfcUriRecord::MifareUri_End=0xFE;
 
 //--------------------------------------------------------------
 //|
@@ -78,7 +87,7 @@ byte* CNfcUriRecord::makePayloadData(CString key, CString uridata, byte* NfcPars
 	memset(NfcParserData, NULL, NfcParserDatalen);
 	NfcParserDatalen=0;
 	//header 51 TNF_WELL_KNOWN 마지막 데이터
-	NfcParserData[NfcParserDatalen++]=Uri_Well_Known_Header;
+	NfcParserData[NfcParserDatalen++]=Uri_Well_Knownlast_Header;
 	//type 0x55 "U" 길이
 	NfcParserData[NfcParserDatalen++]=Uri_Well_Known_TypeLength;
 	//http://www. 키 변환Uri
@@ -128,5 +137,56 @@ BOOL CNfcUriRecord::GetCmd(CString _cmdName, byte& _cmd)
 		_cmd = storage.GetAt(pos).cmd;
 		b=TRUE;
 	}	
+	else{_cmd=0x00;}
 	return b;
+}
+//--------------------------------------------------------------
+//|
+//| Payload 만들기
+//|
+//---------------------------------------------------------------
+int CNfcUriRecord::makeUriBaseData(CString key, CString uridata, byte* NfcParserData, int& NfcParserDatalen)
+{
+	//배열 초기화
+	memset(NfcParserData, NULL, NfcParserDatalen);
+	NfcParserDatalen=0;
+	//Mifare Header
+	NfcParserData[NfcParserDatalen++]=MifareUri_Well_Knownbase_Header;
+	//type 0x55 "U" 길이
+	NfcParserData[NfcParserDatalen++]=Uri_Well_Known_TypeLength;
+	//http://,  키 변환Uri
+	int payloadlen = uridata.GetLength()-key.GetLength();
+	//key값 1바이트 
+	NfcParserData[NfcParserDatalen++]=(1+payloadlen)&0xFF;
+	//"U" RTD_URI type
+	memcpy(&NfcParserData[NfcParserDatalen], &Rtd_Uri_PayloadType[0], Uri_Well_Known_TypeLength);
+	NfcParserDatalen+=Uri_Well_Known_TypeLength;
+	//key 값을 byte 값으로 대체
+	byte _cmd;
+	GetCmd(key, _cmd);
+	NfcParserData[NfcParserDatalen++]=_cmd;
+	//키값 뒤의 데이터 추가
+	memcpy(&NfcParserData[NfcParserDatalen], uridata.GetBuffer()+key.GetLength(), payloadlen);
+	NfcParserDatalen += payloadlen;
+	return NfcParserDatalen;
+}
+//--------------------------------------------------------------
+//|
+//| Mifare Data 만들기
+//|
+//---------------------------------------------------------------
+int CNfcUriRecord::makeMifareWriteData(CString key, CString uridata, byte* NfcParserData, int& NfcParserDatalen)
+{
+	byte apdu[MAX_COMMANDDATA];
+	int apdulen = MAX_COMMANDDATA;
+	makeUriBaseData(key, uridata, apdu, apdulen);
+	//배열 초기화
+	memset(NfcParserData, NULL, NfcParserDatalen);
+	NfcParserDatalen=0;
+	NfcParserData[NfcParserDatalen++]=0x03;
+	NfcParserData[NfcParserDatalen++]=apdulen&0xFF;
+	memcpy(&NfcParserData[NfcParserDatalen], &apdu[0], apdulen);
+	NfcParserDatalen += apdulen;
+	NfcParserData[NfcParserDatalen++]=0xFE; //Mifare 끝
+	return NfcParserDatalen;
 }
