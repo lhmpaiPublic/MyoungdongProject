@@ -5,6 +5,10 @@
 #if _MSC_VER > 1000
 #pragma once
 #endif // _MSC_VER > 1000
+//
+#define MAX_COMMANDDATA 512
+#define THREAD_LOOPTIME 200
+#define POLLINGSTARTLEN 3
 
 #include "AQCmdformat.h"
 #include "DeviceCmd.h"
