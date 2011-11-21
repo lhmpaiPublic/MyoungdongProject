@@ -1190,6 +1190,30 @@
 				</File>
 			</Filter>
 		</Filter>
+		<Filter
+			Name="Network"
+			>
+			<Filter
+				Name="Hearder Files"
+				>
+				<File
+					RelativePath=".\Network\Network.h"
+					>
+				</File>
+				<File
+					RelativePath=".\Network\SocketClient.h"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Source Files"
+				>
+				<File
+					RelativePath=".\Network\SocketClient.cpp"
+					>
+				</File>
+			</Filter>
+		</Filter>
 	</Files>
 	<Globals>
 	</Globals>

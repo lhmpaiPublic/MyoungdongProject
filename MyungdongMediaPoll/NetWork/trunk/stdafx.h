@@ -84,6 +84,8 @@ using namespace std;
 #import <wmp.dll> named_guids raw_interfaces_only
 //Gif파일 클래스
 #include "GifWnd/GifWnd.h"
+//Network 클래스
+#include "Network/Network.h"
 
 #define  MAINCLOSE_DELAYTIME  11
 #define WM_USERTIMER WM_USER + 100
