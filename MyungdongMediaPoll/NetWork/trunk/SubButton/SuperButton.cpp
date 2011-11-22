@@ -189,7 +189,7 @@ void CSuperButton::initRgnSuperButton(UINT ImageId, UINT MaskId, BOOL bOwnerDraw
 	fontcolor=0;
 
 	_GARgn::ImageLoadRgn(_Module.GetResourceInstance(),MaskId ,"PNG",m_hRgn);
-	SetWindowRgn(m_hRgn, true);
+	//SetWindowRgn(m_hRgn, true);
 	CGdiPlusBitmapResource pBitmap;
 	pBitmap.Load(ImageId,"PNG");
 	CBitmap bit = pBitmap.GetWinBitmap();
@@ -241,8 +241,8 @@ void CSuperButton::DrawItem(LPDRAWITEMSTRUCT lpdis)
 void CSuperButton::MakeButtonImage(CDC * pDC,const CBitmapHandle butimg)
 {
 	// get region
-	HRGN hRgn = CreateRectRgn(0, 0, 0, 0);
-	GetWindowRgn(hRgn);
+	//HRGN hRgn = CreateRectRgn(0, 0, 0, 0);
+	//GetWindowRgn(hRgn);
 
 	CDC * pMemDC = new CDC;
 	HDC hdc = GetDC();
@@ -254,9 +254,9 @@ void CSuperButton::MakeButtonImage(CDC * pDC,const CBitmapHandle butimg)
 	pOldBitmap = pMemDC -> SelectBitmap(butimg);
 
 	//최종 버튼 이미지 만들기
-	::SelectClipRgn(pDC ->m_hDC, hRgn);
+	//::SelectClipRgn(pDC ->m_hDC, hRgn);
 	pDC -> BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
-	::SelectClipRgn(pDC -> m_hDC, NULL);
+	//::SelectClipRgn(pDC -> m_hDC, NULL);
 	//비트맵으로 만들기 위해서 돌려야 함
 	pMemDC -> SelectBitmap(pOldBitmap);
 	SAFEDELETE(pMemDC);
@@ -300,17 +300,19 @@ void CSuperButton::DrawButton(CDC * pDC, UINT state)
 	if(m_hRgn)
 	{
 		// get region
+		SetWindowRgn(m_hRgn, true);
 		hRgn = CreateRectRgn(0, 0, 0, 0);
 		GetWindowRgn(hRgn);
+		::SelectClipRgn(pDC ->m_hDC, hRgn);
 	}
 
 	SIZE bmSize;
 	butimage[mgnum].GetSize(bmSize);
 	pOldBitmap = pMemDC -> SelectBitmap(butimage[mgnum]);
-	if(m_hRgn)
-	{
-		::SelectClipRgn(pDC ->m_hDC, hRgn);
-	}
+// 	if(m_hRgn)
+// 	{
+// 		::SelectClipRgn(pDC ->m_hDC, hRgn);
+// 	}
 	pDC -> BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
 	if(m_hRgn)
 	{
@@ -498,8 +500,8 @@ BOOL CSuperButton::RgnDivideHbitmap(CBitmapHandle hbit)
 		HDC hBmpDC = ::CreateCompatibleDC(hMemDC);
 		CBitmapHandle hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hbit);
 
-		HRGN hRgn = CreateRectRgn(0, 0, 0, 0);
-		GetWindowRgn(hRgn);
+		//HRGN hRgn = CreateRectRgn(0, 0, 0, 0);
+		//GetWindowRgn(hRgn);
 		for(int bt = 0; bt<BUT_MAXNUM; bt++)
 		{
 			void *pBmpBits = NULL;
@@ -513,10 +515,10 @@ BOOL CSuperButton::RgnDivideHbitmap(CBitmapHandle hbit)
 				CBitmapHandle hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
 
 				//최종 버튼 이미지 만들기
-				::SelectClipRgn(hMemDC, hRgn);
+				//::SelectClipRgn(hMemDC, hRgn);
 				::StretchBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight,hBmpDC, width*bt, 0, width,Height, SRCCOPY);
-				::SelectClipRgn(hMemDC, NULL);
-				DeleteObject(hRgn);
+				//::SelectClipRgn(hMemDC, NULL);
+				//DeleteObject(hRgn);
 				::SelectObject(hMemDC, hOldBmp);
 				butimage.push_back(h32BitBmp);
 			}
