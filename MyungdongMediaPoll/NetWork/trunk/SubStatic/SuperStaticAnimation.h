@@ -16,6 +16,7 @@ class CSuperStaticAnimation : public CWindowImpl<CSuperStaticAnimation, CStatic>
 	LONG Height;
 	//
 	typedef vector<CBitmapHandle> VECBITHANDLE;
+	typedef vector<CRgnHandle> VECRGNHANDLE;
 	//폰트 설정
 	LOGFONT fontinfo;
 	//폰트 칼라
@@ -25,6 +26,7 @@ class CSuperStaticAnimation : public CWindowImpl<CSuperStaticAnimation, CStatic>
 	//비트맵 버튼 이미지 저장
 	VECBITHANDLE staticimage;
 	CRgnHandle m_hRgn;
+	VECRGNHANDLE staticrgn;
 public:
 	DECLARE_WND_SUPERCLASS(_T("SuperStaticAnimation"), _T("STATIC"))
 	BEGIN_MSG_MAP_EX(CSuperStaticAnimation)
@@ -42,13 +44,13 @@ public:
 	virtual BOOL PreTranslateMessage(MSG* pMsg);
 	LRESULT OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 	//버튼 초기화 함수
-	void initSuperStatic(UINT ImageId, UINT imgcount, BOOL bOwnerDraw=TRUE);
+	void initSuperStatic(UINT ImageId, UINT imgcount, BOOL _bXCount=FALSE, BOOL bOwnerDraw=TRUE);
 #ifdef WINCE
-	void initSuperStatic(UINT ImageId, LPCWSTR type, UINT imgcount, BOOL bOwnerDraw=TRUE);
+	void initSuperStatic(UINT ImageId, LPCWSTR type, UINT imgcount, BOOL _bXCount=FALSE, BOOL bOwnerDraw=TRUE);
 #endif //WINCE
-	void initSuperStatic(CBitmapHandle bit, UINT imgcount, BOOL bOwnerDraw=TRUE);
+	void initSuperStatic(CBitmapHandle bit, UINT imgcount, BOOL _bXCount=FALSE, BOOL bOwnerDraw=TRUE);
 	//Rgn  초기화 함수
-	void initRgnSuperStatic(UINT ImageId, UINT MaskId, UINT imgcount, BOOL bOwnerDraw=TRUE);
+	void initRgnSuperStatic(UINT ImageId, UINT MaskId, UINT imgcount, BOOL _bXCount=FALSE, BOOL bOwnerDraw=TRUE);
 	//Owner Draw 호출 함수
 	void DrawItem(LPDRAWITEMSTRUCT lpdis);
 	//버튼 그리기;
@@ -66,9 +68,11 @@ public:
 	//이미지 삭제
 	void StaticClear();
 	//
-	BOOL DivideHbitmap(CBitmapHandle hbit, UINT imgcount);
+	BOOL DivideHbitmap(CBitmapHandle hbit, UINT imgcount, BOOL _bXCount);
 	//Rgn 
-	BOOL RgnDivideHbitmap(CBitmapHandle hbit, UINT imgcount);
+	BOOL RgnDivideHbitmap(CBitmapHandle hbit, UINT imgcount, BOOL _bXCount);
+	//Div Rgn 만들기
+	BOOL DivideHRgn(CBitmapHandle hbit, UINT imgcount, BOOL _bXCount);
 	//
 	BOOL SetAnimation();
 #ifdef WINCE

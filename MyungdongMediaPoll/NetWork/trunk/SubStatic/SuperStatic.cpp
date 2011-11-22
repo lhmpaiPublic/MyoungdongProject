@@ -188,9 +188,9 @@ void CSuperStatic::initRgnSuperStatic(UINT ImageId, UINT MaskId, BOOL bOwnerDraw
 	_tcscpy_s(fontinfo.lfFaceName, sizeof(fontinfo.lfFaceName)/sizeof(fontinfo.lfFaceName[0]), _T("굴림체"));
 	fontcolor=0;
 
-	//Rgn
+	//Rgn 이미지 저장
 	_GARgn::ImageLoadRgn(_Module.GetResourceInstance(),MaskId ,"PNG",m_hRgn);
-	//SetWindowRgn(m_hRgn, true);
+
 	CGdiPlusBitmapResource pBitmap;
 	pBitmap.Load(ImageId,"PNG");
 	CBitmap bit = pBitmap.GetWinBitmap();
@@ -312,16 +312,9 @@ void CSuperStatic::DrawStatic(CDC * pDC, UINT state)
 		GetWindowRgn(hRgn);
 		::SelectClipRgn(pDC ->m_hDC, hRgn);
 	}
-
-
 	SIZE bmSize;
 	staticimage[mgnum].GetSize(bmSize);
 	pOldBitmap = pMemDC -> SelectBitmap(staticimage[mgnum]);
-// 	if(m_hRgn)
-// 	{
-// 		// paint using region for clipping
-// 		::SelectClipRgn(pDC ->m_hDC, hRgn);
-// 	}
 	pDC -> BitBlt(0,0,bmSize.cx, bmSize.cy,pMemDC->m_hDC,0,0,SRCCOPY);
 	if(m_hRgn)
 	{
@@ -549,10 +542,6 @@ BOOL CSuperStatic::RgnDivideHbitmap(CBitmapHandle hbit)
 		HDC hMemDC = ::CreateCompatibleDC(hdc);
 		HDC hBmpDC = ::CreateCompatibleDC(hMemDC);
 		CBitmapHandle hOldBmp2 = (HBITMAP)::SelectObject(hBmpDC, hbit);
-
-		//HRGN hRgn = CreateRectRgn(0, 0, 0, 0);
-		//GetWindowRgn(hRgn);
-
 		void *pBmpBits = NULL;
 		CBitmapHandle h32BitBmp;
 		if(h32BitBmp.CreateDIBSection(hMemDC,(BITMAPINFO*)&Header32Bit,DIB_RGB_COLORS,&pBmpBits,NULL,0))
@@ -564,11 +553,7 @@ BOOL CSuperStatic::RgnDivideHbitmap(CBitmapHandle hbit)
 			CBitmapHandle hOldBmp = (HBITMAP)::SelectObject(hMemDC, h32BitBmp);
 
 			//최종 이미지 만들기
-			//::SelectClipRgn(hMemDC, hRgn);
 			::StretchBlt(hMemDC, 0, 0, bmpInfo32.bmWidth, bmpInfo32.bmHeight,hBmpDC, 0, 0, width,Height, SRCCOPY);
-			//::SelectClipRgn(hMemDC, NULL);
-			// clean up
-			//DeleteObject(hRgn);
 			::SelectObject(hMemDC, hOldBmp);
 			staticimage.push_back(h32BitBmp);
 		}

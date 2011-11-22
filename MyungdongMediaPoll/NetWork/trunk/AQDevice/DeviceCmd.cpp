@@ -1338,7 +1338,7 @@ BOOL CDeviceCmd::NfcLoop()
 	Resplen = GetNfcLoddingData(&data[0], datalen);
 	if(Resplen>0)
 	{
-		byte RespError;
+		ComKind RespError;
 		switch(RespError = NfcResponseLoop(data, Resplen))
 		{
 		case EventData:
@@ -1346,108 +1346,32 @@ BOOL CDeviceCmd::NfcLoop()
 				PostMessage(hWnd, WM_NFCEVENTCALL, EventData, NULL);
 			}break;
 		case NfcOpen:
-			{
-				RespFlag=NfcOpen;
-				RespEvent.SetEvent();
-			}break;
 		case NfcClose:
-			{
-				RespFlag=NfcClose;
-				RespEvent.SetEvent();
-			}break;
 		case PollingLoopStart:
-			{
-				RespFlag=PollingLoopStart;
-				RespEvent.SetEvent();
-			}break;
 		case PollingLoopStop:
-			{
-				RespFlag=PollingLoopStop;
-				RespEvent.SetEvent();
-			}break;
 		case NfcApduCmdResp:
-			{
-				RespFlag=NfcApduCmdResp;
-				RespEvent.SetEvent();
-			}break;
 		case SessionClose:
-			{
-				RespFlag=SessionClose;
-				RespEvent.SetEvent();
-			}break;
 		case NdefDataWrite:
-			{
-				RespFlag=NdefDataWrite;
-				RespEvent.SetEvent();
-			}break;
 		case NdefDataRead:
-			{
-				RespFlag=NdefDataRead;
-				RespEvent.SetEvent();
-			}break;
 		case JewelTopazCmdResp:
-			{
-				RespFlag=JewelTopazCmdResp;
-				RespEvent.SetEvent();
-			}break;
 		case Iso15693CmdResp:
-			{
-				RespFlag=Iso15693CmdResp;
-				RespEvent.SetEvent();
-			}break;
 		case Iso7816Open:
-			{
-				RespFlag=Iso7816Open;
-				RespEvent.SetEvent();
-			}break;
 		case Iso7816Close:
-			{
-				RespFlag=Iso7816Close;
-				RespEvent.SetEvent();
-			}break;
 		case Iso7816ApduCmdResp:
-			{
-				RespFlag=Iso7816ApduCmdResp;
-				RespEvent.SetEvent();
-			}break;
 		case NfcIp1Send:
-			{
-				RespFlag=NfcIp1Send;
-				RespEvent.SetEvent();
-			}break;
 		case NppServer:
-			{
-				RespFlag=NppServer;
-				RespEvent.SetEvent();
-			}break;
 		case NppClient:
-			{
-				RespFlag=NppClient;
-				RespEvent.SetEvent();
-			}break;
 		case ReadReaderVersion:
 			{
-				RespFlag=ReadReaderVersion;
+				RespFlag=RespError;
 				RespEvent.SetEvent();
 			}break;
 		case CrcError:
-			{
-				RespFlag=CrcError;
-				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
-			}break;
 		case UnKnownCommand:
-			{
-				RespFlag=UnKnownCommand;
-				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
-			}break;
 		case Timeout:
-			{
-				RespFlag=Timeout;
-				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
-			}break;
 		default:
 			{
-				RespFlag=None;
+				RespFlag=RespError;
 				PostMessage(hWnd, WM_NFCEVENTCALL, RespError, NULL);
 			}break;
 		}
