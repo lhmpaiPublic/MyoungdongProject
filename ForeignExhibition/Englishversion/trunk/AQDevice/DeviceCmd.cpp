@@ -241,56 +241,56 @@ void CDeviceCmd::LoadCommandData()
 
 	byte apdu[MAX_COMMANDDATA];
 	int apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("coupon:ZenHideAway;http://121.254.234.134/p/01.html", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:ZenHideAway;http://121.254.234.134/p/01.html;T:젠하드웨어;DCT:퍼센트(%);UDT:2011.12까지;MY:30%;CD:1", apdu, apdulen);
 	int urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(0, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("coupon:Hoabin;http://121.254.234.134/p/02.html", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:Hoabin;http://121.254.234.134/p/02.html;T:호아빈;DCT:금액(원);UDT:2011.12까지;MY:1000원;CD:2", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(1, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("coupon:Angelinus;http://121.254.234.134/p/03.html", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:Angelinus;http://121.254.234.134/p/03.html;T:엔젤리너스;DCT:금액(원);UDT:2011.12까지;MY:5000원;CD:3", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(2, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("coupon:CaffeBene;http://121.254.234.134/p/04.html", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:CaffeBene;http://121.254.234.134/p/04.html;T:카페베네;DCT:금액(원);UDT:2011.12까지;MY:3000원;CD:4", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(3, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("coupon:FamilyMart;http://121.254.234.134/p/05.html", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:FamilyMart;http://121.254.234.134/p/05.html;T:훼미리마트;DCT:금액(원);UDT:2011.12까지;MY:1000원;CD:5", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(4, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("coupon:Lotteria;http://121.254.234.134/p/06.html", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:Lotteria;http://121.254.234.134/p/06.html;T:롯데리아;DCT:금액(원);UDT:2011.12까지;MY:2000원;CD:6", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(5, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("coupon:Totes;http://121.254.234.134/p/07.html", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:Totes;http://121.254.234.134/p/07.html;T:토스;DCT:퍼센트(%);UDT:2011.12까지;MY:20%;CD:7", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
 	commanddata.AddData(6, apdu, apdulen);
 
 	apdulen = MAX_COMMANDDATA;
-	ContentsMallRecord::makePayloadData("coupon:Pylones;http://121.254.234.134/p/08.html", apdu, apdulen);
+	ContentsMallRecord::makePayloadData("coupon:Pylones;http://121.254.234.134/p/08.html;T:필론;DCT:퍼센트(%);UDT:2011.12까지;MY:10%;CD:8", apdu, apdulen);
 	urilen = MAX_COMMANDDATA-apdulen;
 	CNfcUriRecord::makePayloadData("http://", "http://market.android.com/details?id=kr.co.aqnfcapp", &apdu[apdulen], urilen);
 	apdulen+=urilen;
