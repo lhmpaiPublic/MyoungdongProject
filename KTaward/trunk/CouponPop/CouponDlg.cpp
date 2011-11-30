@@ -142,7 +142,7 @@ void CCouponDlg::buttonAnimation()
 	{
 		static int  xMove = 0;
 		static int  yMove = 0;
-		yMove+=4;
+		yMove+=8;
 		BOOL anistop=0;
 		HDWP hdwp = BeginDeferWindowPos(8);
 		for(int i = 0; i < 4; i++)
