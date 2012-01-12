@@ -13,6 +13,7 @@ class CDeviceCmd
 	//======================================================//
 	IMyObject* obj;
 	IOutput* debug;
+	DWORD WaitTime;
 public:
 	enum ComKind{
 		Ok =  0x00,
@@ -141,6 +142,9 @@ private:
 	byte RespData[MAX_COMMANDDATA];
 	//받은 데이터 길이
 	int Resplen;
+	// 받은 데이터 길이
+	byte RespErrorData[MAX_COMMANDDATA];
+	int RespErrorlen;
 	//보낼 데이터(Tag data
 	byte sendtagdatabuffer[MAX_COMMANDDATA];
 	//보낼 데이터 길이
@@ -192,6 +196,8 @@ private:
 	byte MifareKeyType;
 	byte MifareKey[6];
 	byte MifareKeylen;
+
+	DWORD ResetLoopCount;
 public:
 	//생성자
 	CDeviceCmd(void);
@@ -205,6 +211,8 @@ public:
 	BOOL initDevice(HWND _hWnd, IMyObject* _obj);
 	//디바이스 다시 초기화(시리얼 포트까지 초기화)
 	BOOL ModeReset_init();
+	//에러 상태 체크 함수
+	BOOL GetNFCCommandErrorData(byte* ErrorData, UINT& ErrorDatalen);
 	//디바이스 버전 채크
 	BOOL AQDeviceVersion();
 	//NFC Open

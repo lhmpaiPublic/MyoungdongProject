@@ -29,7 +29,9 @@ MiareRWTime(0),
 MifareSector(0),
 MifareBlock(0),
 MifareKeyType(0),
-MifareKeylen(0)
+MifareKeylen(0),
+WaitTime(0),
+ResetLoopCount(3)
 {
 	memset(&MifareKey[0], 0x00, 6);
 }
@@ -62,7 +64,9 @@ BOOL CDeviceCmd::initDevice(HWND _hWnd, IMyObject* _obj)
 	//========================================
 	debug=MYDEBUG;
 	hWnd = _hWnd;
-
+	//에러 출력 데이터 버퍼
+	memset(&RespErrorData[0], NULL, MAX_COMMANDDATA);
+	RespErrorlen=0;
 	//COM 포트 레지스트리 검색
 	vector<CString> valueString;
 	CRegistHelp::GetFindRegKeyEnumValue(HKEY_LOCAL_MACHINE, _T("HARDWARE\\DEVICEMAP\\SERIALCOMM"), valueString);
@@ -91,6 +95,24 @@ BOOL CDeviceCmd::initDevice(HWND _hWnd, IMyObject* _obj)
 				break;
 			}
 		}
+	}
+	return b;
+}
+//--------------------------------------------------------------
+//|
+//|
+//|
+//---------------------------------------------------------------
+BOOL CDeviceCmd::GetNFCCommandErrorData(byte* ErrorData, UINT& ErrorDatalen)
+{
+	BOOL b=FALSE;
+	memset(&ErrorData[0], 0, ErrorDatalen);
+	if(RespErrorlen>0)
+	{
+		//보낼 데이터(Tag data
+		memcpy(&ErrorData[4], &RespErrorData[0], RespErrorlen);
+		ErrorDatalen=RespErrorlen;
+		b=TRUE;
 	}
 	return b;
 }
@@ -156,6 +178,10 @@ void CDeviceCmd::NDEFWrite_init()
 //---------------------------------------------------------------
 BOOL CDeviceCmd::ModeReset_init()
 {
+	if(ResetLoopCount<=0)
+	{
+		ResetLoopCount=3; return FALSE;
+	}
 	BOOL b=FALSE;
 	DebugEditCall(_T("Mode ReStart"));
 	NFCClose();
@@ -166,6 +192,8 @@ BOOL CDeviceCmd::ModeReset_init()
 	RespFlag=None;
 	memset(&NfcReceiveData[0], NULL, MAX_COMMANDDATA);
 	memset(&RespData[0], NULL, MAX_COMMANDDATA);
+	memset(&RespErrorData[0], NULL, MAX_COMMANDDATA);
+	RespErrorlen=0;
 	//시리얼 통신
 	if(ActiveComPort.GetLength()>3 && nfcserial.Open(ActiveComPort))
 	{
@@ -221,6 +249,7 @@ BOOL CDeviceCmd::ModeReset_init()
 				}break;
 			}
 			b=TRUE;
+			ResetLoopCount--;
 		}
 	}
 	return b;
@@ -276,6 +305,7 @@ BOOL CDeviceCmd::NFCOpen()
 	int  CommandDatalen=MAX_COMMANDDATA;
 
 	//NFC Open
+	WaitTime = GetTickCount();
 	CAQCmdFormat::makeCommandData(CAQCmdFormat::stx_aqformat, CAQCmdFormat::NfcOpen, data, 0, &CommandData[0], CommandDatalen);
 	nfcserial.SendData(&CommandData[0], CommandDatalen);
 	DebugEditCall(_T("sendcommand"));
@@ -1315,6 +1345,9 @@ BOOL CDeviceCmd::NfcLoop()
 			{
 				RespFlag=NfcOpen;
 				RespEvent.SetEvent();
+				CString timestring="";
+				timestring.Format("RespTime: %.3f 초",(GetTickCount()-WaitTime)/1000.f);
+				DebugEditCall(timestring.GetBuffer(0));
 			}break;
 		case NfcClose:
 			{
@@ -1446,8 +1479,8 @@ CDeviceCmd::ComKind CDeviceCmd::NfcResponseLoop(byte* data, int readlen)
 		return (CDeviceCmd::ComKind)RespCommand;
 	}
 	//에러 코드가 발생할 때 데이터를 모두 출력하게 한다
-	memcpy(&RespData[0], &data[0], readlen);
-	Resplen=readlen;
+	memcpy(&RespErrorData[0], &data[0], readlen);
+	RespErrorlen=readlen;
 	return (CDeviceCmd::ComKind)RespError;
 }
 
