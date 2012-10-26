@@ -744,7 +744,7 @@ BOOL CDeviceCmd::NDEFDataWrite(byte* data, int len)
 	CString dt = CTypeChangHelp::byteToHexbyteValue(CommandData, CommandDatalen);
 	debug->Write(dt.GetBuffer(0));
 	//1√  ¥Î±‚
-	if(RespEvent.WaitForEvent(500))
+	if(RespEvent.WaitForEvent(1000))
 	{
 		if(RespFlag==NdefDataWrite)
 		{
